@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A No-Limit Texas Hold'em poker game against up to seven computer opponents on a felt oval table, with a main menu, a new-game setup for your name, player count and opponent names, and settings for table and chip colours. Fold, call, bet and raise with quick buttons and a slider; two looks (vibrant casino or sleek minimal), tournaments, an odds helper, tutorial tips, achievements, detailed stats, themed tables, chip sounds, ambient music, flying chips and a win celebration. Adapts from a narrow phone screen to a wide foldable or landscape layout.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#07140d">
 <meta name="apple-mobile-web-app-title" content="Hold'em Duo">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4530,39 +4530,9 @@ S.screen = 'menu';
 render();
 }
 
-// Home-screen web app on iPhone: with the see-through status bar, iOS can lay the page out shorter than the screen
-// (by about the status bar's height), which leaves a black strip along the bottom. Stretch the app to the full screen.
-function fitScreen() {
-  const app = document.getElementById('app');
-  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  if (!app) return;
-  const reset = () => { document.documentElement.style.height = document.body.style.height = ''; app.style.bottom = ''; app.style.height = ''; };
-  reset();
-  if (!standalone) return;
-  // The status bar's thickness (on the Duo it sits along the top or down one side, depending on the screen and way round).
-  let probe = document.getElementById('sat');
-  if (!probe) { probe = document.createElement('div'); probe.id = 'sat'; probe.style.cssText = 'position:fixed;left:0;top:0;width:env(safe-area-inset-right);height:env(safe-area-inset-top);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
-  const ih = innerHeight, iw = innerWidth, land = iw > ih;
-  const unfolded = Math.min(iw, ih) >= 440;     // the inner screen; the outer one is narrower
-  let bar = Math.max(probe.offsetHeight, probe.offsetWidth);
-  try {   // remember it from portrait, where iOS reports it, for landscape, where it may not
-    if (bar > 0 && unfolded && !land) localStorage.setItem('holdemduo.bar', bar);
-    if (!bar && unfolded) bar = +localStorage.getItem('holdemduo.bar') || 0;
-  } catch (e) {}
-  // The screen's own size, where the phone reports it for the current screen (a foldable may report the other one).
-  const full = screen.width ? (land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : 0;
-  let h = 0;
-  if (unfolded && bar > 0) { if (!(full && Math.abs(full - ih) <= 8)) h = ih + bar; }   // the inner screen comes up one status bar short
-  else if (!unfolded && full - ih > 8 && full - ih < 200) h = full;                     // the outer screen: the screen says there's room below
-  if (h > ih) {
-    document.documentElement.style.height = document.body.style.height = h + 'px';
-    app.style.bottom = 'auto'; app.style.height = h + 'px';
-  }
-}
-fitScreen();
-addEventListener('resize', () => { fitScreen(); });
-addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
-addEventListener('pageshow', fitScreen);
+// Home-screen web app: the status bar is solid black, so iOS sizes the page to the space left in every orientation
+// and the game doesn't need to measure anything. (Clears what earlier versions remembered.)
+try { localStorage.removeItem('holdemduo.bar'); } catch (e) {}
 
 // Offline: on its own website (like GitHub Pages) the game caches itself, so it opens with no internet.
 try {
