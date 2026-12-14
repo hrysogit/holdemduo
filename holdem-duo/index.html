@@ -4537,18 +4537,23 @@ function fitScreen() {
   const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   if (!app) return;
   const reset = () => { document.documentElement.style.height = document.body.style.height = ''; app.style.bottom = ''; app.style.height = ''; };
-  if (!standalone) { reset(); return; }
   reset();
-  // How tall the see-through status bar is: the strip iOS leaves at the bottom is the same height.
+  if (!standalone) return;
+  // The status bar's thickness (on the Duo it sits along the top or down one side, depending on the screen and way round).
   let probe = document.getElementById('sat');
-  if (!probe) { probe = document.createElement('div'); probe.id = 'sat'; probe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
-  const top = probe.offsetHeight, ih = innerHeight;
+  if (!probe) { probe = document.createElement('div'); probe.id = 'sat'; probe.style.cssText = 'position:fixed;left:0;top:0;width:env(safe-area-inset-right);height:env(safe-area-inset-top);visibility:hidden;pointer-events:none'; document.body.appendChild(probe); }
+  const ih = innerHeight, iw = innerWidth, land = iw > ih;
+  const unfolded = Math.min(iw, ih) >= 440;     // the inner screen; the outer one is narrower
+  let bar = Math.max(probe.offsetHeight, probe.offsetWidth);
+  try {   // remember it from portrait, where iOS reports it, for landscape, where it may not
+    if (bar > 0 && unfolded && !land) localStorage.setItem('holdemduo.bar', bar);
+    if (!bar && unfolded) bar = +localStorage.getItem('holdemduo.bar') || 0;
+  } catch (e) {}
   // The screen's own size, where the phone reports it for the current screen (a foldable may report the other one).
-  const land = matchMedia('(orientation: landscape)').matches;
   const full = screen.width ? (land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : 0;
   let h = 0;
-  if (full - ih > 8 && full - ih < 200) h = full;                 // the screen says there's room below
-  else if (top > 0 && !(full && Math.abs(full - ih) <= 8)) h = ih + top;   // otherwise fill the status bar's height back in
+  if (full - ih > 8 && full - ih < 220) h = full;                    // the screen says there's room below
+  else if (unfolded && bar > 0 && !(full && Math.abs(full - ih) <= 8)) h = ih + bar;   // the inner screen comes up one status bar short
   if (h > ih) {
     document.documentElement.style.height = document.body.style.height = h + 'px';
     app.style.bottom = 'auto'; app.style.height = h + 'px';
