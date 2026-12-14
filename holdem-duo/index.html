@@ -79,6 +79,20 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .head.street.fresh .sl span{animation:stIn .65s var(--sd,0s) cubic-bezier(.3,1.5,.5,1) both}
 .head.street.fresh .sl i{animation:stLine .6s calc(var(--sd,0s) + .12s) ease-out both}
 .head.street.fresh .pips b.now{animation:stPip .7s calc(var(--sd,0s) + .25s) cubic-bezier(.3,1.8,.5,1) both}
+/* Next hand: gold, breathing gently, with a shuffling deck */
+.head.street.nx{--sc:#ffd36b}
+.head.street.nx .sl span{animation:nxBreath 2.6s ease-in-out infinite}
+.head.street.nx.fresh .sl span{animation:stIn .65s var(--sd,0s) cubic-bezier(.3,1.5,.5,1) both,nxBreath 2.6s .7s ease-in-out infinite}
+@keyframes nxBreath{0%,100%{text-shadow:0 0 10px color-mix(in srgb,var(--sc) 45%,transparent),0 2px 0 rgba(0,0,0,.45)}50%{text-shadow:0 0 22px var(--sc),0 2px 0 rgba(0,0,0,.45)}}
+.nxdeck{display:grid;justify-items:center;align-items:end;width:calc(var(--cw)*3);margin:0 0 4px}
+.head.street.nx .nxdeck .card{grid-area:1/1;position:relative;left:auto;top:auto;margin:0;box-shadow:0 3px 8px rgba(0,0,0,.45);animation:nxShuf 2.4s calc(var(--k)*90ms) cubic-bezier(.45,0,.3,1) infinite}
+.nxdeck .card:nth-child(odd){--dx:-1}.nxdeck .card:nth-child(even){--dx:1}
+@keyframes nxShuf{0%,30%,100%{transform:translate(0,calc(var(--k)*-1.5px)) rotate(0)}45%{transform:translate(calc(var(--dx)*var(--cw)*.7),-3px) rotate(calc(var(--dx)*14deg))}60%{transform:translate(calc(var(--dx)*var(--cw)*.55),-1px) rotate(calc(var(--dx)*8deg))}78%{transform:translate(0,calc(var(--k)*-1.5px)) rotate(0)}}
+.nxhint{font:600 calc(var(--f)*.72) Barlow,sans-serif;color:rgba(255,255,255,.7);letter-spacing:.02em}
+.nxhint b{color:var(--sc)}
+.nxhint em{display:inline-block;font-style:normal;font-size:.8em;color:var(--sc);animation:nxNudge 1.2s ease-in-out infinite}
+@keyframes nxNudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.head.street.nx *,.nxdeck .card{animation:none!important}}
 @keyframes stIn{from{transform:scale(1.9);opacity:0;filter:blur(4px)}55%{opacity:1;filter:none}}
 @keyframes stLine{from{transform:scaleX(0);opacity:0}}
 @keyframes stPip{from{transform:scale(0)}50%{transform:scale(1.9)}}
@@ -153,9 +167,9 @@ aside .ctl{margin-top:auto}
 /* The action buttons: glossy, with a raised edge that presses down, a burst where you tap,
    and a quick rise-in when it becomes your turn */
 .ctl .btn:not(.rab){position:relative;overflow:hidden;isolation:isolate;transition:transform .09s,box-shadow .09s,filter .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 4px 0 var(--edge,#0b5a2f),0 8px 16px rgba(0,0,0,.35);text-shadow:0 1px 1px rgba(0,0,0,.35);letter-spacing:.01em}
-.ctl .btn.fold{background:linear-gradient(180deg,#c4403f,#8a1f22);--edge:#5a1012}
-.ctl .btn.call{background:linear-gradient(180deg,#3870c9,#1a3f8c);--edge:#0f2658}
-.ctl .btn.go{background:linear-gradient(180deg,#21a45a,#106636);--edge:#09401f}
+.ctl .btn.fold{background:linear-gradient(180deg,rgba(196,64,63,.8),rgba(138,31,34,.8));--edge:rgba(90,16,18,.85)}
+.ctl .btn.call{background:linear-gradient(180deg,rgba(56,112,201,.8),rgba(26,63,140,.8));--edge:rgba(15,38,88,.85)}
+.ctl .btn.go{background:linear-gradient(180deg,rgba(33,164,90,.8),rgba(16,102,54,.8));--edge:rgba(9,64,31,.85)}
 .ctl .btn:not(.rab):active,.ctl .btn.pressed{transform:translateY(3px) scale(.985);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 0 var(--edge,#0b5a2f),0 3px 8px rgba(0,0,0,.3);filter:brightness(1.08)}
 .ctl .btn::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;pointer-events:none}
 .ctl .btns.turn .btn::after{animation:btnShine .9s calc(var(--bd,0ms) + var(--k,0) * 90ms + .25s) ease-out both}
@@ -439,13 +453,13 @@ header .lv{color:var(--gold);font-size:12px}
 </style>
 <style>
 .chiprow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-/* The bet panel, slimmed down: amount + quick picks on one line, chips underneath */
+/* The bet panel, slimmed down: your amount, the quick picks centred under it, then the chips */
 .rp.slim{padding:8px 10px;gap:8px}
 .rp.slim.rpin{animation:rpIn .38s var(--rd,0ms) cubic-bezier(.25,.9,.3,1) both}
 @keyframes rpIn{from{translate:0 28px;opacity:0;scale:.97}}
-.rp.slim .rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px}
-.rp.slim .rtop .qpills{margin-left:auto}
-.rp.slim .ramt{display:grid;line-height:1.1;margin-right:auto;min-width:0}
+.rp.slim .rtop{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rp.slim .rtop .qpills{justify-content:center;flex-wrap:wrap}
+.rp.slim .ramt{display:flex;align-items:baseline;justify-content:center;gap:8px;line-height:1.1;min-width:0;text-align:center}
 .rp.slim .ramt b{font:800 21px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap}
 .rp.slim .ramt small{font-size:12px;color:var(--dim);white-space:nowrap}
 .rp.slim .qpills{display:flex;gap:5px;flex:none}
@@ -465,7 +479,10 @@ header .lv{color:var(--gold);font-size:12px}
 .vchip.light{color:#1b2a4a}.vchip.light span{text-shadow:none}
 .vchip:active{transform:scale(.9) translateY(2px)}
 .vchip:disabled{opacity:.3}
-.chiprow .reset{min-height:36px;padding:0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.12);font-weight:600;font-size:13px}
+.chiprow .reset{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px 0 11px;border:1.5px solid rgba(255,140,120,.75);border-radius:99px;background:linear-gradient(180deg,rgba(196,55,58,.35),rgba(120,25,28,.35));color:#fff;font:800 14px Barlow,sans-serif;letter-spacing:.03em;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 10px rgba(229,72,77,.25);transition:transform .1s,filter .15s}
+.chiprow .reset .ri{display:inline-block;font-size:17px;line-height:1;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.chiprow .reset:active{transform:translateY(2px) scale(.96);filter:brightness(1.2)}
+.chiprow .reset:active .ri{transform:rotate(-200deg)}
 </style>
 <style>
 .pers{position:absolute;top:-1.05em;left:50%;transform:translateX(-50%);font-size:.58em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.08em .6em;border-radius:99px;background:var(--pc);color:#fff;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none;line-height:1.3}
@@ -501,6 +518,8 @@ header .lv{color:var(--gold);font-size:12px}
 .qcards{display:inline-flex;gap:2px}
 .qcards .card{margin:0!important}
 .qseat .dmini{font-size:9px;font-weight:800;background:#fff;color:#111;border-radius:50%;width:14px;height:14px;display:inline-grid;place-items:center;margin-left:2px}
+/* The one-handed button row shares the .q name with the quick-bet pills: drop the pill styling so there's no panel behind the buttons */
+.ctl.q{background:none;border-radius:0;min-height:0;font-weight:inherit;font-size:inherit;white-space:normal}
 .ctl.q .btns{gap:8px}
 .ctl.q .btn{min-height:64px;font-size:19px;border-radius:16px}
 .ctl.q .rp{margin-bottom:8px}
@@ -982,6 +1001,26 @@ header nav{margin-left:auto}
 .betq button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:8px 12px;font:700 14px Barlow,sans-serif;min-width:58px}
 .betq button.on{background:var(--gold,#f2c14e);border-color:var(--gold,#f2c14e);color:#1b1404}
 @media (prefers-reduced-motion:reduce){#monster,#monster *,.seat.shown .hole .card,.shtag,.curtain .ccard,.trcards.shake,.trburst,.trscore .fire,.trscore .ignite{animation:none!important}}
+/* ---- Fold / Call / Raise: the 3D buttons with the street-label lettering (condensed capitals, wide spacing) and a soft glow ---- */
+.ctl .btns .btn.fold,.ctl .btns .btn.call,.ctl .btns .btn.go{font:800 20px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  text-shadow:0 0 8px rgba(255,255,255,.25),0 2px 0 rgba(0,0,0,.35)}
+.ctl .btns .btn.fold .bi,.ctl .btns .btn.call .bi,.ctl .btns .btn.go .bi{font-size:.72em;margin-right:.55em;text-shadow:0 0 6px rgba(255,255,255,.25)}
+.ctl .btns .btn .bd{display:none}
+/* longer labels and narrower buttons: tighter lettering so it still fits */
+.ctl .btns .btn#cf,.ctl .btns .btn.call.long{letter-spacing:.08em}
+#g[data-mode=quick] .ctl .btns .btn.fold,#g[data-mode=quick] .ctl .btns .btn.call,#g[data-mode=quick] .ctl .btns .btn.go{letter-spacing:.06em;padding:0 4px;font-size:21px}
+#g[data-mode=quick] .ctl .btns .btn .bi{display:none}
+#g[data-mode=quick] .ctl .btns .btn#cf,#g[data-mode=quick] .ctl .btns .btn.call.long{font-size:17px;letter-spacing:.02em;padding:0 2px}
+#g[data-mode=quick] .ctl .btns .btn#cf.long{font-size:15px;letter-spacing:0}
+/* Buttons: a little see-through, and pressing one fills it with its symbol behind the lettering */
+.ctl .btns .btn.fold,.ctl .btns .btn.call,.ctl .btns .btn.go{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ctl .btns .btn[data-sym]::before{content:attr(data-sym);position:absolute;inset:0;z-index:-1;display:grid;place-items:center;padding-bottom:calc(var(--bh,52px)*.12);font:900 calc(var(--bh,52px)*1.3)/1 Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;
+  color:rgba(255,255,255,.34);text-shadow:0 0 18px rgba(255,255,255,.45);transform:scale(.3) rotate(-25deg);opacity:0;transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .15s;pointer-events:none}
+.ctl .btns .btn[data-sym].pressed::before,.ctl .btns .btn[data-sym]:active::before{transform:scale(1) rotate(0);opacity:1}
+.symburst{position:fixed;z-index:9;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+.symburst i{margin-bottom:calc(var(--fs)*.09);font:900 var(--fs)/1 Barlow,system-ui,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.8);animation:symBurst .55s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes symBurst{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.35) rotate(8deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ctl .btns .btn[data-sym]::before{transition:none}.symburst{display:none}}
 /* ---- Replay ---- */
 .rpbar{display:grid;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
 .rptag{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.08em;font-size:13px;color:#ffb4a8}
@@ -1184,11 +1223,11 @@ function cmp(a, b) {
 function describe(v) {
   const r = v[1], n = i => NAME[r[i]] || '?', p = i => plural(r[i]);
   switch (v[0]) {
-    case 8: return r[0] === 14 ? 'Royal Flush' : `Straight Flush, ${n(0)} high`;
+    case 8: return r[0] === 14 ? 'Royal Flush' : `Straight Flush, ${n(0)} High`;
     case 7: return `Four ${p(0)}`;
     case 6: return `Full House, ${p(0)} over ${p(1)}`;
-    case 5: return `Flush, ${n(0)} high`;
-    case 4: return `Straight, ${n(0)} high`;
+    case 5: return `Flush, ${n(0)} High`;
+    case 4: return `Straight, ${n(0)} High`;
     case 3: return `Three ${p(0)}`;
     case 2: return `Two Pair, ${p(0)} & ${p(1)}`;
     case 1: return `Pair of ${p(0)}`;
@@ -2177,7 +2216,7 @@ function showMineFx() { sfx('flip'); setTimeout(() => sfx('flip'), 120); }
 function humanDescFor(h) {
   const [a, b] = h[0].r >= h[1].r ? h : [h[1], h[0]];
   if (a.r === b.r) return `Pocket ${plural(a.r)}`;
-  return `${lab(a.r)}-${lab(b.r)} ${a.s === b.s ? 'suited' : 'offsuit'}`;
+  return `${lab(a.r)}-${lab(b.r)} ${a.s === b.s ? 'Suited' : 'Offsuit'}`;
 }
 
 // Rebuy: chips pour down into your empty stack while it counts up.
@@ -2766,7 +2805,7 @@ function trAnswer(a) {
   render();
 }
 function trWhy(q) {
-  const P = TR_POS[q.pos], h = `${lab(q.c[0].r)}-${lab(q.c[1].r)}${q.c[0].r === q.c[1].r ? '' : q.c[0].s === q.c[1].s ? ' suited' : ' offsuit'}`;
+  const P = TR_POS[q.pos], h = `${lab(q.c[0].r)}-${lab(q.c[1].r)}${q.c[0].r === q.c[1].r ? '' : q.c[0].s === q.c[1].s ? ' Suited' : ' Offsuit'}`;
   const act = {raise: q.raiser == null ? 'Raise' : 'Re-raise (3-bet)', call: 'Call', fold: 'Fold'}[q.right];
   const strength = q.sc >= 12 ? 'a premium hand' : q.sc >= 9 ? 'a strong hand' : q.sc >= 7 ? 'a playable hand' : q.sc >= 5 ? 'a marginal hand' : 'a weak hand';
   let why;
@@ -3175,7 +3214,14 @@ function centerH(w) {
   const aiH = allin
     ? `<div class="aihead s${S.street}${stEl < 1400 ? ' fresh' : ''}" style="--sd:${-Math.round(stEl)}ms" aria-label="All in, ${STREETS[S.street]}"><small>ALL IN</small><div class="ail"><i></i><b>${STREETS[S.street]}</b><i></i></div><span class="embers" aria-hidden="true">${Array.from({length: S.street >= 3 ? 12 : 7}, (_, k) => `<em style="left:${(k * 37 + 11) % 100}%;animation-delay:${((k * 0.29) % 1.6).toFixed(2)}s;--ex:${(k * 23 % 30) - 15}px"></em>`).join('')}</span></div>${rab ? `<div class="head">${rab}</div>` : ''}`
     : '';
-  const headH = sdH + (S.flips ? '' : aiH ? aiH : streetH ? streetH : sdb ? bannerH() + (rab ? `<div class="head">${rab}</div>` : '') : `<div class="head${S.result ? ' res' : ''}${allin ? ' allin' : ''}">${esc(head).replace(/\n/g, '<br>')}${rab}</div>`);
+  // Between hands: NEXT HAND in the same style as the streets, with a little deck shuffling and a nudge towards the Deal button.
+  const nxH = S.over && !S.result && !allin
+    ? `<div class="head street nx${stEl < 1400 ? ' fresh' : ''}" style="--sd:${-Math.round(stEl)}ms" aria-label="Next hand: tap Deal next hand to play">` +
+      `<div class="nxdeck" aria-hidden="true" style="--cw:${Math.round(w * .34)}px">${[0, 1, 2, 3].map(k => `<div class="card back" style="--w:${Math.round(w * .34)}px;--k:${k}"></div>`).join('')}</div>` +
+      `<div class="sl"><i></i><span>Next hand</span><i></i></div>` +
+      `<small class="nxhint">Hand #${S.hand + 1} · tap <b>Deal next hand</b> <em aria-hidden="true">▼</em></small></div>`
+    : '';
+  const headH = sdH + (S.flips ? '' : aiH ? aiH : streetH ? streetH : nxH ? nxH : sdb ? bannerH() + (rab ? `<div class="head">${rab}</div>` : '') : `<div class="head${S.result ? ' res' : ''}${allin ? ' allin' : ''}">${esc(head).replace(/\n/g, '<br>')}${rab}</div>`);
   return `<div class="center" style="--w:${w}px"><div class="ctop"><div class="potbox">${potStacksH()}<div class="pot"><span class="chip"></span>${sidePotsH()}</div>${muck}</div>${below ? '' : duel}</div><div class="board">${slots}</div><div class="cbot">${build}${headH}${below ? duel : ''}</div></div>`;
 }
 
@@ -3277,7 +3323,7 @@ function humanDesc() {
   if (S.board.length >= 3) return describe(evaluate(h.hole.concat(S.board)));
   const [a, b] = h.hole;
   if (a.r === b.r) return `Pocket ${plural(a.r)}`;
-  return `${lab(Math.max(a.r, b.r))}-${lab(Math.min(a.r, b.r))} ${a.s === b.s ? 'suited' : 'offsuit'}`;
+  return `${lab(Math.max(a.r, b.r))}-${lab(Math.min(a.r, b.r))} ${a.s === b.s ? 'Suited' : 'Offsuit'}`;
 }
 
 function statusTxt() {
@@ -3345,15 +3391,15 @@ function controlsH(vertical) {
       h = `<div class="rp slim${rpe < 420 ? ' rpin' : ''}" style="--rd:${-Math.round(rpe)}ms"><div class="rtop"><div class="ramt"><b>${S.bet === 0 ? 'Bet' : 'Raise to'} ${money(S.raiseTo)}</b><small><span id="ra">${money(left)}</span> left</small></div>` +
         `<div class="qpills">${q.slice(1, -1).map(([t, v]) => `<button class="q${S.raiseTo === v ? ' on' : ''}" data-act="q" data-v="${v}">${t}</button>`).join('')}` +
         `<button class="q allin${S.raiseTo >= maxTo ? ' on' : ''}" data-act="q" data-v="${maxTo}"><span aria-hidden="true">🔥</span> ALL IN</button></div></div>` +
-        `<div class="chiprow">${chipBtns}<button class="reset" data-act="clearbet">Reset</button></div></div>`;
+        `<div class="chiprow">${chipBtns}<button class="reset" data-act="clearbet"><span class="ri" aria-hidden="true">↺</span>Reset</button></div></div>`;
     }
-    const callBtn = toCall === 0 ? `<button class="btn call" style="--k:1" data-act="call"><span class="bi" aria-hidden="true">✓</span>Check</button>`
-      : toCall >= me.chips ? `<button class="btn call" style="--k:1" data-act="call"><span class="bi" aria-hidden="true">●</span>All-in ${money(me.chips)}</button>`
-      : `<button class="btn call" style="--k:1" data-act="call"><span class="bi" aria-hidden="true">●</span>Call ${money(toCall)}</button>`;
-    const r = !canR ? '' : S.raiseOpen ? `<button class="btn go${S.raiseTo >= maxTo ? ' allin' : ''}" style="--k:2" id="cf" data-act="confirm">${confirmLabel()}</button>`
-      : `<button class="btn go" style="--k:2" data-act="raise"><span class="bi" aria-hidden="true">▲</span>${S.bet === 0 ? 'Bet' : 'Raise'}</button>`;
+    const callBtn = toCall === 0 ? `<button class="btn call" style="--k:1" data-act="call" data-sym="✓"><span class="bi" aria-hidden="true">✓</span>Check<i class="bd" aria-hidden="true"></i></button>`
+      : toCall >= me.chips ? `<button class="btn call long" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>All-in ${money(me.chips)}<i class="bd" aria-hidden="true"></i></button>`
+      : `<button class="btn call${money(toCall).length > 5 ? ' long' : ''}" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>Call ${money(toCall)}<i class="bd" aria-hidden="true"></i></button>`;
+    const r = !canR ? '' : S.raiseOpen ? `<button class="btn go${S.raiseTo >= maxTo ? ' allin' : ''}${confirmLabel().length > 13 ? ' long' : ''}" style="--k:2" id="cf" data-act="confirm" data-sym="${S.raiseTo >= maxTo ? '🔥' : '▲'}">${confirmLabel()}</button>`
+      : `<button class="btn go" style="--k:2" data-act="raise" data-sym="▲"><span class="bi" aria-hidden="true">▲</span>${S.bet === 0 ? 'Bet' : 'Raise'}<i class="bd" aria-hidden="true"></i></button>`;
     const te = performance.now() - (S.turnStart || 0);   // the buttons rise in when your turn starts
-    return h + `<div class="btns${vertical ? ' v' : ''}${te < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(te)}ms"><button class="btn fold" style="--k:0" data-act="fold"><span class="bi" aria-hidden="true">✕</span>Fold</button>${callBtn}${r}</div>`;
+    return h + `<div class="btns${vertical ? ' v' : ''}${te < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(te)}ms"><button class="btn fold" style="--k:0" data-act="fold" data-sym="✕"><span class="bi" aria-hidden="true">✕</span>Fold<i class="bd" aria-hidden="true"></i></button>${callBtn}${r}</div>`;
   }
   const out = !me.inHand || me.folded;
   const st = settings();
@@ -4336,7 +4382,7 @@ g.addEventListener('input', e => {
   if (e.target.id !== 'rs') return;
   S.raiseTo = +e.target.value;
   const cf = document.getElementById('cf');
-  if (cf) cf.textContent = confirmLabel();
+  if (cf) { cf.textContent = confirmLabel(); cf.classList.toggle('long', confirmLabel().length > 13); }
   const sg = document.getElementById('stage');
   if (sg) sg.innerHTML = stageInner();
   const ra = document.getElementById('ra'), me0 = S.players[S.vw];
@@ -4537,6 +4583,33 @@ render();
 // down a side), iOS fills it with the page's own background colour (set on <html>), so it matches the table instead of being black.
 // The game doesn't measure or stretch anything. (Clears what earlier versions remembered.)
 try { localStorage.removeItem('holdemduo.bar'); } catch (e) {}
+
+// Tapping Fold / Call / Raise: its symbol bursts and fades, kept inside the button's outline.
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.ctl .btns .btn[data-sym]');
+  if (!b || reduceMotion()) return;
+  const r = b.getBoundingClientRect(), layer = document.getElementById('fly');
+  if (!layer || !r.width) return;
+  const d = document.createElement('div');
+  d.className = 'symburst';
+  const i = document.createElement('i');
+  i.textContent = b.dataset.sym;
+  d.appendChild(i);
+  // Same box and corners as the button, so the burst stays inside it.
+  d.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(b).borderRadius};--fs:${Math.round(r.height * 1.3)}px`;
+  layer.appendChild(d);
+  setTimeout(() => d.remove(), 600);
+}, true);
+
+// Action buttons light up to their bright colour while pressed.
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('.ctl .btns .btn');
+  if (!b) return;
+  b.style.setProperty('--bh', b.offsetHeight + 'px');
+  b.classList.add('pressed');
+  const off = () => { setTimeout(() => b.classList.remove('pressed'), 90); removeEventListener('pointerup', off); removeEventListener('pointercancel', off); };
+  addEventListener('pointerup', off); addEventListener('pointercancel', off);
+}, {passive: true});
 
 // Offline: on its own website (like GitHub Pages) the game caches itself, so it opens with no internet.
 try {
