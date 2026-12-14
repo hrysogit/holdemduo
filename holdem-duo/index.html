@@ -4552,8 +4552,8 @@ function fitScreen() {
   // The screen's own size, where the phone reports it for the current screen (a foldable may report the other one).
   const full = screen.width ? (land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : 0;
   let h = 0;
-  if (full - ih > 8 && full - ih < 220) h = full;                    // the screen says there's room below
-  else if (unfolded && bar > 0 && !(full && Math.abs(full - ih) <= 8)) h = ih + bar;   // the inner screen comes up one status bar short
+  if (unfolded && bar > 0) { if (!(full && Math.abs(full - ih) <= 8)) h = ih + bar; }   // the inner screen comes up one status bar short
+  else if (!unfolded && full - ih > 8 && full - ih < 200) h = full;                     // the outer screen: the screen says there's room below
   if (h > ih) {
     document.documentElement.style.height = document.body.style.height = h + 'px';
     app.style.bottom = 'auto'; app.style.height = h + 'px';
