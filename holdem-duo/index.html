@@ -135,6 +135,8 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .seat.cur .plate{border:2.5px solid var(--gold);box-shadow:0 0 12px rgba(242,193,78,.65)}
 .seat.win .plate{border:2.5px solid #ff9f1c}
 .st{font-size:calc(var(--f)*.85);color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:1.25em}
+/* Your status line keeps the height of an action pill even when empty, so a pill appearing ("Folded", "Call $20") doesn't nudge the table */
+.seat.hero .st{min-height:calc(1.25em + 8px)}
 .seat.win .st{color:var(--gold);font-weight:700}
 .seat.sfold .st,.seat.out .st{color:rgba(255,255,255,.5)}
 </style>
@@ -143,7 +145,7 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .opps{display:grid;gap:6px;flex:none}
 .mid{flex:1;display:grid;place-items:center;min-height:0}
 .me{display:flex;justify-content:center;flex:none}
-.hs{text-align:center;font-weight:600;color:rgba(255,255,255,.88);min-height:1.4em;flex:none}
+.hs{text-align:center;font-weight:600;color:rgba(255,255,255,.88);min-height:max(1.4em,30px);flex:none}
 .ctl{flex:none}
 .ctl.narrow{width:100%;max-width:600px;margin:0 auto}
 .tw{flex:1;position:relative;min-height:0}
@@ -377,6 +379,9 @@ input[type=range]{width:100%;height:34px;accent-color:var(--go);margin:0}
 @keyframes ttc{to{--p:0%}}
 .card.hl{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(242,193,78,.85);transform:translateY(-5px)}
 .card.dim{filter:brightness(.55) saturate(.7)}
+.odds.ph{visibility:hidden}
+.odds.fadein{animation:oddsIn .35s ease-out both}
+@keyframes oddsIn{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
 .odds{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);flex:none;width:100%;max-width:420px;margin:0 auto}
 .odds i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .odds em{display:block;height:100%;border-radius:99px;transition:width .5s}
@@ -520,6 +525,8 @@ header .lv{color:var(--gold);font-size:12px}
 .qseat .dmini{font-size:9px;font-weight:800;background:#fff;color:#111;border-radius:50%;width:14px;height:14px;display:inline-grid;place-items:center;margin-left:2px}
 /* The one-handed button row shares the .q name with the quick-bet pills: drop the pill styling so there's no panel behind the buttons */
 .ctl.q{background:none;border-radius:0;min-height:0;font-weight:inherit;font-size:inherit;white-space:normal}
+/* One-handed layout: the waiting row is as tall as your buttons, so the table doesn't jump when your turn starts or you fold */
+.ctl.q{min-height:64px;display:flex;flex-direction:column;justify-content:flex-end}
 .ctl.q .btns{gap:8px}
 .ctl.q .btn{min-height:64px;font-size:19px;border-radius:16px}
 .ctl.q .rp{margin-bottom:8px}
@@ -971,6 +978,21 @@ header nav{margin-left:auto}
 @keyframes shUp{0%{transform:rotateY(180deg)}60%{transform:translateY(calc(var(--w)*-.35)) rotateY(0)}100%{transform:translateY(calc(var(--w)*-.18))}}
 .seat.shown .hole .card{box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,255,255,.55)}
 .shtag{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50% 0;z-index:7;display:grid;justify-items:center;padding:2px 10px 3px;border-radius:8px;font:900 14px/1.1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.1em;color:#1b1404;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.4);white-space:nowrap;animation:bluffIn .45s var(--sd,0s) cubic-bezier(.3,1.6,.5,1) both;rotate:-4deg}
+.seat.shown.tossed .hole,.seat.shown.tossed .shtag{visibility:hidden}
+/* Show your cards: they're tossed from your seat onto the felt, face up, and lie there until the next deal */
+.toss{position:fixed;z-index:5;width:0;height:0;pointer-events:none}
+.toss .tc{position:absolute;left:0;top:0;width:var(--cw);translate:-50% -50%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
+  transform:translate(var(--ox),0) perspective(700px) rotateX(var(--rx)) rotate(var(--r)) scale(1);
+  animation:tossIn .8s calc(var(--sd) + var(--k) * 90ms) cubic-bezier(.3,.7,.35,1) both}
+.toss .tc .card{box-shadow:0 0 0 2px #fff,0 0 16px rgba(255,255,255,.45)}
+@keyframes tossIn{
+  0%{transform:translate(var(--dx),var(--dy)) perspective(700px) rotateX(0deg) rotate(0deg) scale(var(--s0));animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  55%{transform:translate(calc(var(--dx) * .3 + var(--ox)),calc(var(--dy) * .22 - var(--arc))) perspective(700px) rotateX(calc(var(--rx) * .4)) rotate(calc(var(--r) - 200deg)) scale(1.12);animation-timing-function:cubic-bezier(.5,0,.8,.4)}
+  82%{transform:translate(var(--ox),3px) perspective(700px) rotateX(var(--rx)) rotate(calc(var(--r) + 5deg)) scale(.98)}
+  100%{transform:translate(var(--ox),0) perspective(700px) rotateX(var(--rx)) rotate(var(--r)) scale(1)}}
+.toss .shtag{bottom:auto;top:calc(var(--chh) * .5 + 8px);width:max-content;max-width:none;padding:3px 12px 4px;animation-delay:calc(var(--sd) + .55s)}
+.toss .shtag small{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.toss .tc{animation:none}}
 .shtag small{font:700 10.5px Barlow,sans-serif;letter-spacing:.02em}
 .shtag.bluff{color:#fff;background:linear-gradient(180deg,#ffb23d,#e07a10)}
 .ctl .btn.rab.show{background:linear-gradient(180deg,#3d4d63,#26303f)}
@@ -2196,7 +2218,7 @@ function monsterReveal(cat, five, amount) {
   setTimeout(() => el.remove(), 5100);
 }
 
-// Show your cards after everyone folds: they flip up for the table, and someone reacts.
+// Show your cards after everyone folds: they're tossed face up onto the table, and someone reacts.
 function showMine() {
   const me = S.players[S.vw];
   if (!S.over || !me || me.hole.length !== 2 || S.shown || !S.result || Object.keys(S.result.names || {}).length) return;
@@ -2212,7 +2234,7 @@ function showMine() {
   if (weak) unlock('bluff');
   render();
 }
-function showMineFx() { sfx('flip'); setTimeout(() => sfx('flip'), 120); }
+function showMineFx() { sfx('flip'); setTimeout(() => sfx('flip'), 560); setTimeout(() => sfx('flip'), 650); }
 function humanDescFor(h) {
   const [a, b] = h[0].r >= h[1].r ? h : [h[1], h[0]];
   if (a.r === b.r) return `Pocket ${plural(a.r)}`;
@@ -2919,11 +2941,15 @@ function humanOdds() {
 }
 
 function oddsH() {
-  if (!+settings().odds || hidingMine() || S.liveEq) return '';
+  if (!+settings().odds) return '';
+  // Whenever the chances aren't showing (cards being dealt, still face down, folded, between hands), the row keeps
+  // its space but stays invisible, so the table never shifts as it comes and goes.
+  const ph = '<div class="odds ph" aria-hidden="true"><span>Win chance</span><i></i><b>0%</b></div>';
+  if (S.liveEq || hidingMine()) return ph;
   const v = humanOdds();
-  if (v == null) return '';
+  if (v == null) return ph;
   const pc = Math.round(v * 100), col = v >= 0.5 ? '#2bc26b' : v >= 0.3 ? '#f2c14e' : '#e5484d';
-  return `<div class="odds" role="img" aria-label="Chance of winning ${pc} percent"><span>Win chance</span><i><em style="width:${pc}%;background:${col}"></em></i><b>${pc}%</b></div>`;
+  return `<div class="odds${S.anim && S.anim.revealMine ? ' fadein' : ''}" role="img" aria-label="Chance of winning ${pc} percent"><span>Win chance</span><i><em style="width:${pc}%;background:${col}"></em></i><b>${pc}%</b></div>`;
 }
 
 function tipText() {
@@ -3480,7 +3506,7 @@ function renderMenu() {
     `<div class="duo-face duo-inner"><div class="duo-screen in"></div></div></div></div></div>` +
     `<div class="mtext"><h1>Hold'em Duo</h1><p class="tag">No-limit Texas Hold'em against the computer</p><div class="mbtns">` +
     (canContinue ? `<button class="btn call" data-act="continue">Continue game</button>` : '') +
-    `<button class="btn go" data-act="play">Play</button><button class="btn ghost" data-act="stats">Stats &amp; achievements</button><button class="btn ghost" data-act="settings">Settings</button></div></div></div><div class="sig">Clauded with Theo</div>`;
+    `<button class="btn go" data-act="play">Play</button><button class="btn ghost" data-act="stats">Stats &amp; achievements</button><button class="btn ghost" data-act="settings">Settings</button></div></div></div><div class="sig">Clauded with Hryso</div>`;
 }
 
 function renderSetup() {
@@ -3891,7 +3917,8 @@ function renderNow() {
   if (S.curtain != null && !S.replaying) { g.dataset.mode = 'phone'; g.innerHTML = curtainH(); return; }
   // Opening or closing the bet panel: note where everything is now, so the table can glide to its new size.
   const ro = !!S.raiseOpen;
-  const glide = S.lastRO != null && S.lastRO !== ro && !reduceMotion() && !!document.body.animate;
+  // Also when your cards are first turned face up: the hand name and chances row appear under the table, so the table eases up to make room.
+  const glide = ((S.lastRO != null && S.lastRO !== ro) || !!(S.anim && S.anim.revealMine)) && !reduceMotion() && !!document.body.animate;
   if (ro && S.lastRO === false) S.rpAt = performance.now();
   S.lastRO = ro;
   const before = glide ? layoutSnap() : null;
@@ -3956,7 +3983,42 @@ function renderNow() {
   if (S.anim && S.anim.blinds) blindFlights(S.anim.blinds);
   if (S.anim && S.anim.fold != null && S.anim.fold !== S.vw) muckFlight(S.anim.fold);
   if (S.anim && S.anim.check) checkRipple(S.anim.act);   // your own fold: no hand-off animation
+  placeToss();
   S.anim = null;
+}
+
+// Show your cards: they leave your seat and are tossed face up onto the felt, between the board and you.
+function placeToss() {
+  const me = S.players[S.vw];
+  if (!S.shown || !S.over || S.replaying || !me || me.hole.length !== 2) return;
+  const seat = g.querySelector('.seat.hero.shown'), hole = seat && seat.querySelector('.hole'), board = g.querySelector('.board');
+  if (!hole || !board) return;
+  const hr = hole.getBoundingClientRect(), br = board.getBoundingClientRect();
+  if (!hr.width || !br.width) return;
+  const slot = board.firstElementChild ? board.firstElementChild.getBoundingClientRect() : null;
+  const hc = hole.querySelector('.card'), hcw = hc ? hc.getBoundingClientRect().width : hr.width / 2;
+  const cw = Math.round(clamp(Math.min(slot && slot.width ? slot.width * 1.05 : hcw, hcw), 22, 70)), ch = cw * 1.4;
+  const td = settings().view === '3d', rx = td ? 42 : 0, chh = ch * Math.cos(rx * Math.PI / 180);
+  // Land close to you, where your cards were (your seat's cards have gone), clear of the board and the
+  // result text in the middle of the table, with room for the tag underneath.
+  const x = br.left + br.width / 2;
+  const center = board.closest('.center') || board;
+  let top = br.bottom;
+  center.querySelectorAll('.cbot > *, .board').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.bottom > top) top = r.bottom; });
+  const tagH = 40, low = hr.top + hr.height * .55 - tagH - 8 - chh / 2, high = top + chh / 2 + 10;
+  const y = Math.max(low, high);
+  const el = document.createElement('div');
+  el.className = 'toss';
+  const sd = -Math.round(performance.now() - S.shown.at);
+  el.style.cssText = `left:${x}px;top:${y}px;--cw:${cw}px;--chh:${chh}px;--rx:${rx}deg;--sd:${sd}ms;--arc:${Math.round(ch * .9)}px`;
+  const hs = hole.querySelectorAll('.card');
+  el.innerHTML = me.hole.map((c, k) => {
+    const r = hs[k] ? hs[k].getBoundingClientRect() : hr;
+    const dx = Math.round(r.left + r.width / 2 - x), dy = Math.round(r.top + r.height / 2 - y), ox = Math.round((k ? .34 : -.34) * cw);
+    return `<div class="tc" style="--k:${k};--dx:${dx}px;--dy:${dy}px;--ox:${ox}px;--r:${k ? 9 : -11}deg;--s0:${(r.width / cw).toFixed(2)}">${cardH(c, true, cw, false)}</div>`;
+  }).join('') + `<div class="shtag${S.shown.weak ? ' bluff' : ''}" style="--sd:${sd}ms">${S.shown.weak ? 'BLUFF!' : 'SHOWN'}<small>${esc(S.shown.desc || '')}</small></div>`;
+  seat.classList.add('tossed');
+  g.appendChild(el);
 }
 
 // Small screens: if the pot, board and street name don't fit in the middle, scale them down to fit.
@@ -3984,13 +4046,20 @@ function layoutParts() {
 function layoutSnap() {
   const m = new Map();
   for (const [k, el] of layoutParts()) { const r = el.getBoundingClientRect(); if (r.width) m.set(k, r); }
+  if (g.querySelector('.pkhand')) m.set('pkhand', null);
   return m;
 }
 // Everything glides from where it was to where it now sits (the felt also shrinks or grows), instead of snapping.
 function layoutGlide(before) {
+  const ph = g.querySelector('.pkhand');   // the swipe-up tip turns into your hand's name: cross-fade it
+  if (ph && !before.has('pkhand')) ph.animate([{opacity: 0, scale: '.92'}, {opacity: 1, scale: '1'}], {duration: 320, easing: 'ease-out'});
   for (const [k, el] of layoutParts()) {
     const o = before.get(k), r = el.getBoundingClientRect();
-    if (!o || !r.width) continue;
+    if (!r.width) continue;
+    if (!o) {   // a part that wasn't there before (the chances row) fades and rises into place
+      if (before.size) el.animate([{opacity: 0, translate: '0 10px'}, {opacity: 1, translate: '0 0'}], {duration: 380, easing: 'cubic-bezier(.25,.9,.3,1)', fill: 'backwards'});
+      continue;
+    }
     const dx = o.left + o.width / 2 - (r.left + r.width / 2), dy = o.top + o.height / 2 - (r.top + r.height / 2);
     const sx = k === 'felt' || k === 'mid' ? o.width / r.width : 1, sy = k === 'felt' || k === 'mid' ? o.height / r.height : 1;
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) continue;
