@@ -373,8 +373,8 @@ input[type=range]{width:100%;height:34px;accent-color:var(--go);margin:0}
 header .lv{color:var(--gold);font-size:12px}
 .wbtns{margin-left:auto;display:flex;gap:6px;flex:none}
 .wbtns .skip{margin-left:0}
-#toast{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:12;display:flex;align-items:center;gap:10px;background:#14301f;border:1px solid var(--gold);border-radius:16px;padding:8px 16px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none;max-width:92vw}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 30px - env(safe-area-inset-top)));opacity:0;visibility:hidden;z-index:12;display:flex;align-items:center;gap:10px;background:#14301f;border:1px solid var(--gold);border-radius:16px;padding:8px 16px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility 0s .35s;pointer-events:none;max-width:92vw}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s,visibility 0s}
 #toast small{display:block;font-size:12px;color:var(--dim)}
 #toast b{font-size:16px}
 #toast svg,.ach svg{width:26px;height:26px;fill:var(--gold);flex:none}
@@ -4529,6 +4529,28 @@ restore();
 S.screen = 'menu';
 render();
 }
+
+// Home-screen web app on iPhone: with the see-through status bar, iOS can lay the page out shorter than the screen
+// (by about the status bar's height), which leaves a black strip along the bottom. Stretch the app to the full screen.
+function fitScreen() {
+  const app = document.getElementById('app');
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!app || !standalone || !screen.width) return;
+  const land = matchMedia('(orientation: landscape)').matches;
+  const full = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+  const short = full - innerHeight;
+  if (short > 8 && short < 140) {
+    document.documentElement.style.height = document.body.style.height = full + 'px';
+    app.style.bottom = 'auto'; app.style.height = full + 'px';
+  } else {
+    document.documentElement.style.height = document.body.style.height = '';
+    app.style.bottom = ''; app.style.height = '';
+  }
+}
+fitScreen();
+addEventListener('resize', () => { fitScreen(); });
+addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
+addEventListener('pageshow', fitScreen);
 
 // Offline: on its own website (like GitHub Pages) the game caches itself, so it opens with no internet.
 try {
