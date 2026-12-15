@@ -156,8 +156,19 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .istrip.ghost{visibility:hidden}
 .istrip>div{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;min-width:0}
 .istrip .ihand{flex:1 1 auto}
-.istrip .ich{flex:none;flex-direction:row;align-items:center;gap:9px;padding:0 16px 0 12px;border-left:1px solid rgba(255,255,255,.12)}
+.istrip .ich{flex:none;flex-direction:row;align-items:center;gap:9px;padding:0 16px 0 12px}
+.istrip .ihand:not(:first-child){border-left:1px solid rgba(255,255,255,.12)}   /* win chance sits first, then your hand */
 .istrip .ich>div{display:flex;flex-direction:column;gap:4px}
+.istrip .iin{flex:none;flex-direction:row;align-items:center;gap:8px;padding:0 14px 0 10px;border-left:1px solid rgba(255,255,255,.12)}
+.istrip .iin>div{display:flex;flex-direction:column;gap:4px}
+.istrip .iin .cstk{margin:0;font-size:15px}
+.istrip .iin b{font:800 19px/1 'Barlow Condensed',Barlow,sans-serif;color:#ffe7a3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.istrip .iin b em{font:600 12px/1 Barlow,sans-serif;font-style:normal;color:rgba(255,255,255,.55)}
+#g[data-mode=quick] .istrip .iin{padding:0 10px}
+.istrip .iin.zero b{color:rgba(255,231,163,.6)}
+.istrip .iin .ghostchip{--chip:transparent;--chip2:rgba(255,255,255,.3);box-shadow:none}
+#g[data-mode=quick] .istrip .iin .cstk{display:none}   /* folded: the box stays small so your hand keeps its room */
+#g[data-mode=quick] .istrip .iin b em{display:block;margin-top:2px;font-size:10px}
 .istrip small{font:800 10px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.5);white-space:nowrap}
 .istrip .ihand b{font:800 19px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.04em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .istrip .ihand b.hint{font:600 14px/1.1 Barlow,sans-serif;letter-spacing:0;color:rgba(255,255,255,.62)}
@@ -931,7 +942,7 @@ nav button.bump{animation:navBump .5s cubic-bezier(.3,1.6,.5,1)}
 #news span{position:absolute;top:50%;left:100%;translate:0 -50%;white-space:nowrap;font:700 14px 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.05em;color:#fff;animation:newsRun 6.5s linear forwards}
 #news span em{font-style:normal;color:var(--gold);font-weight:800;letter-spacing:.14em;margin-right:10px}
 @keyframes newsRun{from{left:100%;transform:translateX(0)}to{left:0;transform:translateX(-100%)}}
-@keyframes newsBox{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+@keyframes newsBox{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}
 /* 19 lamp haze */
 .haze{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;mix-blend-mode:screen}
 .haze i{position:absolute;width:70%;height:45%;border-radius:50%;filter:blur(28px);background:radial-gradient(closest-side,rgba(255,240,210,.12),transparent);animation:hazeDrift 46s ease-in-out infinite alternate;animation-delay:var(--hd2,0s)}
@@ -1255,6 +1266,17 @@ header nav{margin-left:auto}
 .sdeck .burn i:nth-child(2){transform:rotate(96deg) translate(2px,-3px)}.sdeck .burn i:nth-child(3){transform:rotate(78deg) translate(-2px,2px)}
 .sdeck .burn i.new{animation:burnIn .01s .34s both}
 @keyframes burnIn{from{opacity:0}}
+/* the burn pile smoulders: a glowing charred corner on the top card, a little flame and a few rising embers */
+.sdeck .burn i:last-of-type::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 78% 82%,rgba(18,8,2,.92) 0 16%,rgba(255,110,20,.95) 22%,rgba(255,170,50,.45) 30%,transparent 42%),radial-gradient(circle at 22% 20%,rgba(255,120,30,.55),transparent 28%);animation:smoulder 1.3s var(--clk,0s) ease-in-out infinite alternate}
+@keyframes smoulder{0%{filter:brightness(.85)}100%{filter:brightness(1.35) saturate(1.2)}}
+.sdeck .burn .fl{position:absolute;left:52%;bottom:34%;width:58%;height:80%;translate:-50% 0;transform-origin:50% 100%;pointer-events:none;z-index:2;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 85%,#fff3b0 0 14%,#ffc23a 26%,#ff6a12 48%,rgba(200,40,0,.6) 62%,transparent 72%);mix-blend-mode:screen;filter:blur(.4px);opacity:.9;animation:flick .45s var(--clk,0s) ease-in-out infinite alternate}
+.sdeck .burn .fl+.fl{left:34%;width:40%;height:56%;animation-duration:.37s;animation-delay:calc(var(--clk,0s) - .2s)}
+@keyframes flick{0%{transform:scale(1,1) skewX(-4deg)}50%{transform:scale(.92,1.12) skewX(3deg)}100%{transform:scale(1.05,.9) skewX(-2deg)}}
+.sdeck .burn .em{position:absolute;left:var(--ex);bottom:55%;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 4px 1px #ff7a1a;pointer-events:none;z-index:2;opacity:0;animation:ember 1.9s var(--ed) linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--edx),-26px) scale(.4)}}
+.sdeck .burn.ignite .fl{animation:ignite .5s ease-out both,flick .45s .5s ease-in-out infinite alternate}
+@keyframes ignite{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.35,1.5);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.sdeck .burn .fl,.sdeck .burn .em{display:none}.sdeck .burn i:last-of-type::after{animation:none}}
 .hole .sfl+.sfl{margin-left:calc(var(--w)*-.35)}
 .sfl{position:relative;width:var(--w);height:calc(var(--w)*1.4);flex:none;perspective:calc(var(--w)*8)}
 .sfl .rvf{position:absolute;inset:0;transform-style:preserve-3d;animation:sflip .55s var(--fd) cubic-bezier(.3,1.25,.5,1) both}
@@ -3771,7 +3793,8 @@ function recFrame() {
   try { REC.frames.push({t: performance.now() - REC.t0, st: structuredClone(st), anim: S.anim ? structuredClone(S.anim) : null}); } catch (e) {}
 }
 function recFx(kind, ...args) { if (recLive()) REC.fx.push({t: performance.now() - REC.t0, kind, args}); }
-const canReplay = src => S.over && !S.replaying && !S.outcome && !S.shuffling && (src || REC).frames.length > 2;
+// A past hand can be replayed any time (the live hand pauses and carries on afterwards); the last hand only once it's over.
+const canReplay = src => (S.over || (src && src !== REC)) && !S.replaying && !S.outcome && !S.shuffling && (src || REC).frames.length > 2;
 
 function startReplay(src) {
   src = src || REC;
@@ -3779,7 +3802,7 @@ function startReplay(src) {
   clearTimeout(S.timer);
   const tl = [...src.frames.map(f => ({t: f.t, f})), ...src.fx.map(e => ({t: e.t, e}))].sort((a, b) => a.t - b.t);
   const saved = {};
-  for (const k of [...RKEYS, 'replay', 'replayOpen', 'oddsP', 'anim', 'fast']) saved[k] = S[k];
+  for (const k of [...RKEYS, 'replay', 'replayOpen', 'oddsP', 'anim', 'fast', 'turnDur', 'turnStart', 'undo']) saved[k] = S[k];
   S.rp = {tl, i: 0, speed: 1, saved, paused: false, total: tl.length ? tl[tl.length - 1].t : 1, review: src === REC ? S.review : src.review, rvOpen: false};
   S.replaying = true; S.raiseOpen = false;
   document.getElementById('bigwin')?.remove();
@@ -3844,6 +3867,8 @@ function endReplay() {
   document.getElementById('slam')?.remove();
   g.classList.remove('drama', 'river');
   render();
+  // the hand you were playing picks up where it left off
+  if (!S.over && S.screen === 'game') { if (S.cur == null) S.timer = setTimeout(endRound, delay()); else proceed(); }
 }
 function replayBarH() {
   const rp = S.rp, pc = rp ? Math.round(100 * Math.min(1, (rp.at || 0) / Math.max(1, rp.total))) : 0;
@@ -3882,12 +3907,17 @@ function handBadgeH() {
 
 // Your hand and your chance of winning, side by side in one strip under your nameplate (option A).
 // It always takes the same space (invisible when there's nothing to show), so the table never shifts.
+// Always on the strip: what you've put in this hand, out of the whole pot ($0 until you put chips in).
+function inPotH(put, pot) {
+  const chips = put > 0 ? betChipList(put, 3).map(chipH).join('') : '<span class="chip ghostchip"></span>';
+  return `<div class="iin${put > 0 ? '' : ' zero'}" role="img" aria-label="You've put ${money(put)} into the ${money(pot)} pot"><span class="cstk">${chips}</span><div><small>${g.dataset.mode === 'quick' ? 'IN POT' : 'YOU’VE PUT IN'}</small><b>${money(put)}<em> of ${money(pot)}</em></b></div></div>`;
+}
 function infoStripH() {
   const me = S.players[S.vw];
   if (!me || S.screen !== 'game') return '';
   const hide = hidingMine(), live = me.inHand && !me.folded && me.hole.length === 2;
   const oddsOn = +settings().odds;
-  if (me.busted || (!live && !S.over && !me.folded)) return `<div class="istrip ghost" aria-hidden="true"><div class="ihand"><small>YOUR HAND</small><b>&nbsp;</b></div>${oddsOn ? '<div class="ich"><svg class="iring"></svg><div><small>WIN CHANCE</small><b>&nbsp;</b></div></div>' : ''}</div>`;
+  if (me.busted || (!live && !S.over && !me.folded)) return `<div class="istrip ghost" aria-hidden="true">${oddsOn ? '<div class="ich"><svg class="iring"></svg><div><small>WIN CHANCE</small><b>&nbsp;</b></div></div>' : ''}<div class="ihand"><small>YOUR HAND</small><b>&nbsp;</b></div>${inPotH(0, 0)}</div>`;
   const t = hide ? '' : me.folded ? 'Folded' : humanDesc();
   if (!hide && t && S.hsKey !== S.hand + ':' + t) { S.hsKey = S.hand + ':' + t; S.hsAt = performance.now(); }
   const el = performance.now() - (S.hsAt || 0);
@@ -3911,8 +3941,11 @@ function infoStripH() {
       (pc ? `<circle cx="18" cy="18" r="15" class="fg" style="stroke:${col};color:${col};stroke-dasharray:${dash.toFixed(1)} 95;--d0:${d0.toFixed(1)};--rd:${-Math.round(re)}ms"/>` : '') +
       `</svg><div><small>WIN CHANCE</small><b style="color:${pc == null ? 'rgba(255,255,255,.55)' : col === '#e5484d' ? '#ff8a8a' : col}">${label}</b></div></div>`;
   }
+  // what you've put in this hand, out of the whole pot (it stays after each street's bets are gathered in)
+  const potAll = S.players.reduce((a, p) => a + (p.tot || 0), 0);
+  const inCell = inPotH(me.inHand ? me.tot || 0 : 0, potAll);
   const nuts = !hide && !S.over && heroNuts(), nd = nuts ? performance.now() - (S.nutsAt || 0) : 0;
-  return `<div class="istrip${el < 1300 && !hide ? ' fresh' : ''}${dh < 2800 ? ' hit' : ''}${nuts ? ' nuts' : ''}" style="--hd:${-Math.round(el)}ms;--dd:${-Math.round(Math.min(dh, 99999))}ms;--nd:${-Math.round(nd)}ms">${handCell}${chance}${nuts ? '<em class="nutsp">THE NUTS</em>' : ''}${typeof dead !== 'undefined' && dead ? '<em class="deadp">DRAWING DEAD</em>' : ''}</div>`;
+  return `<div class="istrip${el < 1300 && !hide ? ' fresh' : ''}${dh < 2800 ? ' hit' : ''}${nuts ? ' nuts' : ''}" style="--hd:${-Math.round(el)}ms;--dd:${-Math.round(Math.min(dh, 99999))}ms;--nd:${-Math.round(nd)}ms">${chance}${handCell}${inCell}${nuts ? '<em class="nutsp">THE NUTS</em>' : ''}${typeof dead !== 'undefined' && dead ? '<em class="deadp">DRAWING DEAD</em>' : ''}</div>`;
 }
 function handTxt() {
   if (hidingMine()) return S.players[S.vw].folded ? '' : 'Swipe up to pick up your cards and look';
@@ -5559,7 +5592,10 @@ function news(html) {
   el.id = 'news';
   el.innerHTML = `<span>${html}</span>`;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 6600);
+  // a steady, readable speed: about 65 pixels a second across the screen, never less than 10 seconds
+  const span = el.firstChild, dur = Math.max(10, (innerWidth + span.offsetWidth) / 65);
+  el.style.animationDuration = span.style.animationDuration = dur.toFixed(2) + 's';
+  setTimeout(() => el.remove(), dur * 1000 + 100);
 }
 function camFlashes() {
   if (reduceMotion()) return;
@@ -5911,7 +5947,10 @@ function tableDeckH(skipHuman) {
 function burnH() {
   const n = Math.min(S.burn || 0, 3);
   if (!n || S.shuffling) return '';
-  return `<div class="burn">${Array.from({length: n}, (_, k) => `<i${k === n - 1 && S.anim && S.anim.burn ? ' class="new"' : ''}></i>`).join('')}</div>`;
+  const fresh = S.anim && S.anim.burn;
+  // a little fire on the pile: two flame tongues and three embers drifting up (phases follow the clock, so redraws don't restart them)
+  const fire = n ? '<b class="fl"></b><b class="fl"></b>' + [[30, 0, -6], [58, -700, 5], [72, -1300, -3]].map(([x, d, dx]) => `<b class="em" style="--ex:${x}%;--ed:calc(var(--clk,0s) + ${d}ms);--edx:${dx}px"></b>`).join('') : '';
+  return `<div class="burn${fresh ? ' ignite' : ''}">${Array.from({length: n}, (_, k) => `<i${k === n - 1 && fresh ? ' class="new"' : ''}></i>`).join('')}${fire}</div>`;
 }
 
 function tableStageH(skipHuman) {
@@ -6094,7 +6133,7 @@ document.addEventListener('click', e => {
   }
   switch (act) {
     case 'rpstart': startReplay(); break;
-    case 'rphist': { const h = S.history[+b.dataset.i]; if (h && canReplay(h)) { S.modal = null; renderModal(); startReplay(h); } else { S.histNote = 'Finish the hand you’re playing first, then you can watch a replay.'; renderModal(); } break; }
+    case 'rphist': { const h = S.history[+b.dataset.i]; if (h && canReplay(h)) { S.modal = null; renderModal(); startReplay(h); } else { S.histNote = 'Wait a moment for the cards to be dealt, then tap the hand again to watch its replay.'; renderModal(); } break; }
     case 'rpexit': endReplay(); break;
     case 'rpspeed': if (S.rp) { S.rp.speed = S.rp.speed > 1 ? 1 : 2; render(); } break;
     case 'rppause': if (S.rp) { S.rp.paused = !S.rp.paused; if (!S.rp.paused && S.rp.resume) { const f = S.rp.resume; S.rp.resume = null; f(); } render(); } break;
