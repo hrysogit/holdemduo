@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Tilt+Neon&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07140d;--acc:#2f9e5b;--acc2:#1d7340;--bg1:#0e2a1a;--felt-hi:#16804a;--felt:#11683c;--felt2:#0a3d22;--chip:#e3b02e;--chip2:#fff3c4;--rail:#5b3519;--gold:#f2c14e;--ink:#fff;--dim:rgba(255,255,255,.68);--fold:#c4373a;--call:#2f6fd6;--go:#1f9d55}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -713,6 +713,335 @@ header .lv{color:var(--gold);font-size:12px}
 .seat.pk-dead .pshine{mix-blend-mode:normal;background:radial-gradient(40% 50% at 30% 70%,rgba(60,60,60,.55),transparent 70%),radial-gradient(45% 55% at 70% 40%,rgba(80,80,80,.5),transparent 70%);background-size:100% 100%;animation:deadSmoke 3s var(--pd) ease-out both}
 @keyframes deadSmoke{0%{opacity:0;transform:translateY(10px) scale(.9)}25%,70%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(1.25)}}
 .hcstamp.ham b{border-color:#ff4a3a;color:#ffe0d8;background:rgba(60,8,4,.88);text-shadow:0 0 12px rgba(255,74,58,.85)}
+/* ===== Vice City: a sunset sky over the water, a low sun and palm trees around the room ===== */
+:root[data-room=vice] body{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'><g fill='%23170620'><path d='M51 160C49 122 45 92 49 60h4c-2 30 2 60 7 100z'/><path d='M51 58C40 41 21 36 3 45c17-5 35 0 46 15z'/><path d='M51 58C45 37 30 23 12 22c17 5 31 18 37 37z'/><path d='M51 58c5-23 19-37 37-38-16 6-28 20-34 39z'/><path d='M51 58c14-16 32-19 47-8-15-5-31-2-44 10z'/><path d='M51 58c0-19 4-33 11-45-4 14-6 29-8 46z'/><path d='M51 58C38 60 24 70 18 84c8-12 20-21 33-24z'/><path d='M53 58c13 2 25 12 29 26-6-12-16-21-29-24z'/></g></svg>") left -4vmin bottom 4% / auto 26vmin no-repeat,radial-gradient(circle at 74% 15%,rgba(255,222,130,.95) 0 3.6vmin,rgba(255,130,95,.5) 5vmin,transparent 12vmin),linear-gradient(180deg,#24093f 0%,#5a1a66 6%,#b13274 12%,#f06a4f 18%,#ffa25c 21%,#3b1046 21.3%,#2a0d3a 26%,#1c0a2e 45%,#12061c 100%)}
+:root[data-room=vice][data-style=vibrant] body::before{opacity:.5}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* cards: real playing-card corners (they were rounded off like tiles) and a thinner white edge on the backs */
+.card{border-radius:calc(var(--w)*.075)}
+.card.back{border-width:calc(var(--w)*.05)}
+/* the burn pile: real card proportions (it was drawn square, which looked like rounded tiles when turned sideways), and crisper corners on the deck */
+.sdeck{border-radius:calc(var(--w)*.06)}
+.sdeck .burn{left:-4%;top:calc(100% + 8px);width:108%;height:calc(var(--w)*.62)}
+.sdeck .burn i{inset:auto;left:50%;top:50%;width:calc(var(--w)*.5);height:calc(var(--w)*.7);margin:calc(var(--w)*-.35) 0 0 calc(var(--w)*-.25);border-radius:calc(var(--w)*.05)}
+/* 1 rolling digits: each digit that changes rolls up into place */
+.odd{display:inline-block;font-variant-numeric:tabular-nums}
+.odd.roll{animation:odRoll .16s ease-out both}
+@keyframes odRoll{from{transform:translateY(55%);opacity:.15;filter:blur(.6px)}}
+/* 3 a light runs round the winner's nameplate */
+@property --wa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.plate .wtrace{position:absolute;inset:-3px;border-radius:99px;padding:3px;pointer-events:none;background:conic-gradient(from var(--wa),transparent 0 64%,rgba(255,231,163,.35) 76%,#ffe7a3 86%,#fff 89%,transparent 93%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wtrace 1.15s var(--wt) linear 2 both,wtFade 2.3s var(--wt) linear both}
+@keyframes wtrace{from{--wa:0deg}to{--wa:360deg}}
+@keyframes wtFade{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+/* 19 tilt the phone and a sheen moves across your face-up cards */
+:root[data-sheen] .card:not(.back)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:.7;background:linear-gradient(115deg,transparent 32%,rgba(150,195,255,.28) 44%,rgba(255,255,255,.8) 50%,rgba(255,170,215,.26) 56%,transparent 68%) calc(50% + var(--shx,0) * 1.8%) calc(50% + var(--shy,0) * 1.4%)/320% 320% no-repeat}
+@media (prefers-reduced-motion:reduce){.odd.roll,.plate .wtrace{animation:none}.plate .wtrace{display:none}:root[data-sheen] .card:not(.back)::before{display:none}}
+/* topping up the whiskey: a stream pours down from the top of the screen */
+.pour{position:fixed;top:0;z-index:57;pointer-events:none;width:5px;margin-left:-2.5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,rgba(150,70,10,.9),#f0a845 40%,#ffd08a 55%,#c66d1c);box-shadow:0 0 6px rgba(240,160,60,.55);transform-origin:50% 0}
+.pour::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(180deg,rgba(255,255,255,.0) 0 14px,rgba(255,240,200,.45) 14px 18px);animation:pourFlow .25s linear infinite}
+@keyframes pourFlow{to{background-position:0 18px}}
+.pour.in{animation:pourIn .35s cubic-bezier(.5,0,1,1) both}
+@keyframes pourIn{from{transform:scaleY(0)}}
+.pour.out{animation:pourOut .35s ease-in both}
+@keyframes pourOut{to{clip-path:inset(100% 0 0 0)}}
+.psplash{position:fixed;z-index:58;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#f6bd62;animation:pSplash .5s ease-out both}
+@keyframes pSplash{to{transform:translate(var(--x),var(--y));opacity:0}}
+/* the whiskey glass: tap it and drink, seen through your own eyes */
+.glass{pointer-events:auto!important;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none;font:inherit}
+.glass::after{content:'';position:absolute;inset:-12px}
+.drink{position:fixed;inset:0;z-index:95;pointer-events:none;perspective:900px;overflow:hidden}
+.drink .dk{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,176,72,.55),rgba(150,72,14,.78) 70%,rgba(70,28,4,.9));-webkit-backdrop-filter:blur(7px) sepia(.6);backdrop-filter:blur(7px) sepia(.6)}
+.drink .dg{position:absolute;left:50%;bottom:-6vh;width:min(86vw,62vh);translate:-50% 0;transform-origin:50% 50%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.drink .dg svg{display:block;width:100%;height:auto;overflow:visible}
+.drink .lq{transform-box:fill-box;transform-origin:50% 100%}
+/* ===== Part 9 ===== */
+/* starting-hand grids (Stats and Help) */
+.shg{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:6px 0 4px}
+.shg button,.shg span{aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:4px;padding:0;font:700 clamp(7px,2.3vw,11px)/1 'Barlow Condensed',Barlow,sans-serif;color:rgba(255,255,255,.85);background:rgba(255,255,255,.05);animation:shIn .35s calc(var(--k) * 4ms) ease-out both}
+.shg .sel{outline:2px solid #fff;outline-offset:1px;z-index:1}
+.shg .dim{opacity:.22}
+@keyframes shIn{from{transform:scale(.4);opacity:0}}
+.shkey{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:rgba(255,255,255,.7);margin:4px 0 10px}
+.shkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.shinfo{min-height:20px;font-size:13px;color:rgba(255,255,255,.85);margin:6px 0 12px}
+.shpos{margin:8px 0 4px}
+.cbm{font-size:.6em;margin-left:2px;vertical-align:.15em}
+/* colour-blind mode: hollow red suits; blue and orange instead of green and red, with arrows */
+:root[data-cb] .card.red:not(.back) i,:root[data-cb] .card.red:not(.back) .pip{color:transparent!important;-webkit-text-stroke:max(1px,calc(var(--w)*.03)) #d0202e;text-shadow:none!important}
+:root[data-cb] .card.red:not(.back) b{text-decoration:underline;text-decoration-thickness:max(1px,calc(var(--w)*.03));text-underline-offset:max(1px,calc(var(--w)*.04))}
+:root[data-cb] .eqb.up,:root[data-cb] .hrow .hd.up{color:#7cc4ff}:root[data-cb] .eqb.dn,:root[data-cb] .hrow .hd.dn{color:#ffb45c}
+:root[data-cb] .eqb.up::before,:root[data-cb] .hrow .hd.up::before{content:'▲ ';font-size:.8em}
+:root[data-cb] .eqb.dn::before,:root[data-cb] .hrow .hd.dn::before{content:'▼ ';font-size:.8em}
+:root[data-cb] .trwhy.good{background:rgba(62,155,255,.16);border-color:rgba(62,155,255,.6)}:root[data-cb] .trwhy.good h3{color:#7cc4ff}:root[data-cb] .trwhy.good h3::before{content:'✓ '}
+:root[data-cb] .trwhy.bad{background:rgba(255,159,28,.16);border-color:rgba(255,159,28,.6)}:root[data-cb] .trwhy.bad h3{color:#ffb45c}:root[data-cb] .trwhy.bad h3::before{content:'✗ '}
+/* 16 Riverboat rain after lightning */
+.rain{position:fixed;inset:0;z-index:56;pointer-events:none;overflow:hidden;animation:rainLife 5s linear both}
+.rain i{position:absolute;top:-12vh;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(transparent,rgba(200,220,255,.7));rotate:8deg;animation:rainDrop var(--d) var(--dl) linear infinite}
+@keyframes rainDrop{to{transform:translate(-14vh,125vh)}}
+@keyframes rainLife{0%{opacity:0}8%,75%{opacity:1}100%{opacity:0}}
+.rain b{position:absolute;top:var(--y);left:var(--x);width:6px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(190,215,255,.35) 60%,transparent);animation:streak var(--d) var(--dl) ease-in both}
+@keyframes streak{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(38vh)}}
+/* 17 Ice Palace frost creeps in when you face a big bet */
+.frost{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(205,232,255,.18) 70%,rgba(225,242,255,.5) 88%,rgba(245,251,255,.75));-webkit-mask:radial-gradient(ellipse at center,transparent 45%,#000 80%);mask:radial-gradient(ellipse at center,transparent 45%,#000 80%);animation:frostIn 2.6s var(--fr) ease-out both}
+.frost::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='white' stroke-opacity='.55' stroke-width='1' fill='none'%3E%3Cpath d='M20 10l12 18M32 28l14-6M32 28l-4 16M80 5l-6 22M74 27l16 8M74 27l-14 10M100 70l-18 6M82 76l4 16M82 76l-10-12M30 90l16-6M46 84l6 16M46 84l2-16'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px;opacity:.7}
+@keyframes frostIn{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
+/* 18 Neon Night: the sign buzzes and flickers after a big loss */
+.neon.buzz{animation:neonBuzz 2s var(--bz) steps(1) both}
+@keyframes neonBuzz{0%{opacity:.15}5%{opacity:1}9%{opacity:.25}13%{opacity:.9}18%{opacity:.1}22%{opacity:.8;translate:.5px 0}30%{opacity:.35}36%{opacity:1;translate:0 0}48%{opacity:.5}52%{opacity:1}70%{opacity:.7}74%,100%{opacity:1}}
+/* 19 Monte Carlo champagne */
+.cork{position:fixed;left:50%;bottom:18vh;z-index:58;width:12px;height:16px;border-radius:40% 40% 30% 30%;background:linear-gradient(#e7c58a,#b78a4a);pointer-events:none;animation:corkFly 1.3s cubic-bezier(.2,.7,.4,1) both}
+@keyframes corkFly{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(28vw,-72vh) rotate(720deg);opacity:0}}
+.bubbles{position:fixed;inset:0;z-index:57;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(255,236,170,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.8),rgba(255,226,140,.2) 45%,transparent 70%);animation:bubbleUp var(--d) var(--dl) ease-in both}
+@keyframes bubbleUp{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(var(--w),-50vh)}100%{transform:translate(calc(var(--w) * -1),-105vh);opacity:0}}
+/* 20 Northern Lights flare when you win */
+.amb .aur.flare{animation:aurora var(--fd) var(--fdl) ease-in-out infinite alternate,aurFlare 3.2s var(--fl) ease-out both}
+@keyframes aurFlare{0%{opacity:.55;filter:blur(18px) brightness(1)}18%{opacity:1;filter:blur(14px) brightness(2.1) saturate(1.4)}100%{opacity:.55;filter:blur(18px) brightness(1)}}
+@media (prefers-reduced-motion:reduce){.rain,.cork,.bubbles{display:none}.frost{animation:none}.neon.buzz{animation:none}.shg button,.shg span{animation:none}}
+/* ===== Part 8: room moments and the quick theme switch ===== */
+/* 16 shooting stars over Northern Lights and Ice Palace */
+.amb .sstar{position:fixed;top:var(--sy);left:var(--sx);width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));rotate:24deg;opacity:0;animation:sstar var(--fd) var(--fdl) linear infinite}
+@keyframes sstar{0%,90%{opacity:0;transform:translateX(0)}91%{opacity:1}97%{opacity:.9}100%{opacity:0;transform:translateX(42vw)}}
+/* 17 Riverboat lightning on an all-in */
+.bolt{position:fixed;inset:0;z-index:60;pointer-events:none;animation:boltFlash .9s ease-out both}
+.bolt::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--bx) 0,rgba(230,240,255,.85),rgba(200,215,255,.25) 45%,transparent 75%)}
+.bolt svg{position:absolute;top:0;left:var(--bx);height:42vh;width:auto;translate:-50% 0;filter:drop-shadow(0 0 6px #cfe0ff) drop-shadow(0 0 16px #9fb8ff)}
+@keyframes boltFlash{0%{opacity:0}6%{opacity:1}14%{opacity:.15}22%{opacity:.9}40%{opacity:.25}100%{opacity:0}}
+/* 18 Vice City fireworks over the water on a big win */
+.vfw{position:fixed;z-index:58;pointer-events:none;width:0;height:0}
+.vfw i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:vfwBurst 1.4s cubic-bezier(.15,.8,.3,1) both}
+@keyframes vfwBurst{0%{transform:translate(0,0) scale(1.2);opacity:1}70%{opacity:.9}100%{transform:translate(var(--x),calc(var(--y) + 30px)) scale(.4);opacity:0}}
+.vfw b{position:absolute;left:-1px;width:2px;height:22px;background:linear-gradient(transparent,var(--c));animation:vfwTrail .55s ease-in both;bottom:0}
+@keyframes vfwTrail{from{transform:translateY(40vh);opacity:.9}to{transform:translateY(0);opacity:0}}
+/* 19 the Monte Carlo chandelier sways and tinkles over a big pot */
+.amb .chand.big{animation:chandSway 1.6s ease-in-out infinite alternate;transform-origin:50% 0}
+.amb .chand.big .bulb{animation-duration:.5s}
+@keyframes chandSway{from{rotate:-3deg}to{rotate:3deg}}
+/* 20 Macau lanterns float up into the sky when you win */
+.skylant{position:fixed;bottom:-60px;left:var(--lx);z-index:57;pointer-events:none;width:22px;height:30px;border-radius:45%;background:radial-gradient(circle at 50% 45%,#ffd08a,#ff7a2f 50%,#c0301e);box-shadow:0 0 18px 6px rgba(255,140,60,.45);animation:skyLant var(--fd) var(--dl) cubic-bezier(.4,0,.6,1) both}
+@keyframes skyLant{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(var(--dx),-55vh) rotate(-5deg)}85%{opacity:.85}100%{transform:translate(calc(var(--dx) * -.4),-112vh) rotate(4deg);opacity:0}}
+/* quick theme switch: hold the settings cog */
+header [data-act=settings].holding{animation:cogHold .5s linear both}
+@keyframes cogHold{to{transform:rotate(90deg) scale(1.15)}}
+.qts{position:fixed;z-index:80;top:calc(env(safe-area-inset-top) + 56px);right:max(10px,env(safe-area-inset-right));width:min(310px,92vw);padding:10px;border-radius:18px;background:rgba(14,16,22,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.55);transform-origin:92% 0;animation:qtsIn .32s cubic-bezier(.2,1.2,.4,1) both}
+.qts.out{animation:qtsOut .2s ease-in both}
+@keyframes qtsIn{from{transform:scale(.6);opacity:0}}
+@keyframes qtsOut{to{transform:scale(.8);opacity:0}}
+.qts h4{margin:2px 4px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.qts .qg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qts button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,255,255,.06);color:#fff;font:600 12px/1.15 inherit;text-align:left;animation:qtsItem .3s calc(var(--qi) * 25ms) ease-out both}
+.qts button.on{border-color:var(--acc)}
+.qts .mini{flex:none;width:34px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+@keyframes qtsItem{from{transform:translateY(6px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.amb .sstar,.amb .chand.big,.bolt svg{animation:none}.skylant,.vfw{display:none}}
+/* ===== Animations, part 7 ===== */
+/* 4 the riffle finishes with the cards arching into a bridge */
+.sdeck .bridge{position:absolute;left:-30%;right:-30%;bottom:40%;height:70%;border:2px solid #f4f4f4;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,var(--b1,#2a47a6),var(--b2,#1c3282));transform-origin:50% 100%;opacity:0;animation:bridge .55s .7s cubic-bezier(.3,1.2,.5,1) both;box-shadow:0 -2px 6px rgba(0,0,0,.35)}
+.sdeck .bridge::after{content:'';position:absolute;inset:3px 6px 0;border-top:1px solid rgba(255,255,255,.4);border-radius:inherit}
+@keyframes bridge{0%{transform:scaleY(.1);opacity:0}25%{opacity:1}55%{transform:scaleY(1)}100%{transform:scaleY(.05);opacity:0}}
+/* 13 the raise button glows red when the only raise left is all in */
+.btns .btn.go.onlyallin{box-shadow:0 0 0 2px rgba(255,80,80,.65),0 0 18px rgba(255,60,60,.55);animation:onlyAllin 1.3s var(--clk,0s) ease-in-out infinite}
+@keyframes onlyAllin{50%{box-shadow:0 0 0 2px rgba(255,120,120,.9),0 0 28px rgba(255,60,60,.8)}}
+/* 14 swipe your cards down to fold */
+.seat.hero .hole.swipefold{transition:transform .25s ease-in,opacity .25s;transform:translateY(60px) rotate(-6deg)!important;opacity:0}
+.seat.hero .hole.dragdown{transition:none}
+/* 17 a whiskey glass on the rail; the drink sloshes when someone shoves */
+.glass{position:absolute;right:5%;bottom:6%;z-index:1;width:var(--gw,26px);height:calc(var(--gw,26px)*1.15);pointer-events:none;border-radius:2px 2px 6px 6px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 30%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 -5px 0 rgba(255,255,255,.12);overflow:hidden}
+.glass .liq{position:absolute;left:0;right:0;bottom:0;height:calc(52% * var(--lv,1));transition:height .9s ease;background:linear-gradient(180deg,#d98b2b,#9a4f12);opacity:.85;transform-origin:50% 100%}
+.glass .liq::before{content:'';position:absolute;left:-10%;right:-10%;top:-2px;height:4px;border-radius:50%;background:#f0b35a}
+.glass .ice{position:absolute;left:22%;bottom:30%;width:38%;height:30%;border-radius:3px;background:rgba(235,248,255,.55);border:1px solid rgba(255,255,255,.7);rotate:-12deg}
+.glass.slosh .liq{animation:slosh 1.6s var(--sl,0s) ease-out both}
+.glass.slosh .ice{animation:iceBob 1.6s var(--sl,0s) ease-out both}
+@keyframes slosh{0%{transform:none}10%{transform:skewY(-14deg) translateY(-6%)}25%{transform:skewY(11deg)}40%{transform:skewY(-7deg)}55%{transform:skewY(4deg)}75%{transform:skewY(-2deg)}100%{transform:none}}
+@keyframes iceBob{15%{translate:-2px -3px;rotate:4deg}35%{translate:2px 1px;rotate:-18deg}60%{translate:-1px -1px;rotate:-8deg}100%{translate:0 0;rotate:-12deg}}
+/* 18 a moth flutters round the neon sign now and then */
+.neon .moth{position:absolute;left:50%;top:40%;width:.28em;height:.2em;pointer-events:none;animation:mothPath 17s var(--nd,0s) linear infinite}
+.neon .moth::before,.neon .moth::after{content:'';position:absolute;top:0;width:55%;height:100%;background:#d9c7a8;border-radius:60% 40% 60% 40%;opacity:.9;animation:mothFlap .09s linear infinite alternate}
+.neon .moth::before{left:0;transform-origin:100% 50%}.neon .moth::after{right:0;transform-origin:0 50%;scale:-1 1}
+@keyframes mothFlap{to{transform:scaleX(.25)}}
+@keyframes mothPath{0%,62%{opacity:0;translate:-4em -1.5em}64%{opacity:1}68%{translate:-1.5em -.8em}72%{translate:1.6em -1.1em}76%{translate:.4em .2em}80%{translate:2.2em -.3em}84%{translate:-.8em -.9em}88%{translate:1.2em .4em}92%{opacity:1;translate:3.5em -1.8em}94%,100%{opacity:0;translate:5em -2.5em}}
+/* 19 to 25 the themed rooms */
+.amb.still *{animation:none!important}
+.amb{position:absolute;inset:0;z-index:0;pointer-events:none}
+.amb .flake,.amb .fly{position:fixed}
+.amb .aur{position:fixed}
+.amb .flake{position:absolute;top:-4%;width:var(--fs);height:var(--fs);border-radius:50%;background:#fff;opacity:.75;filter:blur(.4px);animation:flake var(--fd) var(--fdl) linear infinite}
+@keyframes flake{from{transform:translate(0,0)}to{transform:translate(var(--fx),110vh)}}
+.amb .fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#f6ff9a;box-shadow:0 0 6px 2px rgba(220,255,90,.8);animation:flyWander var(--fd) var(--fdl) ease-in-out infinite alternate,flyBlink 2.6s var(--fdl) ease-in-out infinite}
+@keyframes flyWander{to{transform:translate(var(--fx),var(--fy))}}
+@keyframes flyBlink{0%,100%{opacity:.1}45%,60%{opacity:1}}
+.amb .aur{position:absolute;left:-20%;width:140%;height:26%;border-radius:50%;filter:blur(18px);opacity:.55;mix-blend-mode:screen;animation:aurora var(--fd) var(--fdl) ease-in-out infinite alternate}
+.amb .aur.a{top:-6%;background:linear-gradient(90deg,transparent,#2bffa8 25%,#21d3c8 45%,#7b5cff 70%,transparent)}
+.amb .aur.b{top:2%;height:18%;background:linear-gradient(90deg,transparent,#7b5cff 20%,#2bffa8 55%,transparent 85%);opacity:.4}
+@keyframes aurora{0%{transform:translateX(-6%) skewX(-12deg) scaleY(.8)}100%{transform:translateX(6%) skewX(10deg) scaleY(1.15)}}
+.amb .chand{position:absolute;left:50%;top:-2px;translate:-50% 0;width:120px;height:60px}
+.amb .chand::before{content:'';position:absolute;left:50%;top:0;width:2px;height:22px;background:linear-gradient(#8a6a32,#c9a54a)}
+.amb .chand .arm{position:absolute;left:10px;right:10px;top:22px;height:22px;border:2px solid #c9a54a;border-top:0;border-radius:0 0 60px 60px/0 0 22px 22px}
+.amb .chand .bulb{position:absolute;top:var(--by);left:var(--bx);width:6px;height:6px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px 2px rgba(255,230,160,.8),0 0 18px 4px rgba(255,210,120,.35);animation:twinkle var(--fd) var(--fdl) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.75;scale:1}50%{opacity:1;scale:1.35}}
+.amb .chand .gl{position:absolute;left:50%;top:30px;width:200px;height:120px;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,225,160,.18),transparent);pointer-events:none}
+.amb .lant{position:absolute;top:0;left:var(--lx);width:22px;height:60px;transform-origin:50% 0;animation:lanternSwing var(--fd) var(--fdl) ease-in-out infinite alternate}
+.amb .lant::before{content:'';position:absolute;left:50%;top:0;width:1px;height:22px;background:rgba(255,220,160,.6)}
+.amb .lant i{position:absolute;left:0;top:22px;width:22px;height:28px;border-radius:45%;background:radial-gradient(circle at 50% 45%,#ffb067,#e0352b 55%,#8e1414);box-shadow:0 0 14px 3px rgba(255,90,50,.45);border-top:3px solid #d9a42c;border-bottom:3px solid #d9a42c}
+.amb .lant i::after{content:'';position:absolute;left:50%;bottom:-11px;width:2px;height:8px;translate:-50% 0;background:#d9a42c}
+@keyframes lanternSwing{from{rotate:-6deg}to{rotate:6deg}}
+.amb .palm{position:fixed;width:auto;transform-origin:50% 100%;animation:palmSway var(--fd) var(--fdl) ease-in-out infinite alternate}
+@keyframes palmSway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.amb .boat{position:fixed;top:calc(21vh - 4px);width:3px;height:3px;border-radius:50%;background:#fff3c8;box-shadow:0 0 5px 2px rgba(255,230,160,.8),7px 0 0 -1px #ff6b6b;animation:boatSail var(--fd) var(--fdl) linear infinite}
+@keyframes boatSail{from{left:-5%}to{left:105%}}
+.amb .tube{position:absolute;left:4%;right:4%;height:3px;border-radius:3px;background:#ff3fc0;box-shadow:0 0 8px #ff3fc0,0 0 20px #ff3fc0;opacity:.5;animation:tubePulse var(--bp) var(--fdl) ease-in-out infinite}
+.amb .tube.t{top:2%}.amb .tube.b{bottom:2%;background:#22c4ff;box-shadow:0 0 8px #22c4ff,0 0 20px #22c4ff}
+@keyframes tubePulse{0%,100%{opacity:.35}50%{opacity:.85}}
+:root[data-room=vice] body{background-size:auto}
+/* 26 to 30 menus and screens */
+.modal.fresh .hrow{animation:rowIn .4s calc(var(--ri) * 40ms) cubic-bezier(.2,.9,.3,1) both}
+@keyframes rowIn{from{transform:translateX(26px);opacity:0}}
+.modal.fresh .ach{animation:achFlip .55s calc(.25s + var(--ai) * 45ms) cubic-bezier(.3,1.2,.5,1) both}
+@keyframes achFlip{from{transform:perspective(500px) rotateY(-90deg);opacity:0}}
+.modal.fresh .ach:not(.lock){position:relative;overflow:hidden}
+.modal.fresh .ach:not(.lock)::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.35) 50%,transparent 65%);transform:translateX(-120%);animation:achShine .8s calc(.7s + var(--ai) * 45ms) ease-out both}
+@keyframes achShine{to{transform:translateX(120%)}}
+.savs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.savs i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 11px Barlow,sans-serif;font-style:normal;color:#fff;background:hsl(var(--h) 45% 42%);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.savs i.me{background:#b98d2c}
+.savs i.new{animation:savPop .45s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes savPop{from{transform:scale(0);opacity:0}}
+.tgl.on.just::after{content:'';position:absolute;right:2px;top:50%;width:34px;height:34px;margin:-17px -4px 0 0;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.95) 0 8deg,transparent 8deg 45deg);-webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%);mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%);animation:tglSpark .45s ease-out both}
+@keyframes tglSpark{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sdeck .bridge,.btns .btn.go.onlyallin,.glass .liq,.glass .ice,.neon .moth,.amb,.modal.fresh .hrow,.modal.fresh .ach,.modal.fresh .ach::after,.savs i.new,.tgl.on.just::after{animation:none!important}.amb,.neon .moth{display:none}}
+/* ===== Animations, part 6 ===== */
+/* 3 side pots: the chips split into one pile per pot, pulling apart as a side pot forms */
+.pstacks.multi{gap:12px}
+.pstacks.multi .pgrp{display:flex;align-items:flex-end;gap:2px;animation:pullApart .6s var(--sd,0s) cubic-bezier(.3,1.3,.5,1) both}
+@keyframes pullApart{from{transform:translateX(calc(var(--pk) * -18px))}}
+/* 4 a big bet lands with a couple of chips bouncing off the stack */
+.cstk .splash{position:absolute;left:50%;bottom:0;width:0;height:0;pointer-events:none}
+.cstk{position:relative}
+.cstk .splash .chip{position:absolute;left:0;bottom:0;font-size:.85em;animation:chipSplash .7s .12s cubic-bezier(.3,.7,.4,1) both}
+@keyframes chipSplash{0%{transform:translate(-50%,0);opacity:0}12%{opacity:1}45%{transform:translate(calc(-50% + var(--sx) * 1em),-1.2em) rotate(calc(var(--sx) * 50deg))}80%{transform:translate(calc(-50% + var(--sx) * 1.25em),0) rotate(calc(var(--sx) * 20deg));opacity:1}100%{transform:translate(calc(-50% + var(--sx) * 1.25em),0) rotate(calc(var(--sx) * 20deg));opacity:0}}
+/* 13 new high */
+.nhconf{position:fixed;z-index:70;width:7px;height:11px;border-radius:2px;pointer-events:none}
+.newhigh{position:fixed;z-index:71;translate:-50% -100%;pointer-events:none;display:grid;justify-items:center;padding:6px 14px 5px;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#e0a93a);color:#2a1c00;font:800 18px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.12em;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:newHigh 2.4s cubic-bezier(.2,1.2,.4,1) both}
+.newhigh small{font:700 13px/1.2 Barlow,sans-serif;letter-spacing:0}
+@keyframes newHigh{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.1);opacity:1}20%{transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+/* 15 heat haze rising off a pot over 50 big blinds */
+.potbox .haze{position:absolute;left:50%;bottom:55%;width:160%;height:170%;translate:-50% 0;pointer-events:none;z-index:-1}
+.potbox .haze i{position:absolute;bottom:0;width:34%;height:100%;border-radius:50%;background:radial-gradient(50% 50% at 50% 60%,rgba(255,215,170,.16),rgba(255,160,80,.05) 60%,transparent 72%);filter:blur(3px);opacity:0;animation:hazeRise 2.6s var(--hd) ease-in-out infinite}
+.potbox .haze i:nth-child(1){left:8%}.potbox .haze i:nth-child(2){left:33%;animation-duration:3.1s}.potbox .haze i:nth-child(3){left:58%;animation-duration:2.3s}
+@keyframes hazeRise{0%{transform:translateY(30%) scaleX(.8) skewX(0);opacity:0}30%{opacity:.9}60%{transform:translateY(-10%) scaleX(1.1) skewX(6deg)}100%{transform:translateY(-45%) scaleX(.7) skewX(-4deg);opacity:0}}
+/* 19 a board card held down lifts up big */
+#lift{position:fixed;z-index:80;translate:0 0;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.board .card.lifting{opacity:.35}
+@media (prefers-reduced-motion:reduce){.pstacks.multi .pgrp,.cstk .splash .chip,.newhigh,.potbox .haze i{animation:none}.cstk .splash,.potbox .haze{display:none}}
+/* ===== Card front designs (Settings › Table › Card front design). Classic centre is the plain card above. ===== */
+.card .cn,.card .pp,.card .fr{display:none}
+.card .cn{position:absolute;font:700 calc(var(--w)*.2)/.9 'Barlow Condensed',Barlow,sans-serif;text-align:center}
+.card .cn.a{left:calc(var(--w)*.07);top:calc(var(--w)*.06)}.card .cn.b{right:calc(var(--w)*.07);top:calc(var(--w)*.06)}
+.card .cn.c{left:calc(var(--w)*.07);bottom:calc(var(--w)*.06);rotate:180deg}.card .cn.d{right:calc(var(--w)*.07);bottom:calc(var(--w)*.06);rotate:180deg}
+.card .cn small{display:block;font-size:.8em;font-family:system-ui,sans-serif}
+.card:not(.back){position:relative;overflow:hidden}
+/* 2 jumbo index */
+:root[data-front=jumbo] :not(.fdsw)>.card:not(.back),.fdsw[data-front=jumbo]>.card:not(.back){align-items:flex-start;justify-content:flex-start;padding:calc(var(--w)*.05) calc(var(--w)*.09);box-sizing:border-box}
+:root[data-front=jumbo] :not(.fdsw)>.card:not(.back) b,.fdsw[data-front=jumbo]>.card:not(.back) b{font-size:calc(var(--w)*.58);line-height:.92}
+:root[data-front=jumbo] :not(.fdsw)>.card:not(.back) i,.fdsw[data-front=jumbo]>.card:not(.back) i{font-size:calc(var(--w)*.4);margin-top:calc(var(--w)*.02)}
+:root[data-front=jumbo] :not(.fdsw)>.card:not(.back)::after,.fdsw[data-front=jumbo]>.card:not(.back)::after{content:attr(data-s);position:absolute;right:calc(var(--w)*.06);bottom:calc(var(--w)*.02);font-size:calc(var(--w)*.5);line-height:1;opacity:.15}
+/* 3 traditional pips (falls back to the plain card when it's small) */
+:root[data-front=pips] :not(.fdsw)>.card.pf:not(.tiny) .cn.a,.fdsw[data-front=pips]>.card.pf:not(.tiny) .cn.a,:root[data-front=pips] :not(.fdsw)>.card.pf:not(.tiny) .cn.d,.fdsw[data-front=pips]>.card.pf:not(.tiny) .cn.d{display:block}
+:root[data-front=pips] :not(.fdsw)>.card.pf.num:not(.tiny)>b,.fdsw[data-front=pips]>.card.pf.num:not(.tiny)>b,:root[data-front=pips] :not(.fdsw)>.card.pf.num:not(.tiny)>i,.fdsw[data-front=pips]>.card.pf.num:not(.tiny)>i{display:none}
+:root[data-front=pips] :not(.fdsw)>.card.pf.num:not(.tiny) .pp,.fdsw[data-front=pips]>.card.pf.num:not(.tiny) .pp{display:block;position:absolute;inset:0}
+.card .pp span{position:absolute;translate:-50% -50%;font-size:calc(var(--w)*.18);line-height:1}
+.card .pp span.dn{rotate:180deg}
+:root[data-front=pips] :not(.fdsw)>.card.pf.ace:not(.tiny)>b,.fdsw[data-front=pips]>.card.pf.ace:not(.tiny)>b{display:none}
+:root[data-front=pips] :not(.fdsw)>.card.pf.ace:not(.tiny)>i,.fdsw[data-front=pips]>.card.pf.ace:not(.tiny)>i{font-size:calc(var(--w)*.62)}
+:root[data-front=pips] :not(.fdsw)>.card.pf.face:not(.tiny) .fr,.fdsw[data-front=pips]>.card.pf.face:not(.tiny) .fr{display:block;position:absolute;left:22%;right:22%;top:16%;bottom:16%;border:max(1px,calc(var(--w)*.018)) solid currentColor;border-radius:calc(var(--w)*.05);opacity:.75}
+:root[data-front=pips] :not(.fdsw)>.card.pf.face:not(.tiny)>b,.fdsw[data-front=pips]>.card.pf.face:not(.tiny)>b{font-size:calc(var(--w)*.36)}
+:root[data-front=pips] :not(.fdsw)>.card.pf.face:not(.tiny)>i,.fdsw[data-front=pips]>.card.pf.face:not(.tiny)>i{font-size:calc(var(--w)*.3)}
+/* 4 soft minimal */
+:root[data-front=soft] :not(.fdsw)>.card:not(.back),.fdsw[data-front=soft]>.card:not(.back){background:#f4f1ea;color:#262626}
+:root[data-front=soft] :not(.fdsw)>.card.red:not(.back),.fdsw[data-front=soft]>.card.red:not(.back){background:#f7ecec;color:#c42a33}
+:root[data-front=soft] :not(.fdsw)>.card:not(.back) b,.fdsw[data-front=soft]>.card:not(.back) b{font:400 calc(var(--w)*.5)/1 Barlow,sans-serif;letter-spacing:-.03em}
+:root[data-front=soft] :not(.fdsw)>.card:not(.back) i,.fdsw[data-front=soft]>.card:not(.back) i{font-size:calc(var(--w)*.2);margin-top:calc(var(--w)*.06)}
+/* 5 vintage ivory */
+:root[data-front=vintage] :not(.fdsw)>.card:not(.back),.fdsw[data-front=vintage]>.card:not(.back){background:#f3e9d2;color:#2a1d0c;box-shadow:inset 0 0 0 calc(var(--w)*.05) #f3e9d2,inset 0 0 0 calc(var(--w)*.065) #8a6a32,inset 0 0 0 calc(var(--w)*.09) #f3e9d2,inset 0 0 0 calc(var(--w)*.1) rgba(138,106,50,.6),0 2px 6px rgba(0,0,0,.45)}
+:root[data-front=vintage] :not(.fdsw)>.card.red:not(.back),.fdsw[data-front=vintage]>.card.red:not(.back){color:#9c1c22}
+:root[data-front=vintage] :not(.fdsw)>.card:not(.back) b,.fdsw[data-front=vintage]>.card:not(.back) b{font:400 calc(var(--w)*.46)/1 Georgia,'Times New Roman',serif;letter-spacing:0}
+:root[data-front=vintage] :not(.fdsw)>.card:not(.back) i,.fdsw[data-front=vintage]>.card:not(.back) i{font-size:calc(var(--w)*.3)}
+/* 6 midnight */
+:root[data-front=midnight] :not(.fdsw)>.card:not(.back),.fdsw[data-front=midnight]>.card:not(.back){background:#141418;color:#dff8ff;box-shadow:inset 0 0 0 max(1px,calc(var(--w)*.025)) #8fe3ff,0 0 calc(var(--w)*.12) rgba(143,227,255,.35),0 2px 6px rgba(0,0,0,.55)}
+:root[data-front=midnight] :not(.fdsw)>.card:not(.back) i,.fdsw[data-front=midnight]>.card:not(.back) i{color:#8fe3ff;text-shadow:0 0 calc(var(--w)*.08) #8fe3ff}
+:root[data-front=midnight] :not(.fdsw)>.card.red:not(.back),.fdsw[data-front=midnight]>.card.red:not(.back){color:#ffe1ee;box-shadow:inset 0 0 0 max(1px,calc(var(--w)*.025)) #ff7ab0,0 0 calc(var(--w)*.12) rgba(255,122,176,.35),0 2px 6px rgba(0,0,0,.55)}
+:root[data-front=midnight] :not(.fdsw)>.card.red:not(.back) i,.fdsw[data-front=midnight]>.card.red:not(.back) i{color:#ff7ab0;text-shadow:0 0 calc(var(--w)*.08) #ff7ab0}
+:root[data-front=midnight][data-c4] :not(.fdsw)>.card.s0:not(.back) i,:root[data-c4] .fdsw[data-front=midnight]>.card.s0:not(.back) i{color:#6bffa8!important;text-shadow:0 0 calc(var(--w)*.08) #2bd16f}
+:root[data-front=midnight][data-c4] :not(.fdsw)>.card.s1:not(.back) i,:root[data-c4] .fdsw[data-front=midnight]>.card.s1:not(.back) i{color:#7ab8ff!important;text-shadow:0 0 calc(var(--w)*.08) #3a84ff}
+:root[data-front=midnight][data-c4] :not(.fdsw)>.card.s0:not(.back) b,:root[data-c4] .fdsw[data-front=midnight]>.card.s0:not(.back) b,:root[data-front=midnight][data-c4] :not(.fdsw)>.card.s1:not(.back) b,:root[data-c4] .fdsw[data-front=midnight]>.card.s1:not(.back) b{color:#eef6ff!important}
+/* 7 four corners */
+:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny) .cn,.fdsw[data-front=corners]>.card:not(.back):not(.tiny) .cn{display:block;font-size:calc(var(--w)*.2)}
+:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny) .cn small,.fdsw[data-front=corners]>.card:not(.back):not(.tiny) .cn small{display:none}
+:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny) .cn.c,.fdsw[data-front=corners]>.card:not(.back):not(.tiny) .cn.c,:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny) .cn.d,.fdsw[data-front=corners]>.card:not(.back):not(.tiny) .cn.d{rotate:0deg}
+:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny)>b,.fdsw[data-front=corners]>.card:not(.back):not(.tiny)>b{display:none}
+:root[data-front=corners] :not(.fdsw)>.card:not(.back):not(.tiny)>i,.fdsw[data-front=corners]>.card:not(.back):not(.tiny)>i{font-size:calc(var(--w)*.62)}
+/* 8 split diagonal */
+:root[data-front=split] :not(.fdsw)>.card:not(.back),.fdsw[data-front=split]>.card:not(.back){background:linear-gradient(to top left,color-mix(in srgb,currentColor 8%,#fff) 50%,#fff 50%)}
+:root[data-front=split] :not(.fdsw)>.card:not(.back) b,.fdsw[data-front=split]>.card:not(.back) b{position:absolute;left:calc(var(--w)*.09);top:calc(var(--w)*.05);font-size:calc(var(--w)*.5)}
+:root[data-front=split] :not(.fdsw)>.card:not(.back) i,.fdsw[data-front=split]>.card:not(.back) i{position:absolute;right:calc(var(--w)*.08);bottom:calc(var(--w)*.04);font-size:calc(var(--w)*.54)}
+.fdsw{display:flex;gap:3px;justify-content:center;padding:2px 0}
+.fdsw .card{box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sw.fronts button{padding:8px 2px}
+/* card back designs: the chosen pattern drawn over every face-down card, the deck, the burn pile and the preview */
+:root:not([data-bk=stripes]) :is(.card.back,.deck,.sdeck,.sdeck .cut,.sdeck .burn i,.sdeck .rif){background:var(--bkimg) center/100% 100% no-repeat,var(--b1)}
+:root:not([data-bk=stripes]) .pvb{background:var(--bkimg) center/100% 100% no-repeat,var(--b1)!important}
+:root:not([data-bk=stripes]) #cwipe>i:not(.logo){background:var(--bkimg) center/100% 100% no-repeat,var(--b1)}   /* the Settings flip card wears your card back design */
+.bdsw{display:block;width:30px;height:42px;border-radius:4px;border:2px solid #f4f4f4;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+/* Settings: the heading and Done stay pinned at the top as you scroll, with the tabs pinned just under them */
+.sheet .sh{z-index:3}
+.sheet .sh+.stabs{top:calc(-14px + var(--shh,60px));z-index:2}
+/* set as my default */
+.sheet .setdef.saved{background:color-mix(in srgb,var(--acc) 35%,rgba(255,255,255,.08));border-color:var(--acc)}
+.sheet .restdef{display:block;margin:10px auto 0}
+/* ===== Settings: live preview + grouped cards ===== */
+.spv{position:relative;height:156px;border-radius:16px;overflow:hidden;margin:2px 0 4px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(120% 95% at 50% 0%,var(--pb),#040806 85%);perspective:520px}
+.spv:not(.sleek)::before{content:'';position:absolute;left:50%;top:-30%;width:80%;height:110%;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,236,190,.16),transparent);pointer-events:none}
+.pvtbl{position:absolute;left:50%;top:18px;width:76%;height:94px;translate:-50% 0;transform-origin:50% 65%;transition:transform .5s cubic-bezier(.3,1,.4,1)}
+.spv.v3d .pvtbl{transform:rotateX(36deg) scale(1.1)}
+.pvfelt{position:absolute;inset:0;border-radius:999px;background:radial-gradient(closest-side,var(--ph),var(--pf) 62%,var(--pe));border:7px solid var(--pr);box-shadow:inset 0 0 16px rgba(0,0,0,.5)}
+.spv:not(.sleek) .pvfelt{box-shadow:inset 0 0 16px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--pf) 55%,transparent)}
+.pvboard{position:absolute;left:50%;top:52%;translate:-50% -40%;display:flex;gap:3px}
+.pvpot{position:absolute;left:50%;top:5px;translate:-50% 0;font-size:11px}
+.pvopp{position:absolute;top:34%;display:flex}.pvopp.l{left:7%}.pvopp.r{right:7%}
+.pvb{display:block;width:13px;height:18px;border-radius:2px;border:1.5px solid #f4f4f4;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pvb+.pvb{margin-left:-6px;rotate:8deg}
+.pvme{position:absolute;left:50%;bottom:9px;translate:-50% 0;display:flex;align-items:flex-end;gap:8px;font-size:12px}
+.pvme .pvb{width:19px;height:26px}
+.pvcap{position:absolute;right:10px;bottom:7px;font-size:10.5px;color:rgba(255,255,255,.42)}
+.pvrace{position:absolute;left:12px;right:12px;top:7px;height:3px;display:flex;gap:2px;border-radius:2px;overflow:hidden;z-index:2}
+.pvhaze{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 40% at 38% 30%,rgba(255,255,255,.1),transparent 70%),radial-gradient(45% 35% at 66% 48%,rgba(255,255,255,.07),transparent 70%);animation:pvHaze 8s ease-in-out infinite alternate}
+@keyframes pvHaze{to{transform:translateX(18px)}}
+.spv.bump .pvtbl{animation:pvBump .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pvBump{40%{scale:1.05}}
+.scap{font:800 11px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin:18px 6px 8px}
+.scard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+.scard>.presets.sp{padding:10px;margin:0}
+.sitem+.sitem{border-top:1px solid rgba(255,255,255,.08)}
+.srow{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:54px}
+.sicw{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 22%,transparent);color:color-mix(in srgb,var(--acc) 40%,#fff)}
+.sic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stx{flex:1;min-width:0;display:grid;gap:3px}
+.stx b{font-weight:600;font-size:15px}
+.stx small{font-size:12.5px;line-height:1.3;color:var(--dim)}
+.sctl{padding:0 14px 14px 58px}
+.srow>.opt2.sm{flex:none;width:156px}
+.opt2.sm button{min-height:34px;font-size:13px}
+.sctl .seg button{min-height:34px;font-size:13px}
+.srow select{flex:none;font-size:15px;min-height:36px;max-width:150px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0b1a11;color:#fff;padding:0 8px}
+.tgl{flex:none;position:relative;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:rgba(255,255,255,.18);transition:background .2s}
+.tgl i{position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.tgl.on{background:var(--acc)}.tgl.on i{transform:translateX(20px)}
+.tgl.just i{animation:tglOff .22s cubic-bezier(.3,1.3,.5,1)}.tgl.on.just i{animation:tglOn .22s cubic-bezier(.3,1.3,.5,1)}
+@keyframes tglOn{from{transform:none}}@keyframes tglOff{from{transform:translateX(20px)}}
+.tgl:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sw.swr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sw.swr button{padding:8px 2px;font-size:12px;gap:5px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.pvhaze,.spv.bump .pvtbl,.tgl.just i{animation:none}.pvtbl,.tgl i,.tgl{transition:none}}
 /* ===== The first build, opened from "Clauded with Hryso" ===== */
 #first{position:fixed;inset:0;z-index:200;background:#07140d;animation:firstIn .45s cubic-bezier(.2,.9,.3,1) both}
 #first.out{animation:firstOut .3s ease both}
@@ -754,10 +1083,22 @@ header .lv{color:var(--gold);font-size:12px}
 @keyframes statFlip{0%{transform:rotateY(180deg);filter:brightness(.4)}50%{filter:brightness(.4)}100%{transform:none}}
 .statbest small{font:600 12px Barlow,sans-serif;color:var(--dim)}
 /* 26 a neon sign glows in the room behind the table */
-.neon{position:absolute;left:3%;top:1.5%;z-index:0;pointer-events:none;font:800 var(--nf,22px)/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.14em;color:#ffd3f3;rotate:-5deg;opacity:.6;text-shadow:0 0 4px #ff7ad9,0 0 10px #ff3fc0,0 0 22px #ff3fc0,0 0 40px #b4148a;animation:neonFlick 9s linear infinite;animation-delay:var(--nd,0s)}
-.neon i{font-style:normal;color:#d0f6ff;text-shadow:0 0 4px #7ad9ff,0 0 10px #3fc0ff,0 0 22px #3fc0ff}
-@keyframes neonFlick{0%,88%,100%{opacity:.6}89%{opacity:.15}90%{opacity:.6}91.5%{opacity:.2}92.5%{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.seat.hero .hole.sweat,.tw.rpush,.pstacks.tierup,.screen.menu .mbtns .btn.play,.spane,.rank .cards .hd,.statbest .fl,.neon{animation:none!important}}
+.neon{--n1:color-mix(in srgb,var(--acc) 78%,#fff);--n2:var(--acc);--n3:color-mix(in srgb,var(--acc2) 85%,#000);--nc:color-mix(in srgb,var(--acc) 16%,#fff);--s1:#ffd36b;--s2:#f2a33a;--s3:#b86a12;--sc:#fff6dc;position:absolute;left:3%;top:calc(1.5% + 14px);z-index:0;pointer-events:none;font-size:var(--nf,22px);rotate:-3deg;opacity:.92}
+.neon::before{content:'';position:absolute;inset:-70% -35%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--n2) 22%,transparent),color-mix(in srgb,var(--n2) 6%,transparent) 60%,transparent);animation:neonWall 9s var(--nd,0s) linear infinite}
+.neon .nwire{position:absolute;bottom:100%;width:1.5px;height:3em;background:linear-gradient(rgba(150,150,165,0),rgba(150,150,165,.55))}.neon .nwire.a{left:16%}.neon .nwire.b{right:16%}
+.neon .nboard{position:relative;display:grid;justify-items:center;gap:.12em;padding:.38em .75em .42em;border-radius:.42em;border:1px solid rgba(255,255,255,.09);
+  background:radial-gradient(circle at .42em .42em,#9a9aa8 0 .09em,#3a3a44 .11em,transparent .16em),radial-gradient(circle at calc(100% - .42em) .42em,#9a9aa8 0 .09em,#3a3a44 .11em,transparent .16em),radial-gradient(circle at .42em calc(100% - .42em),#9a9aa8 0 .09em,#3a3a44 .11em,transparent .16em),radial-gradient(circle at calc(100% - .42em) calc(100% - .42em),#9a9aa8 0 .09em,#3a3a44 .11em,transparent .16em),linear-gradient(180deg,rgba(26,14,38,.72),rgba(8,4,14,.82));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 16px rgba(0,0,0,.55)}
+.neon .ntube{font:400 1.3em/1 'Tilt Neon','Barlow Condensed',Barlow,sans-serif;letter-spacing:.1em;color:var(--nc);white-space:nowrap;text-shadow:0 0 1px #fff,0 0 3px var(--n1),0 0 8px var(--n2),0 0 16px var(--n2),0 0 30px var(--n3),0 0 50px var(--n3);animation:neonFlick 9s var(--nd,0s) linear infinite}
+.neon .ntube i{font-style:normal;color:var(--sc);text-shadow:0 0 1px #fff,0 0 4px var(--s1),0 0 10px var(--s2),0 0 22px var(--s2),0 0 40px var(--s3)}
+.neon .ntube b{font-weight:400;animation:tubeFail 6.5s var(--nd,0s) steps(1) infinite}
+.neon .nsub{font:400 .5em/1 'Tilt Neon','Barlow Condensed',Barlow,sans-serif;letter-spacing:.45em;padding-left:.45em;color:var(--sc);text-shadow:0 0 1px #fff,0 0 4px var(--s1),0 0 10px var(--s2),0 0 20px var(--s3)}
+/* on the neon and Vice City tables it keeps the classic pink and cyan */
+:root[data-table=neon] .neon,:root[data-table=vice] .neon{--n1:#ff8ae0;--n2:#ff2fc8;--n3:#c4138f;--nc:#ffe6f7;--s1:#7ae6ff;--s2:#22c4ff;--s3:#0f7fd6;--sc:#e6fdff}
+@keyframes neonFlick{0%,88%,100%{opacity:1}89%{opacity:.25}90%{opacity:1}91.5%{opacity:.35}92.5%{opacity:1}}
+@keyframes tubeFail{0%,61%,64%,66%,100%{opacity:1;text-shadow:inherit}62%,65%{opacity:.18;text-shadow:none}}
+@keyframes neonWall{0%,88%,100%{opacity:1}89%,91.5%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.seat.hero .hole.sweat,.tw.rpush,.pstacks.tierup,.screen.menu .mbtns .btn.play,.spane,.rank .cards .hd,.statbest .fl,.neon,.neon .ntube,.neon .ntube b,.neon::before{animation:none!important}}
 /* ===== Table life, part 4 ===== */
 /* 5 the gold ring on the felt glints as the light sweeps past */
 /* 2 computer players lift the corners of their cards to look */
@@ -1061,7 +1402,7 @@ nav button.bump{animation:navBump .5s cubic-bezier(.3,1.6,.5,1)}
 .ctl.q .btns{gap:8px}
 .ctl.q .btn{min-height:64px;font-size:19px;border-radius:16px}
 .ctl.q .rp{margin-bottom:8px}
-.sig{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font:italic 600 17px 'Snell Roundhand','Bradley Hand','Segoe Script',cursive;color:rgba(255,255,255,.5);letter-spacing:.02em;z-index:1;background:none;border:0;padding:6px 4px;cursor:pointer}
+.sig{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font:300 10px 'Avenir Next','Avenir','Helvetica Neue',sans-serif;text-transform:uppercase;letter-spacing:.32em;margin-right:-.32em;color:rgba(255,255,255,.6);z-index:1;background:none;border:0;padding:6px 4px;cursor:pointer}
 .sig:active{color:rgba(255,231,163,.85)}
 .duo-front::before{display:none}
 /* Every corner stays round while the phone swings open (clip-path keeps them round on 3D-rotated layers too). */
@@ -1707,6 +2048,19 @@ header nav{margin-left:auto}
 .tok.d{background:#fff;color:#111}.tok.d::before{background:#f1f1f1;content:"D";display:grid;place-items:center;font-size:.9em;border-style:solid}
 .tok.sb{background:#2f6fd6;color:#fff}.tok.sb::before{background:#1f55b3;border-color:rgba(255,255,255,.55)}
 .tok.bb{background:#f2c14e;color:#3a2600}.tok.bb::before{background:#d9a52c;border-color:rgba(255,255,255,.7)}
+/* after a couple of seconds each one shrinks into a plain poker chip with its initials */
+.tok{animation:tokPad .45s var(--tkd,0s) cubic-bezier(.4,0,.2,1) both}
+.tok .tl{display:inline-block;max-width:8em;overflow:hidden;animation:tokTl .45s var(--tkd,0s) cubic-bezier(.4,0,.2,1) both}
+.tok::before{animation:tokChip .45s var(--tkd,0s) cubic-bezier(.4,0,.2,1) both}
+.tok.sb::before,.tok.bb::before{display:grid;place-items:center;font-size:0;letter-spacing:0;line-height:1}
+.tok.sb::before{content:"SB"}.tok.bb::before{content:"BB"}
+.tok::before{box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.tok.sb::before,.tok.bb::before{animation-name:tokChip2}
+@keyframes tokPad{to{padding:0;gap:0;background:transparent;box-shadow:none}}
+@keyframes tokTl{to{max-width:0;opacity:0}}
+@keyframes tokChip{to{width:calc(var(--f)*1.45);height:calc(var(--f)*1.45);font-size:1.3em}}
+@keyframes tokChip2{to{width:calc(var(--f)*1.45);height:calc(var(--f)*1.45);font-size:1.12em}}
+@media (prefers-reduced-motion:reduce){.tok,.tok .tl,.tok::before{animation-duration:.01s}}
 .dmini.sb{background:#2f6fd6;color:#fff;width:auto;padding:0 4px;border-radius:99px}
 .dmini.bb{background:#f2c14e;color:#3a2600;width:auto;padding:0 4px;border-radius:99px}
 /* Your position chips sit on the felt to the left of your cards, clear of every line of text below the table. */
@@ -1766,13 +2120,16 @@ const NAME = {2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:
 const lab = r => LABEL[r] || String(r);
 const plural = r => r === 6 ? 'Sixes' : (NAME[r] || '?') + 's';
 const cardTxt = c => lab(c.r) + SUIT[c.s];
-const fullDeck = () => { const d = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) d.push({r, s}); return d; };
+// Short Deck (6+): the 2s to 5s are taken out, a flush beats a full house, and A-6-7-8-9 is the lowest straight.
+let SHORT = false;
+const fullDeck = () => { const d = []; for (let s = 0; s < 4; s++) for (let r = SHORT ? 6 : 2; r <= 14; r++) d.push({r, s}); return d; };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 function straightHigh(set) {
-  for (let high = 14; high >= 5; high--) {
+  const lowAce = SHORT ? 5 : 1;   // the ace plays low: A-2-3-4-5, or A-6-7-8-9 in Short Deck
+  for (let high = 14; high >= lowAce + 4; high--) {
     let ok = true;
-    for (let k = 0; k < 5; k++) { const r = high - k; if (!set.has(r === 1 ? 14 : r)) { ok = false; break; } }
+    for (let k = 0; k < 5; k++) { const r = high - k; if (!set.has(r === lowAce ? 14 : r)) { ok = false; break; } }
     if (ok) return high;
   }
   return null;
@@ -1799,6 +2156,7 @@ function evaluate(cards) {
   }
   const kick = (ex, n) => present.filter(r => !ex.includes(r)).slice(0, n);
   if (quads.length) return [7, [quads[0], ...kick([quads[0]], 1)]];
+  if (SHORT && flush) return [5, flush];   // Short Deck: the flush comes before the full house
   if (trips.length) { const c = trips.slice(1).concat(pairs); if (c.length) return [6, [trips[0], Math.max(...c)]]; }
   if (flush) return [5, flush];
   const st = straightHigh(new Set(present));
@@ -1809,8 +2167,9 @@ function evaluate(cards) {
   return [0, present.slice(0, 5)];
 }
 
+const catOrder = c => SHORT && c === 5 ? 6.5 : c;   // Short Deck: a flush ranks above a full house
 function cmp(a, b) {
-  if (a[0] !== b[0]) return a[0] - b[0];
+  if (a[0] !== b[0]) return catOrder(a[0]) - catOrder(b[0]);
   for (let i = 0; i < Math.max(a[1].length, b[1].length); i++) {
     const d = (a[1][i] || 0) - (b[1][i] || 0);
     if (d) return d;
@@ -1857,7 +2216,7 @@ function equity(hole, board, opp, iters) {
 
 // ---------- Settings, stats, storage ----------
 const KEY_SET = 'holdemduo.settings', KEY_STATS = 'holdemduo.stats', KEY_TABLE = 'holdemduo.table.v1';
-const DEF = {raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
+const DEF = {neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
 // Casino chip values and colours: [value, body, edge spots]
 const DENOMS = [[5000, '#8a1538', '#f3d27a'], [1000, '#f08a1c', '#ffffff'], [500, '#7b3fc4', '#ffffff'], [100, '#222222', '#e6e6e6'], [25, '#1e8f4e', '#ffffff'], [5, '#c8262e', '#ffffff'], [1, '#f2f2f2', '#2b6fd6']];
 const DEAL_STAGGER = 85, DEAL_FLY = 360;
@@ -1869,21 +2228,43 @@ const THEMES = {
   teal: {name: 'Teal', hi: '#1a988f', felt: '#127a74', edge: '#08403d', bg1: '#0c2826', bg: '#051312', acc: '#1fa89e', acc2: '#127068'},
   charcoal: {name: 'Charcoal', hi: '#525862', felt: '#3c4048', edge: '#1f2226', bg1: '#1a1c20', bg: '#0a0b0c', acc: '#6b7380', acc2: '#454b55'},
   neon: {name: 'Neon', hi: '#2b3170', felt: '#1c2052', edge: '#0b0d27', bg1: '#160a2c', bg: '#05030c', rail: '#2a1040', acc: '#e03c98', acc2: '#9c2468'},
-  onyx: {name: 'Onyx', hi: '#3c3c3c', felt: '#242424', edge: '#0d0d0d', bg1: '#1b1812', bg: '#080706', rail: '#6b5222', acc: '#b8892a', acc2: '#7d5c18'}
+  onyx: {name: 'Onyx', hi: '#3c3c3c', felt: '#242424', edge: '#0d0d0d', bg1: '#1b1812', bg: '#080706', rail: '#6b5222', acc: '#b8892a', acc2: '#7d5c18'},
+  vice: {name: 'Vice', hi: '#20c4c0', felt: '#0f8a8c', edge: '#06454f', bg1: '#3a1250', bg: '#12061c', rail: '#c2266f', acc: '#ff3d8b', acc2: '#b81566'},
+  royal: {name: 'Royal', hi: '#2d4fa8', felt: '#1f3a80', edge: '#0d1a40', bg1: '#141a33', bg: '#070914', rail: '#2b1d12', acc: '#c9a54a', acc2: '#8c6f24'},
+  crimson: {name: 'Crimson', hi: '#c0262e', felt: '#9b141c', edge: '#4f070b', bg1: '#2e0a0a', bg: '#120404', rail: '#a37a2a', acc: '#e0b23c', acc2: '#a17a1c'},
+  aurora: {name: 'Aurora', hi: '#1fbf9a', felt: '#11826c', edge: '#063a35', bg1: '#161638', bg: '#06061a', rail: '#1a2240', acc: '#3fd6b0', acc2: '#1f8f7a'},
+  ice: {name: 'Ice', hi: '#86bcd8', felt: '#4f86a6', edge: '#1f4660', bg1: '#13233a', bg: '#060c16', rail: '#c9d3dd', acc: '#6fb8e6', acc2: '#3a7fae'},
+  olive: {name: 'Olive', hi: '#5c7a3a', felt: '#435c28', edge: '#1f2d12', bg1: '#1c1a10', bg: '#0a0906', rail: '#4a2212', acc: '#c08a3e', acc2: '#8a5f22'}
 };
 const CHIPS = {
   gold: {name: 'Gold', c: '#e3b02e', e: '#fff3c4'}, red: {name: 'Red', c: '#c8262e', e: '#ffffff'},
   blue: {name: 'Blue', c: '#2559c9', e: '#ffffff'}, green: {name: 'Green', c: '#1e8f4e', e: '#ffffff'},
   black: {name: 'Black', c: '#222222', e: '#d9d9d9'}, purple: {name: 'Purple', c: '#7b3fc4', e: '#ffffff'},
-  highroller: {name: 'High roller', c: '#141414', e: '#f3e3b5'}
+  highroller: {name: 'High Roller', c: '#141414', e: '#f3e3b5'},
+  sunset: {name: 'Sunset', c: '#ff4f8b', e: '#ffd36b'}, ivory: {name: 'Ivory', c: '#efe6d2', e: '#b08a3a'}, silver: {name: 'Silver', c: '#c9d1d9', e: '#4f6070'}
 };
-const BACKS = {blue: ['#2a47a6', '#1c3282', 'Blue'], red: ['#b3262d', '#86191f', 'Red'], black: ['#2e2e2e', '#141414', 'Black'], green: ['#1f7a45', '#135230', 'Green'], purple: ['#6a3cb0', '#4b2884', 'Purple']};
+const BACKS = {blue: ['#2a47a6', '#1c3282', 'Blue'], red: ['#b3262d', '#86191f', 'Red'], black: ['#2e2e2e', '#141414', 'Black'], green: ['#1f7a45', '#135230', 'Green'], purple: ['#6a3cb0', '#4b2884', 'Purple'],
+  sunset: ['#ff4f8b', '#ff8a3d', 'Sunset'], navy: ['#24356e', '#121c42', 'Navy'], gold: ['#c99a2e', '#8a6514', 'Gold'], teal: ['#159a94', '#0b5f5b', 'Teal'], burgundy: ['#7a1f3a', '#4d1124', 'Burgundy'], ice: ['#9ccbe4', '#5b93b5', 'Ice']};
 const PRESETS = [
   {name: 'Casino', table: 'red', chipColor: 'gold', style: 'vibrant', back: 'black'},
-  {name: 'Classic club', table: 'green', chipColor: 'black', style: 'vibrant', back: 'red'},
-  {name: 'Neon night', table: 'neon', chipColor: 'purple', style: 'vibrant', back: 'purple'},
-  {name: 'High roller', table: 'onyx', chipColor: 'highroller', style: 'vibrant', back: 'black'}
+  {name: 'Classic Club', table: 'green', chipColor: 'black', style: 'vibrant', back: 'red'},
+  {name: 'Neon Night', table: 'neon', chipColor: 'purple', style: 'vibrant', back: 'purple', room: 'neon'},
+  {name: 'High Roller', table: 'onyx', chipColor: 'highroller', style: 'vibrant', back: 'black'},
+  {name: 'Vice City', table: 'vice', chipColor: 'sunset', style: 'vibrant', back: 'sunset', room: 'vice'},
+  {name: 'Monte Carlo', table: 'royal', chipColor: 'ivory', style: 'vibrant', back: 'navy', room: 'royal'},
+  {name: 'Macau', table: 'crimson', chipColor: 'gold', style: 'vibrant', back: 'gold', room: 'crimson'},
+  {name: 'Northern Lights', table: 'aurora', chipColor: 'blue', style: 'vibrant', back: 'teal', room: 'aurora'},
+  {name: 'Riverboat', table: 'olive', chipColor: 'red', style: 'vibrant', back: 'burgundy', room: 'olive'},
+  {name: 'Ice Palace', table: 'ice', chipColor: 'silver', style: 'vibrant', back: 'ice', room: 'ice'}
 ];
+// The themed room (snow, lanterns, a chandelier…) comes from the themed table you picked, not from the felt colour,
+// so you can keep Macau's lanterns on a blue felt. Saved settings from before keep the room their table had.
+const ROOMS = ['neon', 'vice', 'royal', 'crimson', 'aurora', 'olive', 'ice'];
+const roomOf = st => ROOMS.includes(st.room) ? st.room : '';
+(() => {   // once: a save from before rooms keeps the room its themed table had
+  try { const raw = JSON.parse(localStorage.getItem('holdemduo.settings') || 'null');
+    if (raw && raw.room === undefined) { raw.room = ROOMS.includes(raw.table) ? raw.table : ''; localStorage.setItem('holdemduo.settings', JSON.stringify(raw)); } } catch (e) {}
+})();
 const load = (k, d) => { try { return Object.assign({}, d, JSON.parse(localStorage.getItem(k)) || {}); } catch (e) { return Object.assign({}, d); } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const settings = () => load(KEY_SET, DEF);
@@ -1896,6 +2277,36 @@ const settings = () => load(KEY_SET, DEF);
     localStorage.setItem(KEY_SET, JSON.stringify(raw));
   } catch (e) {}
 })();
+// ===== Card back designs: a pattern drawn over the card back colour (88 × 128, stretched to fit any back) =====
+const BACK_DESIGNS = {stripes: 'Classic Stripes', lattice: 'Diamond Lattice', deco: 'Art Deco Fan', rings: 'Guilloché Rings',
+  spade: 'Spade Medallion', hinge: 'Duo Hinge', chips: 'Chip Pattern', mono: 'Minimal Monogram'};
+function hexMix(a, b, t) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+function backSVG(design, c1, c2) {
+  const L = hexMix(c1, '#ffffff', 0.72), G = '#e8b84a';
+  let body = '';
+  switch (design) {
+    case 'lattice':
+      body = `<rect width="88" height="128" fill="${c1}"/><defs><pattern id="p" width="11" height="11" patternUnits="userSpaceOnUse" x="0.5" y="2"><path d="M5.5 0L11 5.5L5.5 11L0 5.5Z" fill="none" stroke="${L}" stroke-width=".8"/><circle cx="5.5" cy="5.5" r="1" fill="${L}"/></pattern></defs><rect x="5" y="5" width="78" height="118" rx="3" fill="url(#p)" stroke="${L}" stroke-width="1"/>`; break;
+    case 'deco':
+      body = `<rect width="88" height="128" fill="${c2}"/><g stroke="${G}" stroke-width=".9" fill="none"><path d="${[8, 20, 32, 44, 56, 68, 80].map(x => `M44 64L${x} 4M44 64L${x} 124`).join('')}"/><circle cx="44" cy="64" r="13"/><circle cx="44" cy="64" r="8"/><rect x="4" y="4" width="80" height="120" rx="3"/></g><circle cx="44" cy="64" r="4" fill="${G}"/>`; break;
+    case 'rings':
+      body = `<rect width="88" height="128" fill="${c1}"/><g fill="none" stroke="${L}" stroke-width=".6">${[40, 34, 28, 22, 16, 10].map(r => `<circle cx="44" cy="64" r="${r}"/>`).join('')}<ellipse cx="44" cy="64" rx="40" ry="18"/><ellipse cx="44" cy="64" rx="18" ry="40"/><ellipse cx="44" cy="64" rx="40" ry="18" transform="rotate(45 44 64)"/><ellipse cx="44" cy="64" rx="40" ry="18" transform="rotate(-45 44 64)"/><rect x="4" y="4" width="80" height="120" rx="3" stroke-width=".8"/></g>`; break;
+    case 'spade':
+      body = `<rect width="88" height="128" fill="${c1}"/><rect x="5" y="5" width="78" height="118" rx="3" fill="none" stroke="#fff" stroke-width="1"/><circle cx="44" cy="64" r="22" fill="${c2}" stroke="#fff" stroke-width="1.2"/><path d="M44 50c6 7 13 11 13 17a6 6 0 0 1-11 3l2 8h-8l2-8a6 6 0 0 1-11-3c0-6 7-10 13-17z" fill="#fff"/><g fill="#fff" font-size="9" font-family="sans-serif" text-anchor="middle"><text x="14" y="18">♥</text><text x="74" y="18">♦</text><text x="14" y="118">♣</text><text x="74" y="118">♠</text></g>`; break;
+    case 'hinge':
+      body = `<rect width="88" height="128" fill="${c1}"/><rect width="44" height="128" fill="${c2}"/><rect x="42.5" width="3" height="128" fill="${hexMix(c2, '#000000', 0.35)}"/><g fill="none" stroke="${L}" stroke-width=".8"><rect x="10" y="16" width="24" height="40" rx="5"/><rect x="54" y="72" width="24" height="40" rx="5"/></g><g fill="${L}" font-size="12" font-family="sans-serif" font-weight="700" text-anchor="middle"><text x="22" y="41">H</text><text x="66" y="97">D</text></g>`; break;
+    case 'chips':
+      body = `<rect width="88" height="128" fill="${c2}"/><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse" x="4" y="4"><circle cx="10" cy="10" r="6.5" fill="${c1}" stroke="${L}" stroke-width="1.2" stroke-dasharray="2.4 2.4"/><circle cx="10" cy="10" r="3" fill="none" stroke="${L}" stroke-width=".6"/></pattern></defs><rect x="2" y="2" width="84" height="124" rx="3" fill="url(#p)"/>`; break;
+    case 'mono':
+      body = `<rect width="88" height="128" fill="${c1}"/><rect x="6" y="6" width="76" height="116" rx="3" fill="none" stroke="${L}" stroke-width=".6"/><text x="44" y="70" font-size="22" fill="#fff" text-anchor="middle" font-family="Georgia,serif" font-style="italic">HD</text><path d="M28 80h32" stroke="${L}" stroke-width=".8"/>`; break;
+    default: return '';
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 128" preserveAspectRatio="none">${body}</svg>`;
+}
+const backURL = (design, c1, c2) => { const s = backSVG(design, c1, c2); return s ? `url('data:image/svg+xml,${encodeURIComponent(s).replace(/'/g, '%27')}')` : ''; };   // single quotes: it also goes inside style="…"
 function applyTheme() {
   const st = settings(), t = THEMES[st.table] || THEMES.green, c = CHIPS[st.chipColor] || CHIPS.gold, r = document.documentElement.style;
   r.setProperty('--felt-hi', t.hi); r.setProperty('--felt', t.felt); r.setProperty('--felt2', t.edge);
@@ -1905,10 +2316,14 @@ function applyTheme() {
   document.documentElement.dataset.style = st.style === 'sleek' ? 'sleek' : 'vibrant';
   const bk = BACKS[st.back] || BACKS.blue;
   r.setProperty('--b1', bk[0]); r.setProperty('--b2', bk[1]); r.setProperty('--rail', t.rail || '#5b3519');
+  const bd = BACK_DESIGNS[st.backDesign] ? st.backDesign : 'stripes';
+  FRONT = FRONT_DESIGNS[st.frontDesign] ? st.frontDesign : 'classic'; document.documentElement.dataset.front = FRONT;
+  document.documentElement.dataset.bk = bd; r.setProperty('--bkimg', backURL(bd, bk[0], bk[1]) || 'none');
   document.documentElement.toggleAttribute('data-c4', !!+st.fourColor);
+  document.documentElement.toggleAttribute('data-cb', !!+st.cb);
   document.documentElement.dataset.hand = st.hand === 'left' ? 'left' : 'right';
   const ds = document.documentElement.dataset;
-  ds.table = st.table; ds.chip = st.chipColor; ds.deck = st.deck === 'big' ? 'big' : 'standard';
+  ds.table = st.table; ds.room = roomOf(st) || 'none'; ds.chip = st.chipColor; ds.deck = st.deck === 'big' ? 'big' : 'standard';
 }
 const vibrant = () => settings().style !== 'sleek';
 
@@ -2117,6 +2532,18 @@ function sfx(kind, n) {
     else if (kind === 'tock') { snapNoise(t, 0.008, 0.5, n >= 2 ? 4200 : 3300); tone(n >= 2 ? 1500 : 1150, t, 0.05, 'sine', 0.06); }
     else if (kind === 'ko') { tone(98, t, 0.4, 'sine', 0.6); snapNoise(t, 0.04, 0.8, 1200); [523, 659, 784].forEach((f, k) => tone(f, t + 0.08 + k * 0.06, 0.3, 'triangle', 0.06)); }
     else if (kind === 'crack') { hiss(t, 0.09, 0.4, 3800); hiss(t + 0.05, 0.16, 0.22, 1800); tone(82, t, 0.35, 'sine', 0.55); tone(55, t + 0.04, 0.4, 'sine', 0.35); }
+    else if (kind === 'thunder') {   // a far-off rumble
+      tone(48, t, 1.6, 'sine', 0.5); tone(36, t + 0.1, 1.9, 'sine', 0.45); tone(62, t + 0.25, 1.1, 'triangle', 0.12);
+      snapNoise(t, 1.8, 0.75, 110); snapNoise(t + 0.15, 1.2, 0.4, 260); snapNoise(t + 0.02, 0.25, 0.3, 900);
+    }
+    else if (kind === 'fw') { snapNoise(t, 0.5, 0.55, 300); snapNoise(t + 0.03, 0.12, 0.35, 2600); tone(90, t, 0.4, 'sine', 0.3); for (let k = 0; k < 6; k++) snapNoise(t + 0.25 + k * 0.07, 0.03, 0.18, 4000 + k * 300); }
+    else if (kind === 'clink') { [2793, 3729, 4435].forEach((f, k) => tone(f + Math.random() * 120, t + k * 0.05, 0.35, 'sine', 0.06)); snapNoise(t, 0.02, 0.15, 6000); }
+    else if (kind === 'sip') { snapNoise(t, 0.7, 0.18, 500); [0.25, 0.62].forEach(d => { tone(150, t + d, 0.12, 'sine', 0.35); tone(95, t + d + 0.03, 0.16, 'sine', 0.3); }); [3100, 4200].forEach((f, k) => tone(f, t + 0.9 + k * 0.08, 0.3, 'sine', 0.04)); }
+    else if (kind === 'pour') { snapNoise(t, 1.6, 0.25, 700); snapNoise(t + 0.1, 1.4, 0.15, 1500); snapNoise(t + 0.4, 1.2, 0.12, 420); for (let k = 0; k < 4; k++) tone(2900 + k * 260, t + 0.9 + k * 0.06, 0.25, 'sine', 0.04); }
+    else if (kind === 'rain') { for (let k = 0; k < 40; k++) snapNoise(t + k * 0.1 + Math.random() * 0.08, 0.02, 0.06, 3000 + Math.random() * 3000); snapNoise(t, 4, 0.12, 1800); }
+    else if (kind === 'buzz') { for (let k = 0; k < 6; k++) { const t0 = t + [0, .1, .26, .34, .6, .9][k]; tone(60, t0, 0.09, 'sawtooth', 0.09); tone(120, t0, 0.09, 'square', 0.03); snapNoise(t0, 0.03, 0.2, 5000); } }
+    else if (kind === 'pop') { snapNoise(t, 0.05, 0.9, 900); tone(320, t, 0.06, 'sine', 0.4); tone(180, t + 0.01, 0.12, 'sine', 0.25); for (let k = 0; k < 14; k++) snapNoise(t + 0.25 + k * 0.08 + Math.random() * 0.05, 0.015, 0.08, 6000 + Math.random() * 3000); }
+    else if (kind === 'tinkle') { [3136, 3951, 2637, 4699, 3520, 4186].forEach((f, k) => tone(f, t + k * 0.09 + Math.random() * 0.03, 0.6, 'triangle', 0.035)); }
     else if (kind === 'shine') { [1568, 2093, 2637, 3136].forEach((f, k) => tone(f, t + k * 0.075, 0.45, 'triangle', 0.045)); }
     else if (kind === 'snap') { cardFlip(t); tone(68, t, 0.35, 'sine', 0.65); tone(136, t, 0.2, 'sine', 0.2); hiss(t, 0.14, 0.18, 2600); tone(1320, t + 0.03, 0.6, 'triangle', 0.045); tone(1980, t + 0.06, 0.5, 'triangle', 0.03); }
     else if (kind === 'win') {
@@ -2380,7 +2807,7 @@ function newGame() {
     S.players.push(makePlayer(i + 1, nm, false, styles[Math.floor(Math.random() * styles.length)], +st.chips));
   }
   S.screen = 'game'; S.cold = 0; S.coldAt = 0; S.meltAt = 0; S.bestSeen = null; S.profitMark = 0; S.sudShown = false; S.loAt = 0; S.streak = 0; S.huDone = false; S.f3Done = false; S.coolAt = 0; S.bigPot = 0; S.bestCat = null; S.arriveAt = performance.now();
-  S.mode = st.mode === 'tournament' ? 'tournament' : st.mode === 'pass' ? 'pass' : 'cash'; S.level = 1;
+  S.mode = st.mode === 'tournament' ? 'tournament' : st.mode === 'pass' ? 'pass' : 'cash'; S.level = 1; S.short = !!+st.shortDeck; SHORT = S.short;
   S.vw = 0; S.curtain = null; S.rebuyAsk = []; S.rebuys = 0; S.addonTook = 0; S.addonDone = false; S.addonAsk = false; S.ppWin = null; S.peekTable = false; S.levelLeft = clamp(+st.levelMins, 1, 30) * 60000;
   S.placings = []; S.undo = null; S.tutorial = !!+st.tutorial; S.startChips = +st.chips; S.place = 0; S.hist = null;
   if (S.mode === 'tournament') { const sx = stats(); sx.tPlayed++; store(KEY_STATS, sx); }
@@ -2397,6 +2824,7 @@ function nextBlind(bb) {
 }
 
 function startHand() {
+  SHORT = !!S.short && S.mode !== 'trainer';   // in case the trainer ran in between
   S.gold = S.mode !== 'trainer' && Math.random() < 1 / 200;
   document.documentElement.classList.toggle('goldeck', !!S.gold);
   if (S.gold) setTimeout(() => news('<em>GOLDEN DECK</em>A rare gold deck for this hand'), 600);
@@ -2432,6 +2860,7 @@ function startHand() {
   if (S.mode === 'tournament' && active === 3 && S.players.length > 3 && !S.f3Done) { S.f3Done = true; S.f3New = true; }
   if (S.hand > 0 || !S.players[S.dealer].inHand) S.dealer = nextIdx(S.dealer, inH) ?? S.dealer;
   S.hand++;
+  S.tokAt = performance.now();   // the position chips have moved: full names for a moment, then chips
   if (active === 2) { S.sbSeat = S.dealer; S.bbSeat = nextIdx(S.dealer, inH); }
   else { S.sbSeat = nextIdx(S.dealer, inH); S.bbSeat = nextIdx(S.sbSeat, inH); }
   const swept = sweepTable();   // last hand's cards are gathered up and slid back to the dealer
@@ -2829,6 +3258,8 @@ function endRound() {
 function allInSlam(p) {
   if (reduceMotion() || S.fast || S.screen !== 'game') return;
   document.getElementById('slam')?.remove();
+  S.slamAt = performance.now();   // the whiskey glass sloshes
+  if (roomFxOn() === 'olive') setTimeout(lightning, 250);   // 17 lightning over the Riverboat
   const el = document.createElement('div');
   el.id = 'slam';
   el.innerHTML = `<div class="burst"></div><div class="word"><b>ALL IN</b><span>${esc(p.human ? (p.name === 'You' ? 'You shove' : p.name) : p.name)}</span></div>`;
@@ -2954,6 +3385,9 @@ function tiltStart() {
     if (!TILT.raf) TILT.raf = requestAnimationFrame(() => {
       TILT.raf = 0;
       parallax();
+      // 19 the light on your face-up cards follows the tilt
+      const de = document.documentElement;
+      if (!reduceMotion()) { de.setAttribute('data-sheen', ''); de.style.setProperty('--shx', clamp(TILT.gm, -30, 30).toFixed(1)); de.style.setProperty('--shy', clamp(TILT.b, -30, 30).toFixed(1)); }
       const el = g.querySelector('.pkcards');
       if (!el) return;
       const rx = clamp(-TILT.b * 0.6, -18, 18), ry = clamp(TILT.gm * 0.8, -22, 22);
@@ -3280,7 +3714,7 @@ function rollChips() {
       const r = ROLL[id], p = S.players[id];
       if (!p || S.screen !== 'game') { delete ROLL[id]; continue; }
       const v = rollVal(+id, p.chips);
-      g.querySelectorAll(`.seat[data-seat="${id}"] .ch .cv`).forEach(e => { e.textContent = money(v); });
+      g.querySelectorAll(`.seat[data-seat="${id}"] .ch .cv`).forEach(e => odoSet(e, money(v)));
       if (performance.now() >= r.t0 + r.dur) delete ROLL[id]; else live = true;
     }
     if (live) rollRaf = requestAnimationFrame(step);
@@ -3314,7 +3748,7 @@ function runCount(from, to) {
     const c = S.count;
     if (!c) return;
     const v = money(chipsShown(S.players[S.vw]));
-    document.querySelectorAll('.seat.hero .cv, .sum .big .cv').forEach(e => { e.textContent = v; });
+    document.querySelectorAll('.seat.hero .cv, .sum .big .cv').forEach(e => odoSet(e, v));
     if (now - (c.lastT || 0) > 110) { c.lastT = now; document.querySelectorAll('.seat.hero .towers').forEach(e => { e.innerHTML = towersInner(chipsShown(S.players[S.vw])); }); }
     if (now > c.t0 && now - lastTick > 70 && now < c.t0 + c.dur) { lastTick = now; sfx('tick'); }
     if (now >= c.t0 + c.dur) { S.count = null; return; }
@@ -3335,6 +3769,10 @@ function complete(potSize) {
   if (S.result && S.result.humanWon) {   // for the end-of-game stats
     S.bigPot = Math.max(S.bigPot || 0, S.result.humanAmount || 0);
     if (S.result.humanCat && (!S.bestCat || cmp(S.result.humanCat, S.bestCat) > 0)) S.bestCat = S.result.humanCat;
+    if (!S.replaying) roomWinFx(S.result.humanAmount || 0);   // 18 Vice City fireworks, 20 Macau lanterns
+  } else if (S.result && !S.replaying && roomFxOn() === 'neon') {   // 18 a big loss buzzes the neon sign
+    const me = S.players[S.vw];
+    if (me && me.tot >= 20 * S.bb) setTimeout(neonBuzz, 700);
   }
   // Four of a kind or better at a showdown: the five cards lift off the board with gold sparks.
   const mon = S.result && S.result.humanCat && S.result.humanCat[0] >= 7 && S.result.names && S.result.names[S.vw] && S.players[S.vw] && S.players[S.vw].human ? S.result.humanCat : null;
@@ -3410,6 +3848,11 @@ function afterHand() {
   const me = S.players[S.vw], r = S.result, sx = stats(), hs = S.hs;
   if (!me || S.mode === 'pass') return;   // pass & play doesn't count towards your stats
   if (hs && hs.dealt) {
+    // starting-hand record: [times dealt, times won, chips won or lost]
+    if (me.hole.length === 2 && S.handStart && !S.replaying) {
+      const k = handKey(me.hole[0], me.hole[1]), sh = sx.sh || (sx.sh = {}), v = sh[k] || (sh[k] = [0, 0, 0]);
+      v[0]++; if (r && r.humanWon) v[1]++; v[2] += me.chips - S.handStart[S.vw];
+    }
     if (hs.vpip) sx.vpip++;
     if (hs.pfr) sx.pfr++;
     sx.folds += hs.folds; sx.checks += hs.checks; sx.calls += hs.calls; sx.raises += hs.raises;
@@ -3418,6 +3861,12 @@ function afterHand() {
       if (r.humanWon) sx.sdWon++;
       if (!sx.best || cmp(r.humanCat, sx.best) > 0) { sx.best = r.humanCat; sx.bestName = describe(r.humanCat); try { sx.bestCards = best5(me.hole.concat(S.board)).map(c => [c.r, c.s]); } catch (e) {} }
     }
+  }
+  // 13 a new all-time high for your stack (your starting stack doesn't count as one)
+  if (!S.replaying && S.mode !== 'trainer') {
+    const prevPeak = sx.peak || 0;
+    if (prevPeak && me.chips > prevPeak) { const amt = me.chips; setTimeout(() => newHighFx(amt), 1600); }
+    sx.peak = Math.max(prevPeak, me.chips, S.startChips || 0);
   }
   store(KEY_STATS, sx);
   const knocked = S.handStart ? S.players.filter((p, i) => i !== S.vw && p.chips <= 0 && S.handStart[i] > 0) : [];
@@ -3613,6 +4062,7 @@ function trNew() {
 }
 function trLoad() { try { return JSON.parse(localStorage.getItem(KEY_TR)) || {}; } catch (e) { return {}; } }
 function startTrainer() {
+  SHORT = false;   // the trainer always uses the full deck
   const saved = trLoad();
   S.tr = {n: 0, ok: 0, streak: 0, best: +saved.best || 0, q: null, ans: null};
   trNew();
@@ -3660,7 +4110,7 @@ function renderTrainer() {
 
 function save() {
   store(KEY_TABLE, {seats: S.players.map(p => ({name: p.name, human: S.mode === 'pass' ? p.id === 0 : p.human, person: p.person, style: p.style, chips: p.chips})), rebuys: S.rebuys || 0, addonDone: !!S.addonDone, sb: S.sb, bb: S.bb, hand: S.hand, dealer: S.dealer,
-    mode: S.mode, level: S.level, levelLeft: S.levelLeft, startChips: S.startChips, hist: Array.isArray(S.hist) ? S.hist.slice(-400) : null, streak: S.streak, bigPot: S.bigPot || 0, bestCat: S.bestCat || null});
+    mode: S.mode, level: S.level, levelLeft: S.levelLeft, startChips: S.startChips, hist: Array.isArray(S.hist) ? S.hist.slice(-400) : null, streak: S.streak, bigPot: S.bigPot || 0, bestCat: S.bestCat || null, short: !!S.short});
 }
 
 function restore() {
@@ -3673,7 +4123,7 @@ function restore() {
   S.dealer = clamp(+t.dealer || 0, 0, S.players.length - 1);
   S.over = true; S.result = null;
   S.mode = t.mode === 'tournament' ? 'tournament' : t.mode === 'pass' ? 'pass' : 'cash'; S.level = +t.level || 1; S.levelLeft = +t.levelLeft || 0;
-  S.startChips = +t.startChips || 2000; S.hist = Array.isArray(t.hist) ? t.hist : null; S.streak = +t.streak || 0; S.bigPot = +t.bigPot || 0; S.bestCat = t.bestCat || null; S.tutorial = !!+settings().tutorial;
+  S.startChips = +t.startChips || 2000; S.hist = Array.isArray(t.hist) ? t.hist : null; S.streak = +t.streak || 0; S.bigPot = +t.bigPot || 0; S.bestCat = t.bestCat || null; S.tutorial = !!+settings().tutorial; S.short = !!t.short; SHORT = S.short;
   addLog(`Welcome back — table restored after hand #${S.hand}`);
   return true;
 }
@@ -3716,13 +4166,441 @@ const ICON = {
   gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 
+// ===== Part 9 =====
+// Topping up: a stream of whiskey pours down from the top of the screen and the glass fills
+function pourFx() {
+  const gl = g.querySelector('.glass');
+  S.sipLv = 1;
+  if (!gl || reduceMotion()) { sfx('pour'); render(); return; }
+  if (document.querySelector('.pour')) return;
+  const r = gl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .18;
+  const st = document.createElement('i'); st.className = 'pour in';
+  st.style.left = x + 'px'; st.style.height = y + 'px';
+  document.body.appendChild(st);
+  sfx('pour');
+  setTimeout(() => { gl.style.setProperty('--lv', '1'); }, 300);   // the drink rises as it pours
+  const splash = setInterval(() => {
+    for (let k = 0; k < 2; k++) {
+      const d = document.createElement('i'); d.className = 'psplash';
+      d.style.left = x + 'px'; d.style.top = y + 'px';
+      d.style.setProperty('--x', Math.round((Math.random() - .5) * 22) + 'px'); d.style.setProperty('--y', -Math.round(4 + Math.random() * 10) + 'px');
+      document.body.appendChild(d); setTimeout(() => d.remove(), 520);
+    }
+  }, 90);
+  setTimeout(() => { clearInterval(splash); st.classList.remove('in'); st.classList.add('out'); }, 1500);
+  setTimeout(() => { st.remove(); sfx('clink'); if (S.screen === 'game') render(); }, 1900);
+}
+// 1 rolling digits: rewrite a number so each digit that changed rolls up into place
+function odoSet(el, txt) {
+  const old = el.dataset.ov ?? el.textContent;
+  if (old === txt) return;
+  el.dataset.ov = txt;
+  if (reduceMotion()) { el.textContent = txt; return; }
+  const o = old.padStart(txt.length, ' ');
+  el.innerHTML = [...txt].map((ch, i) => /\d/.test(ch) && ch !== o[i + o.length - txt.length] ? `<span class="odd roll">${ch}</span>` : `<span class="odd">${ch}</span>`).join('');
+}
+// 17 "You've put in" counts up as your chips go in
+const PUTR = {v: null, from: 0, to: 0, t0: 0, raf: 0};
+const putCur = () => { const k = clamp((performance.now() - PUTR.t0) / 750, 0, 1); return Math.round(PUTR.from + (PUTR.to - PUTR.from) * (1 - Math.pow(1 - k, 3))); };
+function putShown(v) {
+  if (S.screen !== 'game' || S.replaying || reduceMotion() || PUTR.v == null || v < PUTR.v) { PUTR.v = v; PUTR.from = PUTR.to = v; PUTR.t0 = 0; return v; }
+  if (v !== PUTR.v) {
+    PUTR.from = putCur(); PUTR.to = v; PUTR.v = v; PUTR.t0 = performance.now();
+    if (!PUTR.raf) { const step = () => { PUTR.raf = 0; const b = g.querySelector('.iin .pv'); if (b) odoSet(b, money(putCur())); if (performance.now() - PUTR.t0 < 750) PUTR.raf = requestAnimationFrame(step); }; PUTR.raf = requestAnimationFrame(step); }
+  }
+  return putCur();
+}
+// 3 the winner's nameplate: a light runs round it twice
+function wtraceH(p) {
+  if (!S.over || !S.result || S.replaying || reduceMotion()) return '';
+  const w = S.result.winners, won = w && (w.has ? w.has(p.id) : w.includes && w.includes(p.id));
+  const el = performance.now() - (S.overAt || 0);
+  return won && el < 2400 ? `<i class="wtrace" style="--wt:${-Math.round(el)}ms"></i>` : '';
+}
+// Your whiskey: tap the glass on the rail and drink it, first person. Each sip takes a quarter; tap an empty glass to top it up.
+function drinkFx() {
+  if (document.querySelector('.drink')) return;
+  const lv = S.sipLv ?? 1;
+  if (lv <= 0.05) { pourFx(); return; }   // empty: a stream of whiskey pours in from above
+  const after = Math.max(0, lv - 0.25);
+  if (reduceMotion()) { S.sipLv = after; sfx('sip'); render(); return; }
+  const top0 = 236 - 190 * lv, top1 = 236 - 190 * after;
+  const el = document.createElement('div'); el.className = 'drink'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="dk"></div><div class="dg"><svg viewBox="0 0 220 260">
+    <defs><clipPath id="dclip"><path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z"/></clipPath>
+      <linearGradient id="dliq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e89a3a"/><stop offset="1" stop-color="#8a420c"/></linearGradient>
+      <linearGradient id="dgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs>
+    <path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z" fill="rgba(210,225,235,.10)"/>
+    <g clip-path="url(#dclip)"><g class="lq"><rect x="-40" y="${top0}" width="300" height="300" fill="url(#dliq)" opacity=".9"/>
+      <ellipse cx="110" cy="${top0}" rx="150" ry="9" fill="#f6bd62" opacity=".9"/>
+      <g class="ic"><rect x="58" y="${top0 - 26}" width="52" height="46" rx="9" fill="rgba(235,248,255,.5)" stroke="rgba(255,255,255,.85)" stroke-width="2" transform="rotate(-14 84 ${top0})"/>
+      <rect x="112" y="${top0 - 18}" width="44" height="40" rx="8" fill="rgba(235,248,255,.42)" stroke="rgba(255,255,255,.8)" stroke-width="2" transform="rotate(10 134 ${top0})"/></g></g></g>
+    <path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z" fill="url(#dgl)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+    <path d="M38 236 Q110 250 182 236 L180 252 Q110 266 40 252 Z" fill="rgba(220,235,245,.35)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+    <ellipse cx="110" cy="14" rx="86" ry="8" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3"/>
+    <path d="M40 30 L52 220" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"/></svg></div>`;
+  document.body.appendChild(el);
+  const dg = el.querySelector('.dg'), lq = el.querySelector('.lq'), ic = el.querySelector('.ic'), dk = el.querySelector('.dk');
+  const T = 3400, o = (k, t) => Object.assign(k, {offset: t});
+  // up in front of you, then the rim tips towards your mouth (the bottom of the screen) and the base rises above it
+  dg.animate([
+    o({transform: 'translateY(110%) rotate(9deg) scale(.55, .55)'}, 0),
+    o({transform: 'translateY(16%) rotate(3deg) scale(1, 1)'}, .2),
+    o({transform: 'translateY(14%) rotate(0deg) scale(1.45, .22)'}, .35),
+    o({transform: 'translateY(-4%) rotate(0deg) scale(1.95, -1.7)'}, .45),
+    o({transform: 'translateY(0%) rotate(-2deg) scale(2.15, -1.95)'}, .6),
+    o({transform: 'translateY(14%) rotate(0deg) scale(1.35, .2)'}, .7),
+    o({transform: 'translateY(12%) rotate(-2deg) scale(1.02, 1.02)'}, .79),
+    o({transform: 'translateY(115%) rotate(7deg) scale(.55, .55)'}, 1)
+  ], {duration: T, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'both'});
+  // the drink runs toward the rim as the glass tips up, then settles lower
+  lq.animate([
+    o({transform: 'translateY(0) rotate(0)'}, 0), o({transform: 'translateY(-2%) rotate(-4deg)'}, .2),
+    o({transform: `translateY(${-(top0 - 20) * .5}px) rotate(4deg)`}, .36), o({transform: `translateY(${-(top0 - 6) * .95}px) rotate(-3deg)`}, .5),
+    o({transform: `translateY(${-(top0 - 6) * .95}px) rotate(2deg)`}, .6),
+    o({transform: `translateY(${top1 - top0}px) rotate(3deg)`}, .78), o({transform: `translateY(${top1 - top0}px) rotate(0)`}, 1)
+  ], {duration: T, easing: 'ease-in-out', fill: 'both'});
+  ic.animate([o({transform: 'translate(0,0)'}, 0), o({transform: 'translate(6px,-4px) rotate(4deg)'}, .3), o({transform: 'translate(-10px,-26px) rotate(-8deg)'}, .58), o({transform: 'translate(4px,4px)'}, .8), o({transform: 'translate(0,0)'}, 1)],
+    {duration: T, easing: 'ease-in-out', fill: 'both'});
+  dk.animate([o({opacity: 0}, 0), o({opacity: 0}, .38), o({opacity: 1}, .5), o({opacity: .9}, .62), o({opacity: 0}, .74), o({opacity: 0}, 1)], {duration: T, fill: 'both'});
+  setTimeout(() => sfx('clink'), 450);
+  setTimeout(() => sfx('sip'), 1500);
+  setTimeout(() => { S.sipLv = after; if (S.screen === 'game') render(); }, 2500);
+  setTimeout(() => sfx('clink'), 2900);
+  setTimeout(() => el.remove(), T + 50);
+}
+// colour-blind mode: blue for good, orange for bad, and an arrow so colour isn't the only clue
+const cbOn = () => !!+settings().cb;
+const cbCol = c => !cbOn() ? c : c === '#2bc26b' ? '#3e9bff' : c === '#e5484d' ? '#ff9f1c' : c;
+const cbMark = pc => cbOn() && pc != null && !isNaN(pc) ? `<small class="cbm">${pc >= 50 ? '▲' : pc >= 30 ? '●' : '▼'}</small>` : '';
+const SH_R = [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2], SH_L = r => r === 10 ? 'T' : lab(r);
+// AKs, AKo or QQ for two hole cards
+function handKey(a, b) {
+  const hi = Math.max(a.r, b.r), lo = Math.min(a.r, b.r);
+  return SH_L(hi) + SH_L(lo) + (hi === lo ? '' : a.s === b.s ? 's' : 'o');
+}
+// the key for row i, column j of the grid: pairs on the diagonal, suited above it, offsuit below
+const shCell = (i, j) => i === j ? SH_L(SH_R[i]) + SH_L(SH_R[i]) : i < j ? SH_L(SH_R[i]) + SH_L(SH_R[j]) + 's' : SH_L(SH_R[j]) + SH_L(SH_R[i]) + 'o';
+// Chen formula: a quick score for how strong a starting hand is
+function chen(key) {
+  const v = c => ({A: 14, K: 13, Q: 12, J: 11, T: 10})[c] || +c, hi = v(key[0]), lo = v(key[1]), suited = key[2] === 's';
+  const base = r => r === 14 ? 10 : r === 13 ? 8 : r === 12 ? 7 : r === 11 ? 6 : r / 2;
+  if (hi === lo) return Math.max(5, base(hi) * 2);
+  let sc = base(hi) + (suited ? 2 : 0);
+  const gap = hi - lo - 1;
+  sc -= [0, 1, 2, 4][gap] ?? 5;
+  if (gap <= 1 && hi < 12) sc += 1;
+  return Math.ceil(sc);
+}
+// the earliest seat a hand is worth opening from: 3 early, 2 middle, 1 late (the button), 0 fold
+const chartTier = key => { const c = chen(key); return c >= 9 ? 3 : c >= 8 ? 2 : c >= 6 ? 1 : 0; };
+const TIER_COL = ['rgba(255,255,255,.05)', '#2f7a55', '#3aa36a', '#5fd98e'];
+function startChartH() {
+  const pos = S.chartPos || 'early', need = {early: 3, middle: 2, late: 1}[pos];
+  let k = 0, cells = '';
+  for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) {
+    const key = shCell(i, j), t = chartTier(key);
+    cells += `<span style="--k:${k++};background:${TIER_COL[t]}${t ? ';color:#06140c' : ''}" class="${t >= need ? '' : 'dim'}" aria-label="${key}: ${t >= need ? 'play' : 'fold'}">${key.slice(0, 2)}</span>`;
+  }
+  return `<p class="note">Which two-card hands are worth playing, by where you sit. Suited hands (same suit) are above the diagonal, pairs on it, and unsuited hands below. Seats near the button act later, so you can play more hands there.</p>` +
+    `<div class="seg shpos">${[['early', 'Early seats'], ['middle', 'Middle'], ['late', 'Button']].map(([v, t]) => `<button data-act="chpos" data-v="${v}" class="${pos === v ? 'on' : ''}">${t}</button>`).join('')}</div>` +
+    `<div class="shg" role="img" aria-label="Starting hand chart for ${pos} seats">${cells}</div>` +
+    `<div class="shkey"><span><i style="background:${TIER_COL[3]}"></i>Play from any seat</span><span><i style="background:${TIER_COL[2]}"></i>Middle seats and later</span><span><i style="background:${TIER_COL[1]}"></i>Button only</span><span><i style="background:${TIER_COL[0]};outline:1px solid rgba(255,255,255,.2)"></i>Fold</span></div>` +
+    `<p class="note">A guide for a full table with the full deck. Heads up, or with only a few players left, you can play many more hands.${SHORT ? ' In Short Deck, hands with cards under 6 can’t be dealt.' : ''}</p>`;
+}
+// Stats: how you've done with each starting hand
+function shStatsH(sx) {
+  const sh = sx.sh || {}, sel = S.shSel;
+  let k = 0, cells = '', maxAbs = 1;
+  for (const v of Object.values(sh)) if (v[0]) maxAbs = Math.max(maxAbs, Math.abs(v[2] / v[0]));
+  const cb = +settings().cb;
+  for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) {
+    const key = shCell(i, j), v = sh[key];
+    let bg = 'rgba(255,255,255,.05)', mark = '';
+    if (v && v[0]) {
+      const avg = v[2] / v[0], a = (0.25 + 0.75 * Math.min(1, Math.abs(avg) / maxAbs)).toFixed(2);
+      bg = avg >= 0 ? (cb ? `rgba(62,155,255,${a})` : `rgba(43,194,107,${a})`) : (cb ? `rgba(255,159,28,${a})` : `rgba(229,72,77,${a})`);
+      if (cb) mark = avg >= 0 ? '▲' : '▼';
+    }
+    cells += `<button data-act="shsel" data-k="${key}" class="${sel === key ? 'sel' : ''}" style="--k:${k++};background:${bg}" aria-label="${key}${v ? `: dealt ${v[0]} times` : ': not dealt yet'}">${mark || key.slice(0, 2)}</button>`;
+  }
+  const v = sel && sh[sel];
+  const info = !sel ? 'Tap a hand to see how you’ve done with it.' : !v ? `${sel}: not dealt to you yet.` :
+    `<b>${sel}</b> · dealt ${fmt(v[0])} · won ${fmt(v[1])} (${Math.round(v[1] / v[0] * 100)}%) · ${v[2] >= 0 ? '+' : '−'}${money(Math.abs(v[2]))} in all, ${v[2] / v[0] >= 0 ? '+' : '−'}${money(Math.abs(Math.round(v[2] / v[0])))} a hand`;
+  return `<h3>Starting hands</h3><p class="note">Suited above the diagonal, pairs on it, unsuited below. ${cb ? 'Blue ▲' : 'Green'} means you’ve won chips with that hand, ${cb ? 'orange ▼' : 'red'} means you’ve lost; the stronger the colour, the bigger the amount.</p><div class="shg">${cells}</div><p class="shinfo">${info}</p>`;
+}
+// 16 Riverboat: rain runs down the screen after the lightning
+function rainFx() {
+  document.querySelector('.rain')?.remove();
+  const el = document.createElement('div'); el.className = 'rain';
+  el.innerHTML = Array.from({length: 46}, (_, k) => `<i style="--x:${(Math.random() * 115).toFixed(1)}%;--h:${Math.round(40 + Math.random() * 50)}px;--d:${(0.55 + Math.random() * 0.4).toFixed(2)}s;--dl:${(-Math.random()).toFixed(2)}s"></i>`).join('') +
+    Array.from({length: 14}, () => `<b style="--x:${(Math.random() * 96).toFixed(1)}%;--y:${(Math.random() * 50).toFixed(1)}%;--d:${(2 + Math.random() * 1.5).toFixed(1)}s;--dl:${(Math.random() * 2).toFixed(1)}s"></b>`).join('');
+  document.body.appendChild(el); sfx('rain');
+  setTimeout(() => el.remove(), 5100);
+}
+// 18 Neon Night: a big loss and the sign buzzes and flickers
+function neonBuzz() { S.buzzAt = performance.now(); sfx('buzz'); }
+// 19 Monte Carlo: a cork pops and bubbles rise
+function champagne() {
+  const c = document.createElement('i'); c.className = 'cork'; document.body.appendChild(c); setTimeout(() => c.remove(), 1400);
+  const el = document.createElement('div'); el.className = 'bubbles';
+  el.innerHTML = Array.from({length: 34}, () => `<i style="--x:${(30 + Math.random() * 40).toFixed(1)}%;--s:${Math.round(5 + Math.random() * 10)}px;--w:${Math.round((Math.random() - .5) * 40)}px;--d:${(2.4 + Math.random() * 1.6).toFixed(1)}s;--dl:${(0.15 + Math.random() * 1.2).toFixed(2)}s"></i>`).join('');
+  document.body.appendChild(el); sfx('pop');
+  setTimeout(() => el.remove(), 5200);
+}
+// ===== Part 8: room moments and the quick theme switch =====
+const roomFxOn = () => { const st = settings(); return +st.roomFx && !reduceMotion() ? roomOf(st) : ''; };
+// 17 Riverboat: a fork of lightning and a far-off rumble on an all-in
+function lightning() {
+  document.querySelector('.bolt')?.remove();
+  const el = document.createElement('div'), x = 15 + Math.random() * 70, pts = [[50, 0]];
+  for (let k = 1; k <= 7; k++) pts.push([50 + (Math.random() - .5) * 34, k * 14]);
+  el.className = 'bolt'; el.style.setProperty('--bx', x + '%');
+  el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#f4f8ff" stroke-width="2.4" stroke-linejoin="round"/><polyline points="${pts.slice(2, 5).map(([a, b], k) => `${a + (k + 1) * 6},${b + 6}`).join(' ')}" fill="none" stroke="#dfe8ff" stroke-width="1.2"/></svg>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+  setTimeout(() => sfx('thunder'), 380);
+  setTimeout(rainFx, 500);   // 16 and then the rain
+}
+// 18 Vice City: fireworks over the water when you take a big pot
+function viceFireworks() {
+  const cols = ['#ff4f8b', '#ffd36b', '#22c4ff', '#ff8a3d', '#c77dff'];
+  for (let n = 0; n < 5; n++) setTimeout(() => {
+    const el = document.createElement('div'), c = cols[n % cols.length];
+    el.className = 'vfw'; el.style.left = (14 + Math.random() * 72) + 'vw'; el.style.top = (6 + Math.random() * 14) + 'vh';
+    el.innerHTML = `<b style="--c:${c}"></b>` + Array.from({length: 28}, (_, k) => { const a = k / 28 * Math.PI * 2, d = 55 + (k * 17) % 40; return `<i style="--c:${c};--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px;animation-delay:.5s"></i>`; }).join('');
+    document.body.appendChild(el); setTimeout(() => sfx('fw'), 480);
+    setTimeout(() => el.remove(), 2100);
+  }, n * 380);
+}
+// 20 Macau: lanterns float up into the sky when you win a hand
+function lanternsRise() {
+  for (let k = 0; k < 6; k++) {
+    const el = document.createElement('i'), dur = 5.5 + Math.random() * 2;
+    el.className = 'skylant';
+    el.style.cssText = `--lx:${(8 + k * 15 + Math.random() * 8).toFixed(1)}vw;--dx:${Math.round((Math.random() - .5) * 60)}px;--fd:${dur.toFixed(1)}s;--dl:${(k * .22).toFixed(2)}s;scale:${(.7 + Math.random() * .5).toFixed(2)}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), (dur + k * .22) * 1000 + 100);
+  }
+}
+// Called once when a hand you won is settled.
+function roomWinFx(amount) {
+  const r = roomFxOn();
+  if (r === 'vice' && amount >= 20 * S.bb) setTimeout(viceFireworks, 1100);
+  if (r === 'crimson') setTimeout(lanternsRise, 900);
+  if (r === 'royal' && amount >= 20 * S.bb) setTimeout(champagne, 1000);   // 19
+  if (r === 'aurora') setTimeout(() => { S.flareAt = performance.now(); if (S.screen === 'game') render(); }, 700);   // 20 the aurora flares
+}
+// Quick theme switch: hold the settings cog during a game.
+let qtsHold = null, qtsSkipClick = false;
+function qtsOpen() {
+  qtsClose(true);
+  const st = settings(), el = document.createElement('div');
+  el.className = 'qts'; el.id = 'qts'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Themed tables');
+  el.innerHTML = `<h4>Themed tables</h4><div class="qg">${PRESETS.map((pr, k) => { const t = THEMES[pr.table]; const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
+    return `<button data-act="preset" data-i="${k}" data-qts="1" class="${cur ? 'on' : ''}" style="--qi:${k}" aria-pressed="${cur}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${pr.name}</button>`; }).join('')}</div>`;
+  document.body.appendChild(el);
+  sfx('snap'); if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+}
+function qtsClose(now) {
+  const el = document.getElementById('qts'); if (!el) return;
+  if (now || reduceMotion()) { el.remove(); return; }
+  el.classList.add('out'); setTimeout(() => el.remove(), 200);
+}
+document.addEventListener('pointerdown', e => {
+  const q = document.getElementById('qts');
+  if (q && !q.contains(e.target)) { qtsClose(); if (e.target.closest('header [data-act=settings]')) qtsSkipClick = true; return; }
+  const cog = e.target.closest('header [data-act=settings]');
+  if (!cog || S.screen !== 'game') return;
+  cog.classList.add('holding');
+  qtsHold = setTimeout(() => { qtsHold = null; qtsSkipClick = true; cog.classList.remove('holding'); qtsOpen(); }, 500);
+}, true);
+const qtsCancel = () => { if (qtsHold) { clearTimeout(qtsHold); qtsHold = null; } document.querySelectorAll('.holding').forEach(x => x.classList.remove('holding')); };
+document.addEventListener('pointerup', qtsCancel, true);
+document.addEventListener('pointercancel', qtsCancel, true);
+document.addEventListener('click', e => { if (qtsSkipClick && e.target.closest('header [data-act=settings]')) { qtsSkipClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest('header [data-act=settings]')) e.preventDefault(); }, true);
+// ===== Animations, part 7 =====
+const PALM_URL = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'><g fill='%23170620'><path d='M51 160C49 122 45 92 49 60h4c-2 30 2 60 7 100z'/><path d='M51 58C40 41 21 36 3 45c17-5 35 0 46 15z'/><path d='M51 58C45 37 30 23 12 22c17 5 31 18 37 37z'/><path d='M51 58c5-23 19-37 37-38-16 6-28 20-34 39z'/><path d='M51 58c14-16 32-19 47-8-15-5-31-2-44 10z'/><path d='M51 58c0-19 4-33 11-45-4 14-6 29-8 46z'/><path d='M51 58C38 60 24 70 18 84c8-12 20-21 33-24z'/><path d='M53 58c13 2 25 12 29 26-6-12-16-21-29-24z'/></g></svg>";
+// 19 to 25 the themed rooms: weather and lights that go with the table you're on
+// 16 two shooting stars on long, different loops
+const sstarsH = d => `<i class="sstar" style="--sx:12%;--sy:8%;--fd:11s;--fdl:${d(11, 21)}"></i><i class="sstar" style="--sx:48%;--sy:4%;--fd:17s;--fdl:${d(17, 22)}"></i>`;
+// 19 a big pot (30 big blinds or more) sets the chandelier swaying, with a tinkle the first time each hand
+function chandBig() {
+  const big = S.screen === 'game' && !S.over && pot() >= 30 * S.bb;
+  if (big && S.chandHand !== S.hand && !S.replaying) { S.chandHand = S.hand; setTimeout(() => sfx('tinkle'), 60); }
+  return big;
+}
+// 17 facing a bet of 10 big blinds or more at the Ice Palace
+function iceFrostH() {
+  const me = S.players[S.vw];
+  const facing = me && S.screen === 'game' && !S.over && S.cur === S.vw && me.human && S.bet - me.rb >= 10 * S.bb;
+  if (!facing) { S.frostAt = 0; return ''; }
+  if (!S.frostAt) S.frostAt = performance.now();
+  return `<div class="frost" style="--fr:${-Math.round(performance.now() - S.frostAt)}ms"></div>`;
+}
+function ambH() {
+  const st = settings(), t = roomOf(st), still = !+st.roomFx, rnd = k => ((Math.sin(k * 99.13) + 1) * 43758.5453) % 1;   // the same scatter every redraw
+  const clk = performance.now();
+  const d = (period, k) => `-${Math.round((clk + rnd(k) * period * 1000) % (period * 1000))}ms`;
+  let h = '';
+  if (t === 'ice') h = Array.from({length: 28}, (_, k) => { const p = 8 + rnd(k + 1) * 7; return `<i class="flake" style="left:${(rnd(k) * 100).toFixed(1)}%;--fs:${(2 + rnd(k + 7) * 3).toFixed(1)}px;--fd:${p.toFixed(1)}s;--fdl:${d(p, k)};--fx:${Math.round((rnd(k + 3) - .5) * 60)}px"></i>`; }).join('') + sstarsH(d);
+  else if (t === 'olive') h = Array.from({length: 12}, (_, k) => { const p = 5 + rnd(k + 2) * 5; return `<i class="fly" style="left:${(rnd(k) * 90 + 5).toFixed(1)}%;top:${(rnd(k + 9) * 80 + 5).toFixed(1)}%;--fd:${p.toFixed(1)}s;--fdl:${d(p, k)};--fx:${Math.round((rnd(k + 4) - .5) * 80)}px;--fy:${Math.round((rnd(k + 5) - .5) * 60)}px"></i>`; }).join('');
+  else if (t === 'aurora') {   // 20 it flares for a few seconds after you win (a negative delay so re-renders don't restart it)
+    const fe = performance.now() - (S.flareAt || -1e9), fl = fe >= 0 && fe < 3200 ? ' flare' : '', fs = fl ? `;--fl:${-Math.round(fe)}ms` : '';
+    h = sstarsH(d) + `<i class="aur a${fl}" style="--fd:9s;--fdl:${d(9, 1)}${fs}"></i><i class="aur b${fl}" style="--fd:12s;--fdl:${d(12, 2)}${fs}"></i>`;
+  }
+  else if (t === 'royal') h = `<span class="chand${chandBig() ? ' big' : ''}"><span class="gl"></span><span class="arm"></span>${[[4, 36], [24, 42], [44, 46], [64, 46], [84, 42], [104, 36], [54, 54]].map(([x, y], k) => `<i class="bulb" style="--bx:${x}px;--by:${y}px;--fd:${(1.6 + rnd(k) * 1.6).toFixed(2)}s;--fdl:${d(2, k)}"></i>`).join('')}</span>`;
+  else if (t === 'crimson') h = [8, 26, 74, 92].map((x, k) => `<span class="lant" style="--lx:${x}%;--fd:${(2.6 + rnd(k) * 1.2).toFixed(2)}s;--fdl:${d(3, k)}"><i></i></span>`).join('');
+  else if (t === 'vice') h = `<img class="palm" alt="" src="${PALM_URL}" style="left:-3vmin;top:4vh;height:30vmin;--fd:4.5s;--fdl:${d(4.5, 1)}"><img class="palm" alt="" src="${PALM_URL}" style="right:-5vmin;top:9vh;height:22vmin;scale:-1 1;--fd:5.2s;--fdl:${d(5.2, 2)}">` +
+    `<i class="boat" style="--fd:46s;--fdl:${d(46, 3)}"></i><i class="boat" style="--fd:70s;--fdl:${d(70, 5)}"></i>`;
+  else if (t === 'neon') { const bp = +settings().music ? '0.5s' : '3s'; h = `<i class="tube t" style="--bp:${bp};--fdl:${d(parseFloat(bp), 1)}"></i><i class="tube b" style="--bp:${bp};--fdl:-${Math.round((clk + 250) % (parseFloat(bp) * 1000))}ms"></i>`; }
+  if (still) return t === 'vice' ? `<div class="amb amb-vice still" aria-hidden="true">${h.replace(/<i class="boat"[^>]*><\/i>/g, '')}</div>` : '';   // animations off: Vice keeps its palms, standing still
+  return h ? `<div class="amb amb-${t}" aria-hidden="true">${h}</div>` : '';
+}
+// 14 swipe your cards down to fold
+let sfDrag = null;
+addEventListener('pointerdown', e => {
+  if (S.screen !== 'game' || S.over || S.cur !== S.vw || S.replaying) return;
+  const hole = e.target.closest && e.target.closest('.seat.hero .hole');
+  if (!hole || !g.querySelector('[data-act=fold]')) return;
+  sfDrag = {y: e.clientY, x: e.clientX, hand: S.hand};
+});
+addEventListener('pointermove', e => {
+  if (!sfDrag) return;
+  const dy = e.clientY - sfDrag.y, hole = g.querySelector('.seat.hero .hole');
+  if (!hole || dy < 0) return;
+  hole.classList.add('dragdown');
+  hole.style.translate = `0 ${Math.min(dy, 90) * 0.6}px`;
+});
+addEventListener('pointerup', e => {
+  if (!sfDrag) return;
+  const dy = e.clientY - sfDrag.y, dx = Math.abs(e.clientX - sfDrag.x), hole = g.querySelector('.seat.hero .hole'), same = sfDrag.hand === S.hand;
+  sfDrag = null;
+  if (hole) { hole.classList.remove('dragdown'); hole.style.translate = ''; }
+  if (same && dy > 70 && dx < 80 && S.cur === S.vw && !S.over) {
+    if (hole) hole.classList.add('swipefold');
+    setTimeout(() => g.querySelector('[data-act=fold]')?.click(), 200);
+  }
+});
+// 26 Stats: the numbers count up from zero when it opens
+function statsCountUp() {
+  if (reduceMotion()) return;
+  modal.querySelectorAll('.stat b').forEach(b => {
+    const m = b.textContent.match(/^([^\d]*)([\d,]+)(.*)$/);
+    if (!m) return;
+    const to = +m[2].replace(/,/g, ''), t0 = performance.now();
+    if (!to) return;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 800), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      b.textContent = m[1] + v.toLocaleString('en-AU') + m[3];
+      if (k < 1 && b.isConnected) requestAnimationFrame(step);
+    };
+    b.textContent = m[1] + '0' + m[3];
+    requestAnimationFrame(step);
+  });
+}
+
+// ===== Animations, part 6 =====
+// 13 a new all-time high for your stack: a burst of confetti over your nameplate and a NEW HIGH tag
+function newHighFx(amount) {
+  if (reduceMotion() || S.screen !== 'game') return;
+  const plate = g.querySelector('.seat.hero .plate') || g.querySelector('.seat.hero');
+  if (!plate || !document.body.animate) return;
+  const r = plate.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const cols = ['#f2c14e', '#ff5d8f', '#36c5f0', '#2bc26b', '#ffffff', '#a970ff'];
+  for (let k = 0; k < 34; k++) {
+    const c = document.createElement('i');
+    c.className = 'nhconf';
+    c.style.cssText = `left:${cx}px;top:${cy}px;background:${cols[k % cols.length]}`;
+    document.body.appendChild(c);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110, up = 60 + Math.random() * 80;
+    c.animate([{transform: 'translate(-50%,-50%) rotate(0)', opacity: 1},
+      {transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d * 0.5 - up}px)) rotate(${200 + Math.random() * 300}deg)`, opacity: 1, offset: .45},
+      {transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.2}px),calc(-50% + ${60 + Math.random() * 60}px)) rotate(${500 + Math.random() * 400}deg)`, opacity: 0}],
+      {duration: 1500 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)'}).onfinish = () => c.remove();
+  }
+  const t = document.createElement('div');
+  t.className = 'newhigh'; t.innerHTML = `NEW HIGH<small>${money(amount)}</small>`;
+  t.style.left = cx + 'px'; t.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(t);
+  sfx('fanfare');
+  if (navigator.vibrate) try { navigator.vibrate([30, 40, 60]); } catch (e) {}
+  setTimeout(() => t.remove(), 2400);
+}
+// 19 hold a board card to lift it up big; let go and it drops back
+let liftT = null;
+function liftStart(e) {
+  if (S.screen !== 'game' || e.button > 0) return;
+  // found by position: on the tilted 3D table the felt sits over the board and would catch the press
+  const el = [...g.querySelectorAll('.board .card:not(.back)')].find(c => { const r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+  if (!el) return;
+  const i = [...el.parentElement.querySelectorAll('.card')].indexOf(el), c = S.board[i];
+  if (!c) return;
+  clearTimeout(liftT);
+  liftT = setTimeout(() => {
+    liftEnd();
+    const r = el.getBoundingClientRect(), w = Math.min(150, innerWidth * 0.34);
+    const box = document.createElement('div');
+    box.id = 'lift';
+    box.innerHTML = cardH(c, true, w, false);
+    box.style.left = (r.left + r.width / 2) + 'px'; box.style.top = Math.max(w * 0.75, r.top + r.height / 2 - w * 0.5) + 'px';
+    document.body.appendChild(box);
+    el.classList.add('lifting');
+    S.liftEl = el;
+    sfx('flip');
+    if (box.animate && !reduceMotion()) box.animate([{transform: `translate(-50%,-50%) scale(${r.width / w})`, opacity: .6}, {transform: 'translate(-50%,-50%) scale(1)', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.3,1.4,.5,1)'});
+  }, 320);
+}
+function liftEnd() {
+  clearTimeout(liftT);
+  const box = document.getElementById('lift');
+  if (S.liftEl) { S.liftEl.classList.remove('lifting'); S.liftEl = null; }
+  if (!box) return;
+  if (box.animate && !reduceMotion()) box.animate([{opacity: 1}, {transform: 'translate(-50%,-50%) scale(.4)', opacity: 0}], {duration: 180, fill: 'forwards'}).onfinish = () => box.remove();
+  else box.remove();
+}
+addEventListener('pointerdown', liftStart);
+['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, liftEnd));
+addEventListener('contextmenu', e => { if (S.liftEl || document.getElementById('lift')) e.preventDefault(); });
+
+// ===== Card front designs =====
+// a small sample pair for the Settings picker, drawn in a given design
+function frontSample(k) {
+  const was = FRONT; FRONT = k;
+  const h = cardH({r: 13, s: 3}, true, 40, false) + cardH({r: 7, s: 2}, true, 40, false);
+  FRONT = was; return h;
+}
+const FRONT_DESIGNS = {classic: 'Classic Centre', jumbo: 'Jumbo Index', pips: 'Traditional Pips', soft: 'Soft Minimal',
+  vintage: 'Vintage Ivory', midnight: 'Midnight', corners: 'Four Corners', split: 'Split Diagonal'};
+// where the pips go on 2 to 10 (x %, y %); pips below the middle are drawn upside down, as on real cards
+const PIPS = {2: [[50, 22], [50, 78]], 3: [[50, 22], [50, 50], [50, 78]], 4: [[32, 22], [68, 22], [32, 78], [68, 78]],
+  5: [[32, 22], [68, 22], [50, 50], [32, 78], [68, 78]], 6: [[32, 22], [68, 22], [32, 50], [68, 50], [32, 78], [68, 78]],
+  7: [[32, 22], [68, 22], [50, 36], [32, 50], [68, 50], [32, 78], [68, 78]], 8: [[32, 22], [68, 22], [50, 36], [32, 50], [68, 50], [50, 64], [32, 78], [68, 78]],
+  9: [[32, 20], [68, 20], [32, 40], [68, 40], [50, 50], [32, 60], [68, 60], [32, 80], [68, 80]],
+  10: [[32, 18], [68, 18], [50, 29], [32, 40], [68, 40], [32, 60], [68, 60], [50, 71], [32, 82], [68, 82]]};
+let FRONT = 'classic';
+// the extra pieces a design needs on a face-up card (corner numbers, pips, the picture-card frame)
+function frontExtra(c, w) {
+  if (FRONT !== 'pips' && FRONT !== 'corners') return {cls: '', html: ''};
+  const tiny = w < 38, rk = lab(c.r), su = SUIT[c.s];
+  const corner = k => `<span class="cn ${k}">${rk}<small>${su}</small></span>`;
+  let html = corner('a') + corner('b') + corner('c') + corner('d'), cls = tiny ? ' tiny' : '';
+  if (FRONT === 'pips') {
+    cls += ' pf' + (c.r === 14 ? ' ace' : c.r > 10 ? ' face' : ' num');
+    if (c.r <= 10 && !tiny) html += `<span class="pp">${PIPS[c.r].map(([x, y]) => `<span${y > 52 ? ' class="dn"' : ''} style="left:${(50 + (x - 50) * 0.8).toFixed(1)}%;top:${(50 + (y - 50) * 0.86).toFixed(1)}%">${su}</span>`).join('')}</span>`;   // drawn a little inside the corner numbers
+    if (c.r > 10 && c.r < 14) html += '<span class="fr"></span>';
+  }
+  return {cls, html};
+}
 function cardH(c, up, w, anim, hl) {
   const ad = typeof anim === 'number' ? `;animation-delay:${anim}ms` : '';
   if (!up) return `<div class="card back${anim !== false && anim != null ? ' deal' : ''}" style="--w:${w}px${ad}" aria-label="Face-down card"></div>`;
   let x = '';
   if (hl && S.result && S.result.hl) x = S.result.hl.has(c.r * 4 + c.s) ? ' hl' : ' dim';
   const wa = whAttr(c);
-  return `<div class="card s${c.s}${c.s === 1 || c.s === 2 ? ' red' : ''}${anim !== false && anim != null ? ' deal' : ''}${x}${wa ? wa.cls : ''}" style="--w:${w}px${ad}${wa ? ';' + wa.style : ''}" aria-label="${NAME[c.r]} of ${SUITNAME[c.s]}"><b>${lab(c.r)}</b><i>${SUIT[c.s]}</i></div>`;
+  const fx = frontExtra(c, w);
+  return `<div class="card s${c.s}${c.s === 1 || c.s === 2 ? ' red' : ''}${anim !== false && anim != null ? ' deal' : ''}${x}${wa ? wa.cls : ''}${fx.cls}" data-s="${SUIT[c.s]}" style="--w:${w}px${ad}${wa ? ';' + wa.style : ''}" aria-label="${NAME[c.r]} of ${SUITNAME[c.s]}">${fx.html}<b>${lab(c.r)}</b><i>${SUIT[c.s]}</i></div>`;
 }
 
 function avatarH(p) {
@@ -3752,7 +4630,7 @@ function oddsH() {
   if (S.liveEq || hidingMine()) return ph;
   const v = humanOdds();
   if (v == null) return ph;
-  const pc = Math.round(v * 100), col = v >= 0.5 ? '#2bc26b' : v >= 0.3 ? '#f2c14e' : '#e5484d';
+  const pc = Math.round(v * 100), col = cbCol(v >= 0.5 ? '#2bc26b' : v >= 0.3 ? '#f2c14e' : '#e5484d');
   return `<div class="odds${S.anim && S.anim.revealMine ? ' fadein' : ''}" role="img" aria-label="Chance of winning ${pc} percent"><span>Win chance</span><i><em style="width:${pc}%;background:${col}"></em></i><b>${pc}%</b></div>`;
 }
 
@@ -3910,7 +4788,7 @@ function handBadgeH() {
 // Always on the strip: what you've put in this hand, out of the whole pot ($0 until you put chips in).
 function inPotH(put, pot) {
   const chips = put > 0 ? betChipList(put, 3).map(chipH).join('') : '<span class="chip ghostchip"></span>';
-  return `<div class="iin${put > 0 ? '' : ' zero'}" role="img" aria-label="You've put ${money(put)} into the ${money(pot)} pot"><span class="cstk">${chips}</span><div><small>${g.dataset.mode === 'quick' ? 'IN POT' : 'YOU’VE PUT IN'}</small><b>${money(put)}<em> of ${money(pot)}</em></b></div></div>`;
+  return `<div class="iin${put > 0 ? '' : ' zero'}" role="img" aria-label="You've put ${money(put)} into the ${money(pot)} pot"><span class="cstk">${chips}</span><div><small>${g.dataset.mode === 'quick' ? 'IN POT' : 'YOU’VE PUT IN'}</small><b><span class="pv">${money(putShown(put))}</span><em> of ${money(pot)}</em></b></div></div>`;
 }
 function infoStripH() {
   const me = S.players[S.vw];
@@ -3932,14 +4810,14 @@ function infoStripH() {
     const v = hide || me.folded ? null : S.over ? (won ? 1 : null) : S.liveEq && S.liveEq[S.vw] != null ? S.liveEq[S.vw] : humanOdds();
     var dead = !hide && !S.over && !me.folded && S.liveEq && S.liveEq[S.vw] === 0;
     const pc = v == null ? null : Math.round(v * 100);
-    const col = pc == null ? 'rgba(255,255,255,.25)' : pc >= 50 ? '#2bc26b' : pc >= 30 ? '#f2c14e' : '#e5484d';
+    const col = pc == null ? 'rgba(255,255,255,.25)' : cbCol(pc >= 50 ? '#2bc26b' : pc >= 30 ? '#f2c14e' : '#e5484d');
     // the ring fills smoothly from where it was when the number changes
     if (pc != null && S.ringPc !== pc) { S.ringFrom = S.ringPc == null ? 0 : S.ringPc; S.ringPc = pc; S.ringAt = performance.now(); }
     const re = performance.now() - (S.ringAt || 0), dash = pc == null ? 0 : pc / 100 * 94.25, d0 = (S.ringFrom || 0) / 100 * 94.25;
     const label = won ? 'WON' : pc == null ? '—' : pc + '%';
     chance = `<div class="ich${dead ? ' dead' : ''}" role="img" aria-label="${dead ? 'Drawing dead: you can no longer win' : pc == null ? 'Chance of winning not shown' : 'Chance of winning ' + pc + ' percent'}"><svg class="iring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="tr"/>${dead ? '<path class="crk" d="M18 3 L15 11 L20 15 L16 22 L19 33"/>' : ''}` +
       (pc ? `<circle cx="18" cy="18" r="15" class="fg" style="stroke:${col};color:${col};stroke-dasharray:${dash.toFixed(1)} 95;--d0:${d0.toFixed(1)};--rd:${-Math.round(re)}ms"/>` : '') +
-      `</svg><div><small>WIN CHANCE</small><b style="color:${pc == null ? 'rgba(255,255,255,.55)' : col === '#e5484d' ? '#ff8a8a' : col}">${label}</b></div></div>`;
+      `</svg><div><small>WIN CHANCE</small><b style="color:${pc == null ? 'rgba(255,255,255,.55)' : col === '#e5484d' ? '#ff8a8a' : col}">${label}${cbMark(pc)}</b></div></div>`;
   }
   // what you've put in this hand, out of the whole pot (it stays after each street's bets are gathered in)
   const potAll = S.players.reduce((a, p) => a + (p.tot || 0), 0);
@@ -4015,12 +4893,14 @@ function seatH(p, w) {
   const cls = ['seat', p.human && 'hero', shn && 'shown', arr && 'arrive', tl && 'think', bbt && 'badbeat', premOn && 'premium', premOn && 'pk-' + (S.prem.kind || 'gold'), hot && 'hot', cool && 'cool', tl && tl.nervy && 'nervy', S.bustedNow && S.bustedNow.has(p.id) && 'bustnow', S.drama && live(p) && 'allin2', dragOk && 'dragbet', cur && 'cur', win && 'win', p.folded && 'sfold', p.busted && 'out', acted && 'acted', acted && A.allin && 'allin', S.snap && S.snap.id === p.id && S.snap.hand === S.hand && performance.now() - S.snap.at < 1600 && 'snap'].filter(Boolean).join(' ');
   const rrb = S.rr && S.rr.id === p.id && S.rr.st === S.street && !S.over && /^(Raise|All-in|Bet)/.test(p.last || '')
     ? `<em class="rrb" style="--rd:${-Math.round(performance.now() - S.rr.at)}ms">${S.rr.label}</em>` : '';
-  const betChip = p.rb > 0 && !p.folded && !hn ? `<span class="cstk${acted || blindIn >= 0 ? ' pop' : ''}${acted && (p.rb >= S.bb * 10 || p.allIn) ? ' wobble' : ''}"${blindIn >= 0 ? ` style="--bld:${blindIn * 260 + 360}ms"` : ''}>${betChipList(p.rb, 6).map(chipH).join('')}</span>` : '';
+  const betChip = p.rb > 0 && !p.folded && !hn ? `<span class="cstk${acted || blindIn >= 0 ? ' pop' : ''}${acted && (p.rb >= S.bb * 10 || p.allIn) ? ' wobble' : ''}"${blindIn >= 0 ? ` style="--bld:${blindIn * 260 + 360}ms"` : ''}>${betChipList(p.rb, 6).map(chipH).join('')}${acted && p.rb >= S.bb * 4 && !reduceMotion() ? `<span class="splash">${betChipList(p.rb, 2).slice(0, 2).map((c, k) => chipH(c).replace('<span class="chip', `<span style="--sx:${k ? 1 : -1}" class="chip`)).join('')}</span>` : ''}</span>` : '';   // 4 big bets land with a splash
   const ring = cur && S.turnDur > 0 ? `<span class="tt" style="--tt:${S.turnDur}s;--td:-${((performance.now() - S.turnStart) / 1000).toFixed(2)}s"></span>` : '';
   const dealer = '';
-  const tok = p.busted ? '' : [S.dealer === p.id && '<span class="tok d">Dealer</span>', S.sbSeat === p.id && S.hand > 0 && '<span class="tok sb">Small blind</span>', S.bbSeat === p.id && S.hand > 0 && '<span class="tok bb">Big blind</span>'].filter(Boolean).join('');
+  // the position chips show their full name for 3 seconds after they move, then shrink to a chip: D, SB, BB
+  const tkd = ` style="--tkd:${Math.round(3600 - (performance.now() - (S.tokAt || -1e6)))}ms"`;   // slides over (~0.6 s), then 3 s with the full name
+  const tok = p.busted ? '' : [S.dealer === p.id && `<span class="tok d"${tkd}><span class="tl">Dealer</span></span>`, S.sbSeat === p.id && S.hand > 0 && `<span class="tok sb"${tkd}><span class="tl">Small blind</span></span>`, S.bbSeat === p.id && S.hand > 0 && `<span class="tok bb"${tkd}><span class="tl">Big blind</span></span>`].filter(Boolean).join('');
   const toks = tok && !sd ? `<div class="toks">${tok}</div>` : '';
-  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>` : '';
+  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i><i class="bridge" style="animation-delay:${Math.round(700 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>` : '';
   const eqb = eqbH(p);
   // Unfolded portrait, end of hand: each player gets one tag, the winner a gold one; folded players get nothing.
   let tag = '';
@@ -4039,7 +4919,7 @@ function seatH(p, w) {
   const vars = `--w:${w}px${arr ? `;--ad:${Math.round(p.id * 140 - (performance.now() - S.arriveAt))}ms` : ''}${bbt ? `;--bd:${bd}ms` : ''}${premOn ? `;--pd:${Math.round(-pm)}ms` : ''}${cool ? `;--cd:${Math.round(S.coolAt - performance.now())}ms` : ''}`;
   const shTag = shn ? `<div class="shtag${shn.weak ? ' bluff' : ''}" style="--sd:${-Math.round(performance.now() - shn.at)}ms">${shn.weak ? 'BLUFF!' : 'SHOWN'}<small>${esc(shn.desc || '')}</small></div>` : '';
   const extras = shTag + (arr ? `<span class="arrchips" aria-hidden="true">${chipsFor(p.chips, 5).map(c => `<span class="chip den" style="--chip:${c[0]};--chip2:${c[1]}"></span>`).join('')}</span>` : '') + bbH + (premOn ? `<div class="prem ${S.prem.kind || 'gold'}">${esc(S.prem.name)}${S.prem.sub ? `<small>${esc(S.prem.sub)}</small>` : ''}</div>` : '') + (bl ? `<div class="bluffst" style="--bd:${Math.round(bl.at + 450 - performance.now())}ms">BLUFF!</div>` : '');
-  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${status || eqb ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt">${esc(status)}</span>${eqb}</span>` : '&nbsp;'}</div>`}</div>`;
+  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${status || eqb ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt">${esc(status)}</span>${eqb}</span>` : '&nbsp;'}</div>`}</div>`;
 }
 
 function qSeatH(p) {
@@ -4052,7 +4932,7 @@ function qSeatH(p) {
   const tk = talkOf(p);
   const bet = p.rb > 0 && !p.folded ? `<span class="cstk">${betChipList(p.rb, 3).map(chipH).join('')}</span>` : '';
   const dealer = p.busted ? '' : (S.dealer === p.id ? '<span class="dmini" aria-label="Dealer">D</span>' : '') + (S.sbSeat === p.id && S.hand > 0 ? '<span class="dmini sb" aria-label="Small blind">SB</span>' : '') + (S.bbSeat === p.id && S.hand > 0 ? '<span class="dmini bb" aria-label="Big blind">BB</span>' : '');
-  return `<div class="${cls}" data-seat="${p.id}"><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${persH(p)}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}${dealer}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span></div><div class="st">${p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<span class="bstamp">Busted</span>' : `${cards}${bet}${tk ? `<q>${esc(tk.text)}</q>` : esc(status) || '&nbsp;'}`}${eqbH(p)}</div></div>`;
+  return `<div class="${cls}" data-seat="${p.id}"><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${persH(p)}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}${dealer}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span></div><div class="st">${p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<span class="bstamp">Busted</span>' : `${cards}${bet}${tk ? `<q>${esc(tk.text)}</q>` : esc(status) || '&nbsp;'}`}${eqbH(p)}</div></div>`;
 }
 
 // How big the pot is against the stacks at the table: 0 (small) to 1 (everyone's chips are in).
@@ -4115,7 +4995,7 @@ function centerH(w) {
       `<div class="nxhint"><span class="nhn"><small>HAND</small><b>#${S.hand + 1}</b></span><span class="nhd">Deal next hand<em aria-hidden="true"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></em></span></div></div>`
     : '';
   const headH = sdH + (S.flips ? '' : aiH ? aiH : streetH ? streetH : nxH ? nxH : sdb ? bannerH() + (rab ? `<div class="head">${rab}</div>` : '') : `<div class="head${S.result ? ' res' : ''}${allin ? ' allin' : ''}">${esc(head).replace(/\n/g, '<br>')}${rab}</div>`);
-  return `<div class="center" style="--w:${w}px"><div class="ctop"><div class="potbox${potHeat().cls}" style="--heat:${potHeat().v}">${potStacksH()}<div class="pot"><span class="chip"></span>${sidePotsH()}</div>${muck}</div>${below ? '' : duel}</div><div class="board">${slots}</div><div class="cbot">${build}${headH}${below ? duel : ''}</div></div>`;
+  return `<div class="center" style="--w:${w}px"><div class="ctop"><div class="potbox${potHeat().cls}" style="--heat:${potHeat().v}">${!S.over && shownPot() >= S.bb * 50 ? `<span class="haze" style="--hd:${-Math.round(performance.now() % 2600)}ms" aria-hidden="true"><i></i><i></i><i></i></span>` : ''}${potStacksH()}<div class="pot"><span class="chip"></span>${sidePotsH()}</div>${muck}</div>${below ? '' : duel}</div><div class="board">${slots}</div><div class="cbot">${build}${headH}${below ? duel : ''}</div></div>`;
 }
 
 // Unfolded portrait, end of hand: how you did, on the line under the table where nothing can cover it.
@@ -4197,6 +5077,17 @@ function potStacksH() {
   if (S.tierHand !== S.hand) { S.tierHand = S.hand; S.tierSeen = 0; }
   if (tier > (S.tierSeen || 0)) { S.tierSeen = tier; S.tierAt = performance.now(); if (tier > 0) setTimeout(() => sfx('chip', 3), 50); }
   const tierEl = S.tierAt ? performance.now() - S.tierAt : 9999;
+  // 3 with side pots in play, one pile per pot, pulling apart as each new pot forms
+  const pots = !S.over ? potsNow() : [];
+  if (pots.length > 1) {
+    if (S.pgN !== pots.length || S.pgHand !== S.hand) { S.pgN = pots.length; S.pgHand = S.hand; S.pgAt = performance.now(); }
+    const sum = pots.reduce((a, b) => a + b, 0) || 1, pile = v => {
+      const st = [];
+      for (const c of betChipList(Math.max(1, Math.round(amt * v / sum)), 12)) { const key = c ? c[0] : 'mine', last = st[st.length - 1]; if (last && last.key === key && last.chips.length < 8) last.chips.push(c); else st.push({key, chips: [c]}); }
+      return st.slice(0, 3).map((x, k) => `<span class="cstk" style="--k:${k}">${x.chips.slice(0, -1).map(chipH).join('')}${numbered(x.chips[x.chips.length - 1])}</span>`).join('');
+    };
+    return `<div class="pstacks multi${tier ? ' tier' + tier : ''}" style="--sd:${-Math.round(performance.now() - S.pgAt)}ms" aria-hidden="true">${pots.map((v, k) => `<span class="pgrp" style="--pk:${k - (pots.length - 1) / 2}">${pile(v)}</span>`).join('')}</div>`;
+  }
   return `<div class="pstacks${cupEl < 1100 ? ' cup' : ''}${tier ? ' tier' + tier : ''}${tier && tierEl < 750 ? ' tierup' : ''}" style="--cd:${Math.round(-cupEl)}ms;--tud:${-Math.round(tierEl)}ms" aria-hidden="true">${stacks.slice(0, 6).map((st, k) => `<span class="cstk" style="--k:${k}">${st.chips.slice(0, -1).map(chipH).join('')}${numbered(st.chips[st.chips.length - 1])}</span>`).join('')}</div>`;
 }
 
@@ -4295,7 +5186,7 @@ function controlsH(vertical) {
       : toCall >= me.chips ? `<button class="btn call long" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>All-in ${money(me.chips)}<i class="bd" aria-hidden="true"></i></button>`
       : `<button class="btn call${money(toCall).length > 5 ? ' long' : ''}" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>Call ${money(toCall)}<i class="bd" aria-hidden="true"></i></button>`;
     const r = !canR ? '' : S.raiseOpen ? `<button class="btn go${S.raiseTo >= maxTo ? ' allin' : ''}${confirmLabel().length > 13 ? ' long' : ''}" style="--k:2;--rh:${maxTo > minTo ? clamp((S.raiseTo - minTo) / (maxTo - minTo), 0, 1).toFixed(2) : 0}" id="cf" data-act="confirm" data-sym="${S.raiseTo >= maxTo ? '🔥' : '▲'}">${confirmLabel()}</button>`
-      : `<button class="btn go" style="--k:2" data-act="raise" data-sym="▲"><span class="bi" aria-hidden="true">▲</span>${S.bet === 0 ? 'Bet' : 'Raise'}<i class="bd" aria-hidden="true"></i></button>`;
+      : `<button class="btn go${minTo >= maxTo ? ' onlyallin' : ''}" style="--k:2" data-act="raise" data-sym="▲"><span class="bi" aria-hidden="true">▲</span>${S.bet === 0 ? 'Bet' : 'Raise'}<i class="bd" aria-hidden="true"></i></button>`;
     const te = performance.now() - (S.turnStart || 0);   // the buttons rise in when your turn starts
     return h + `<div class="btns${vertical ? ' v' : ''}${te < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(te)}ms"><button class="btn fold" style="--k:0" data-act="fold" data-sym="✕"><span class="bi" aria-hidden="true">✕</span>Fold<i class="bd" aria-hidden="true"></i></button>${callBtn}${r}</div>`;
   }
@@ -4339,7 +5230,7 @@ function hinfoH() {
   const lv = S.mode === 'tournament' ? `<span class="hb lvl"><small>Level ${S.level}</small><b id="blt2">${S.levelLeft > 0 ? clockTxt() : 'Next'}</b></span>` +
     (S.levelLeft <= 30000 ? `<span class="bcd${S.levelLeft <= 10000 ? ' hot' : ''}" id="bcd">${S.levelLeft > 0 ? 'Blinds up in ' + clockTxt() : 'Blinds up next hand'}</span>` : '') : '';
   return `<div class="hinfo"><span class="hb hand${newHand ? ' pop' : ''}"><small>Hand</small><b>${handNumH()}</b></span>` +
-    `<span class="hb blinds${blindsUp ? ' up' : ''}"><small>Blinds</small><b><i class="bd sb"></i>${fmt(S.sb)}<em>/</em><i class="bd bb"></i>${fmt(S.bb)}</b></span>${lv}</div>`;
+    `<span class="hb blinds${blindsUp ? ' up' : ''}"><small>Blinds</small><b><i class="bd sb"></i>${fmt(S.sb)}<em>/</em><i class="bd bb"></i>${fmt(S.bb)}</b></span>${S.short ? '<span class="hb sdk"><small>Deck</small><b>6+</b></span>' : ''}${lv}</div>`;
 }
 
 function headerH() {
@@ -4401,11 +5292,14 @@ function renderSetup() {
     (u.gm === 'tournament'
       ? `<div class="row2"><label for="su-lvl">Blinds go up every</label><select id="su-lvl">${opt([2, 3, 5, 10], u.lvl, v => `${v} minutes`)}</select></div><small>Blinds rise on a timer. The last player with chips wins, and you'll see where you placed.</small>`
       : `<small>Play as long as you like.</small>`) + `</div>` +
+    deckFieldH(u) +
     `<div class="fld"><span>Tutorial tips</span><div class="seg two"><button data-act="tut" data-v="0" class="${u.tut ? '' : 'on'}">Off</button><button data-act="tut" data-v="1" class="${u.tut ? 'on' : ''}">On</button></div><small>Explains each decision as you play: your odds, the price of calling, and what to do.</small></div>` +
     `<button class="btn go start" data-act="start">Start game</button></div></div></div>`;
   if (S.frameFrom) { zoomFrame(S.frameFrom); S.frameFrom = null; }
 }
 
+// Full deck or Short Deck (6+), on the New game screen
+const deckFieldH = u => `<div class="fld"><span>Deck</span><div class="seg two"><button data-act="sdk" data-v="0" class="${u.short ? '' : 'on'}">Full deck</button><button data-act="sdk" data-v="1" class="${u.short ? 'on' : ''}">Short deck (6+)</button></div><small>${u.short ? 'The 2s to 5s are taken out. A flush beats a full house, and A-6-7-8-9 is the lowest straight.' : 'All 52 cards.'}</small></div>`;
 function gameTypesH(u) {
   return `<div class="seg four">${[['cash', 'Cash game'], ['tournament', 'Tournament'], ['pass', 'Pass & play'], ['trainer', 'Trainer']].map(([k, t]) => `<button data-act="gm" data-v="${k}" class="${u.gm === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
 }
@@ -4422,7 +5316,7 @@ function renderSetup2() {
       `<div class="fld"><span>People playing</span><div class="step"><button data-act="ppc" data-d="-1" aria-label="Fewer people"${u.pp <= 2 ? ' disabled' : ''}>−</button><b>${u.pp}</b><button data-act="ppc" data-d="1" aria-label="More people"${u.pp >= 4 ? ' disabled' : ''}>+</button></div></div>` +
       `<div class="ais">${Array.from({length: u.pp}, (_, i) => `<label class="ai"><span>Player ${i + 1}</span><input type="text" data-pp="${i}" maxlength="14" value="${esc(u.ppNames[i] || '')}" placeholder="Player ${i + 1}" autocomplete="off" autocapitalize="words"></label>`).join('')}</div>` +
       `<div class="fld"><span>Computer players</span><div class="step"><button data-act="ppa" data-d="-1" aria-label="Fewer computer players"${u.ppAi <= 0 ? ' disabled' : ''}>−</button><b>${u.ppAi}</b><button data-act="ppa" data-d="1" aria-label="More computer players"${u.ppAi >= maxAi ? ' disabled' : ''}>+</button></div><small>${u.pp + u.ppAi} at the table. Plays like a cash game.</small></div>` +
-      `<button class="btn go start" data-act="start">Start game</button>`;
+      deckFieldH(u) + `<button class="btn go start" data-act="start">Start game</button>`;
   }
   g.innerHTML = `<div class="phoneframe"><div class="pf-screen"><div class="screen setup"><div class="top"><button class="back" data-act="back">‹ Menu</button><h2>New game</h2></div>${fields}</div></div></div>`;
   if (S.frameFrom) { zoomFrame(S.frameFrom); S.frameFrom = null; }
@@ -4464,7 +5358,7 @@ function unfoldThen(fn) {
 function openSetup() {
   clearTimeout(S.timer);
   const st = settings();
-  S.setup = {name: st.name === 'You' ? '' : cleanName(st.name), count: clamp(+st.opp, 1, 7) + 1, mode: st.nameMode === 'custom' ? 'custom' : 'random', names: (Array.isArray(st.aiNames) ? st.aiNames : []).slice(0, 7), gm: ['tournament', 'pass', 'trainer'].includes(st.mode) ? st.mode : 'cash', pp: clamp(+st.pp || 2, 2, 4), ppNames: (Array.isArray(st.ppNames) ? st.ppNames : []).slice(0, 4), ppAi: clamp(+st.ppAi || 0, 0, 6), lvl: clamp(+st.levelMins, 1, 30), tut: !!+st.tutorial};
+  S.setup = {short: !!+st.shortDeck, name: st.name === 'You' ? '' : cleanName(st.name), count: clamp(+st.opp, 1, 7) + 1, mode: st.nameMode === 'custom' ? 'custom' : 'random', names: (Array.isArray(st.aiNames) ? st.aiNames : []).slice(0, 7), gm: ['tournament', 'pass', 'trainer'].includes(st.mode) ? st.mode : 'cash', pp: clamp(+st.pp || 2, 2, 4), ppNames: (Array.isArray(st.ppNames) ? st.ppNames : []).slice(0, 4), ppAi: clamp(+st.ppAi || 0, 0, 6), lvl: clamp(+st.levelMins, 1, 30), tut: !!+st.tutorial};
   if (!S.frameFrom) {
     const r = g.getBoundingClientRect();
     S.frameFrom = {left: r.left + r.width * 0.3, top: r.top + r.height * 0.3, width: r.width * 0.4, height: r.height * 0.4};
@@ -4488,7 +5382,7 @@ function startFromSetup() {
   st.opp = u.count - 1;
   st.nameMode = u.mode;
   st.aiNames = u.names.slice(0, 7).map(cleanName);
-  st.mode = u.gm; st.levelMins = u.lvl; st.tutorial = u.tut ? 1 : 0;
+  st.mode = u.gm; st.levelMins = u.lvl; st.tutorial = u.tut ? 1 : 0; st.shortDeck = u.short ? 1 : 0;
   st.pp = u.pp; st.ppNames = u.ppNames.slice(0, 4).map(cleanName); st.ppAi = u.ppAi;
   if (u.gm === 'trainer') { st.name = cleanName(u.name) || st.name; store(KEY_SET, st); startTrainer(); return; }
   store(KEY_SET, st);
@@ -4761,6 +5655,49 @@ function keepScroll(root, same, draw) {
   }
 }
 let lastScreen = null, lastModal = null;
+// When the controls under the table change size (Replay, Odds and Deal next hand at the end of a hand, and back),
+// the table and everything around it glide to their new places instead of snapping. The glide is kept in S, so the
+// many redraws at the end of a hand pick it up where it was.
+const FLIP_BOX = new Set(['tw', 'mid', 'me']);   // containers whose pieces glide one by one
+const flipCls = e => (e.className && e.className.toString().split(' ')[0]) || '';
+const flipKey = e => { const par = e.parentElement, c = flipCls(e); return (par === g ? '' : flipCls(par) + '>') + (e.dataset && e.dataset.p != null ? 'p' + e.dataset.p : e.tagName + '.' + c + '#' + [...par.children].filter(x => x.tagName === e.tagName && flipCls(x) === c).indexOf(e)); };
+const flipEls = () => { const out = []; for (const e of g.children) { if (FLIP_BOX.has(flipCls(e))) out.push(...e.children); else out.push(e); } return out; };
+function flipCapture() {
+  if (S.screen !== 'game' || reduceMotion() || !g.animate) return null;
+  const ctl = g.querySelector(':scope>.ctl');
+  if (!ctl) return null;
+  return {ctlH: ctl.offsetHeight, els: flipEls().map(e => ({k: flipKey(e), r: e.getBoundingClientRect()}))};
+}
+function flipPlay(cap) {
+  const now = performance.now(), DUR = 440;
+  const ctl = cap && g.querySelector(':scope>.ctl');
+  const changed = ctl && Math.abs(ctl.offsetHeight - cap.ctlH) > 4, active = S.flip && now - S.flip.at < DUR;
+  // a glide starts when the controls change size; while it runs, anything a later redraw moves glides too,
+  // from wherever it is on screen right now (the captured rects include the running glide)
+  if (cap && (changed || active)) {
+    const items = [];
+    for (const e of flipEls()) {
+      const k = flipKey(e), o = cap.els.find(x => x.k === k);
+      if (!o) continue;
+      const n = e.getBoundingClientRect(), dx = o.r.left - n.left, dy = o.r.top - n.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      items.push({k, from: `translate(${dx}px,${dy}px)`});
+    }
+    if (items.length) S.flip = {at: now, items}; else if (!changed) S.flip = null;
+  }
+  const F = S.flip;
+  if (!F) return;
+  const el = now - F.at;
+  if (el >= DUR) { S.flip = null; return; }
+  const els = flipEls();
+  for (const it of F.items) {
+    const e = els.find(x => flipKey(x) === it.k);
+    if (!e) continue;
+    // composite: the element keeps any transform of its own (seats are centred with translate(-50%,-50%))
+    const a = e.animate([{transform: it.from}, {transform: 'none'}], {duration: DUR, easing: 'cubic-bezier(.3,.85,.3,1)', composite: 'add'});
+    a.currentTime = el;
+  }
+}
 function render() {
   const same = lastScreen === S.screen;
   lastScreen = S.screen;
@@ -4772,7 +5709,9 @@ function render() {
   // where the dealer button was: on screen now, or where we last saw it (it's tucked away at the end of a hand)
   const orect = od ? od.getBoundingClientRect() : (same ? S.dRect : null);
   const moved = S.lastDealerShown != null && S.lastDealerShown !== S.dealer;
+  const fcap = same ? flipCapture() : null;
   keepScroll(g, same, renderNow);
+  flipPlay(fcap);
   if (S.screen === 'game') {
     const nd = g.querySelector('.tok.d, .dmini:not(.sb):not(.bb)');
     if (moved && orect && orect.width && nd && nd.animate && !reduceMotion()) dealerGlide(nd, orect);
@@ -5114,7 +6053,7 @@ function potTick() {
   const step = () => {
     POTR.raf = 0;
     const b = g.querySelector('.ctop .pot b');
-    if (b && potsNow().length < 2) b.textContent = money(potShown());
+    if (b && potsNow().length < 2) odoSet(b, money(potShown()));
     if (performance.now() - POTR.t0 < 650) POTR.raf = requestAnimationFrame(step);
   };
   POTR.raf = requestAnimationFrame(step);
@@ -5343,6 +6282,34 @@ function zoomToPhone(go) {
       frame.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'}).onfinish = () => frame.remove();
     };
 }
+// Your own default settings: a saved copy of everything in Settings.
+const KEY_MYDEF = 'holdemduo.mydefaults';
+const myDefaultsOf = st => { const o = Object.assign({}, st); delete o.defV; return o; };
+const loadMyDefaults = () => { try { return JSON.parse(localStorage.getItem(KEY_MYDEF) || 'null'); } catch (e) { return null; } };
+// A new look cross-fades over the old one (the browser's view transition), instead of snapping.
+function fadeApply(fn) {
+  if (document.startViewTransition && !reduceMotion()) { try { document.startViewTransition(fn); return; } catch (e) {} }
+  fn();
+}
+// ‹ Menu from New game or the trainer: the reverse of Play. The open phone (the frame those screens sit in)
+// shrinks back onto the Duo on the menu, which then folds shut to the reversed unfold sound.
+function frameToPhone(go) {
+  const pf = g.querySelector('.phoneframe');
+  if (reduceMotion() || !g.animate || !pf) { go(); return; }
+  const from = pf.getBoundingClientRect(), shot = pf.cloneNode(true);
+  S.duoCd = 0.5;
+  go();   // the menu draws underneath, its Duo held open until the phone has landed in it
+  const duo = g.querySelector('.duo');
+  if (!duo) return;
+  const to = duo.getBoundingClientRect();
+  shot.style.cssText += `;position:fixed;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;margin:0;max-width:none;z-index:60;pointer-events:none;transform-origin:0 0`;
+  document.body.appendChild(shot);
+  setTimeout(() => sfx('shut'), 260);
+  shot.animate([{transform: 'none'}, {transform: `translate(${to.left - from.left}px,${to.top - from.top}px) scale(${to.width / from.width},${to.height / from.height})`}],
+    {duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}).onfinish = () => {
+      shot.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'}).onfinish = () => shot.remove();
+    };
+}
 // 26 A card flips over the screen when you open Settings from inside a game.
 const JOKER_SVG = '<svg viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="jkFace" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f1ebe0"/><stop offset=".75" stop-color="#cfc6b6"/><stop offset="1" stop-color="#8f8676"/></radialGradient><radialGradient id="jkEye" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7dffb0"/><stop offset=".5" stop-color="#1fbf5f"/><stop offset="1" stop-color="#06301a"/></radialGradient></defs><path d="M64 112 C52 96 36 84 26 62 C20 48 24 34 12 24 C30 26 40 40 44 54 C50 72 62 86 74 98 Z" fill="#1f8a4c" stroke="#0e2a1a" stroke-width="2"/><path d="M72 106 C76 80 86 52 94 28 C96 18 92 10 100 4 C106 12 104 20 106 28 C114 52 124 80 128 106 Z" fill="#4b2370" stroke="#1a0f24" stroke-width="2"/><path d="M136 112 C148 96 164 84 174 62 C180 48 176 34 188 24 C170 26 160 40 156 54 C150 72 138 86 126 98 Z" fill="#1f8a4c" stroke="#0e2a1a" stroke-width="2"/><circle cx="12" cy="24" r="7" fill="#c9a63a" stroke="#5a4510" stroke-width="2"/><circle cx="100" cy="5" r="7" fill="#c9a63a" stroke="#5a4510" stroke-width="2"/><circle cx="188" cy="24" r="7" fill="#c9a63a" stroke="#5a4510" stroke-width="2"/><path d="M56 104 L144 104 L140 122 L60 122 Z" fill="#3a1660" stroke="#1a0f24" stroke-width="2"/><path d="M66 113 l6 -6 l6 6 l-6 6 Z M94 113 l6 -6 l6 6 l-6 6 Z M122 113 l6 -6 l6 6 l-6 6 Z" fill="#2fbf6a"/><path d="M64 124 C62 150 70 186 100 200 C130 186 138 150 136 124 Z" fill="url(#jkFace)" stroke="#1a0f24" stroke-width="2.5"/><path d="M74 140 Q86 130 96 142 Q86 150 74 140 Z" fill="#0a0606"/><path d="M104 142 Q114 130 126 140 Q114 150 104 142 Z" fill="#0a0606"/><circle class="jkeye" cx="86" cy="141" r="3.2" fill="url(#jkEye)"/><circle class="jkeye" cx="115" cy="141" r="3.2" fill="url(#jkEye)"/><path d="M87 149 l3 5 l-3 5 l-3 -5 Z M113 149 l3 5 l-3 5 l-3 -5 Z" fill="#4b2370"/><path d="M72 164 Q100 192 128 164 Q100 178 72 164 Z" fill="#0a0606" stroke="#120203" stroke-width="1.5"/><path d="M78 167 l4 6 l4 -4 l4 7 l4 -5 l4 7 l4 -7 l4 5 l4 -7 l4 4 l4 -6 l2 2 Q100 176 76 166 Z" fill="#efe9dc"/><path d="M52 202 L62 194 L66 208 L76 196 L82 212 L92 198 L100 214 L108 198 L118 212 L124 196 L134 208 L138 194 L148 202 L144 222 L56 222 Z" fill="#4b2370" stroke="#1a0f24" stroke-width="2"/><path d="M56 222 L144 222 L136 238 L64 238 Z" fill="#1f6e40" stroke="#0e2a1a" stroke-width="2"/></svg>';
 function cardWipe(fn, logo, rect) {
@@ -5396,7 +6363,7 @@ function lifeTail() {
   }
   // 23 distant jackpot lights flicker now and then
   const tw = g.querySelector('.tw');
-  if (tw && !reduceMotion()) {
+  if (tw && !reduceMotion() && roomOf(settings())) {   // only around a themed table; Classic Club and the plain tables stay calm
     const jp = document.createElement('div'); jp.className = 'jackpot';
     jp.style.setProperty('--jd', -Math.round((now + 40000) % 70000) + 'ms');
     jp.innerHTML = '<i style="--t:4%;--l:6%;--s:70px"></i><i style="--t:9%;--l:84%;--s:90px;--o:-.6s"></i><i style="--t:2%;--l:62%;--s:50px;--o:-1.1s"></i>';
@@ -5407,13 +6374,29 @@ function lifeTail() {
     if (h && me && me.allIn && !me.folded && S.drama && !S.over && !S.replaying && !reduceMotion()) h.classList.add('sweat'); }
   // 9 river push-in on an all-in river
   if (tw && S.riverAt && S.riverHand === S.hand && now - S.riverAt < 5200 && !S.replaying && !reduceMotion()) { tw.classList.add('rpush'); tw.style.setProperty('--rpd', -Math.round(now - S.riverAt) + 'ms'); }
-  // 26 a neon sign in the room behind the table
+  // 26 a neon sign in the room behind the table (it can be switched off in Settings)
   if (tw && S.screen === 'game' && !reduceMotion()) {
     const ne = document.createElement('div'); ne.className = 'neon'; ne.setAttribute('aria-hidden', 'true');
-    ne.innerHTML = "HOLD<i>'</i>EM";
-    ne.style.setProperty('--nf', Math.round(clamp(innerWidth / 20, 16, 30)) + 'px');
+    if (!+settings().neon) ne.hidden = true;
+    ne.innerHTML = "<i class='moth'></i><i class='nwire a'></i><i class='nwire b'></i><span class='nboard'><span class='ntube'>HOLD<i>'</i>E<b>M</b></span><span class='nsub'>♠ POKER ♠</span></span>";
+    ne.style.setProperty('--nf', Math.round(clamp(innerWidth / 36, 11, 16)) + 'px');   // small, so it stays in the background
     ne.style.setProperty('--nd', -Math.round(now % 9000) + 'ms');
+    if (S.buzzAt && now - S.buzzAt < 2000) { ne.classList.add('buzz'); ne.style.setProperty('--bz', -Math.round(now - S.buzzAt) + 'ms'); }
     tw.prepend(ne);
+    // 17 a whiskey glass on the rail; it sloshes for a few moments after a shove
+    const gl = document.createElement('button');   // tap it to take a sip
+    const sl = S.slamAt ? now - S.slamAt : 1e9;
+    gl.className = 'glass' + (sl < 1600 ? ' slosh' : ''); gl.dataset.act = 'sip';
+    gl.setAttribute('aria-label', (S.sipLv ?? 1) > 0.05 ? 'Your whiskey: take a sip' : 'Your whiskey glass is empty: top it up');
+    gl.style.setProperty('--lv', (S.sipLv ?? 1).toFixed(2));
+    gl.style.setProperty('--gw', Math.round(clamp(innerWidth / 26, 18, 30)) + 'px'); gl.style.setProperty('--sl', -Math.round(sl) + 'ms');
+    gl.innerHTML = '<i class="liq"></i><i class="ice"></i>';
+    tw.prepend(gl);
+    // 19 to 25 the themed room
+    const am = ambH();
+    if (am) tw.insertAdjacentHTML('afterbegin', am);
+    // 17 frost creeps in from the edges when you face a big bet at the Ice Palace
+    if (roomFxOn() === 'ice') { const fh = iceFrostH(); if (fh) g.insertAdjacentHTML('beforeend', fh); } else S.frostAt = 0;
   }
   // 18 the streak flame grows at 5 and 10 wins in a row
   const sk = g.querySelector('header .stk');
@@ -5692,6 +6675,7 @@ function renderNow() {
   if (S.screen === 'game') recFrame();
   if (S.screen === 'menu') { renderMenu(); return; }
   if (S.screen === 'setup') { renderSetup(); return; }
+  if (S.screen === 'game') SHORT = !!S.short;
   if (S.screen === 'trainer') { renderTrainer(); return; }
   if (S.curtain != null && !S.replaying) { g.dataset.mode = 'phone'; g.innerHTML = curtainH(); return; }
   // Opening or closing the bet panel: note where everything is now, so the table can glide to its new size.
@@ -5960,7 +6944,71 @@ function tableStageH(skipHuman) {
 
 // ---------- Sheets (settings, log, rankings) ----------
 const opt = (vals, cur, lbl) => vals.map(v => `<option value="${v}"${+cur === v ? ' selected' : ''}>${lbl ? lbl(v) : fmt(v)}</option>`).join('');
+// Settings row icons: simple line drawings, drawn in the table's accent colour.
+const SICONS = {
+  neon: '<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 14v-5l4 5V9M14 9h3M14 11.5h2.5M14 14h3M8 6l2-3M16 6l-2-3"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/>',
+  view: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  style: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21c-1.5 0-2-1.5-1-2.5s0-2.5-1.5-2.5H8"/>',
+  chip: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  stack: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>',
+  back: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7l7 10M15.5 7l-7 10"/>',
+  deck: '<rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 6v13a2 2 0 0 0 2 2h9M12 9h4M12 13h3"/>',
+  suits: '<path d="M8 4c2 2.5 4 4 4 6a2 2 0 0 1-4 0 2 2 0 0 1-4 0c0-2 2-3.5 4-6z"/><path d="M16 13c1.5-2 4-1 4 1 0 2-4 5-4 5s-4-3-4-5c0-2 2.5-3 4-1z"/>',
+  bar: '<path d="M5 20V10M11 20V4M17 20v-7M3 20h18"/>',
+  haze: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+  sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  voice: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  crowd: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  hand: '<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 8-7 8-3 0-4.5-2-6-4.5L2.5 14a1.5 1.5 0 0 1 2.5-1.5L8 15"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  grid: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  eyeoff: '<path d="M3 3l18 18M10.5 6.2A9.6 9.6 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.3 3.9M6.6 7.6C3.9 9.4 2 12 2 12s4 7 10 7c1.6 0 3-.4 4.3-1"/>',
+  fold: '<path d="M4 4h7v16H4zM13 6l7-2v16l-7-2z"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  skip: '<path d="M5 5l9 7-9 7zM18 5v14"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  slow: '<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  up: '<path d="M4 17l6-6 4 4 7-7M15 8h6v6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  speed: '<path d="M12 14l4-4"/><path d="M3.5 18a10 10 0 1 1 17 0"/>',
+  percent: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  bulb: '<path d="M9 18h6M10 21h4M8 14a5 5 0 1 1 8 0c-.7.8-1 1.6-1 2.5H9c0-.9-.3-1.7-1-2.5z"/>',
+  chart: '<path d="M4 4v16h16M8 16l4-5 3 3 5-6"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'
+};
+// The live preview at the top of Table settings: a little table drawn with your current look.
+function settingsPreviewH(st) {
+  const t = THEMES[st.table] || THEMES.green, bk = BACKS[st.back] || BACKS.blue;
+  const key = [st.frontDesign, st.backDesign, st.table, st.chipColor, st.back, st.view, st.style, st.deck, st.fourColor, st.raceBar, st.haze, st.betChips].join('|');
+  const bump = S.pvKey && S.pvKey !== key; S.pvKey = key;
+  const back = `<i class="pvb" style="background:repeating-linear-gradient(45deg,${bk[0]} 0 3px,${bk[1]} 3px 6px)"></i>`;
+  const board = [[14, 3], [13, 1], [10, 0]].map(([r, s]) => cardH({r, s}, true, 28, false)).join('');
+  return `<div class="spv${st.view === '3d' ? ' v3d' : ''}${st.style === 'sleek' ? ' sleek' : ''}${bump ? ' bump' : ''}" role="img" aria-label="Preview of your table" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--pb:${t.bg1};--pr:${t.rail || '#5b3519'}">` +
+    (+st.raceBar ? '<div class="pvrace"><i style="flex:3;background:#e5484d"></i><i style="flex:2;background:#2f7fd6"></i><i style="flex:4;background:#f2c14e"></i><i style="flex:2;background:#2bc26b"></i></div>' : '') +
+    `<div class="pvtbl"><div class="pvfelt"><div class="pvopp l">${back}${back}</div><div class="pvopp r">${back}${back}</div>` +
+    `<div class="pvpot"><span class="cstk">${betChipList(260, 4).map(chipH).join('')}</span></div><div class="pvboard">${board}</div></div></div>` +
+    (+st.haze ? '<div class="pvhaze"></div>' : '') +
+    `<div class="pvme"><span class="cstk">${[null, null, null].map(chipH).join('')}</span>${back}${back}</div></div>`;
+}
 const seg = (k, cur, items) => `<div class="seg${items.length === 2 ? ' two' : ''}">${items.map(([v, t]) => `<button data-act="set" data-k="${k}" data-v="${v}" class="${+cur === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+// Short Deck examples: no 2s to 5s, the flush above the full house, and the A-6-7-8-9 straight
+const EX_SHORT = [
+  [8, 'Straight Flush', [[10, 2], [9, 2], [8, 2], [7, 2], [6, 2]]], [7, 'Four of a Kind', [[12, 0], [12, 1], [12, 2], [12, 3], [7, 1]]],
+  [5, 'Flush', [[14, 1], [11, 1], [9, 1], [7, 1], [6, 1]]], [6, 'Full House', [[13, 2], [13, 1], [13, 3], [8, 0], [8, 2]]],
+  [4, 'Straight', [[9, 0], [8, 1], [7, 3], [6, 2], [14, 0]]], [3, 'Three of a Kind', [[7, 3], [7, 2], [7, 1], [13, 0], [9, 3]]],
+  [2, 'Two Pair', [[11, 2], [11, 3], [8, 0], [8, 1], [14, 1]]], [1, 'Pair', [[14, 0], [14, 2], [9, 3], [7, 1], [6, 0]]],
+  [0, 'High Card', [[13, 3], [11, 1], [9, 2], [7, 0], [6, 3]]]
+];
 const EX = [
   [8, 'Straight Flush', [[9, 2], [8, 2], [7, 2], [6, 2], [5, 2]]], [7, 'Four of a Kind', [[12, 0], [12, 1], [12, 2], [12, 3], [7, 1]]],
   [6, 'Full House', [[13, 2], [13, 1], [13, 3], [4, 0], [4, 2]]], [5, 'Flush', [[14, 1], [11, 1], [8, 1], [6, 1], [2, 1]]],
@@ -5981,8 +7029,14 @@ function renderModal() {
   }
   modal.classList.remove('closing', 'flipc');
   keepScroll(modal, same, renderModalNow);
+  { const sh = modal.querySelector('.sheet .sh'); if (sh) modal.style.setProperty('--shh', sh.offsetHeight + 'px'); }
   // opening: the dim fades in and the sheet rises into place
-  if (S.modal && !was && !reduceMotion()) { modal.classList.remove('opening'); void modal.offsetWidth; modal.classList.add('opening'); }
+  if (S.modal && !was && !reduceMotion()) {
+    modal.classList.remove('opening'); void modal.offsetWidth; modal.classList.add('opening');
+    modal.classList.add('fresh'); clearTimeout(S.mFresh); S.mFresh = setTimeout(() => modal.classList.remove('fresh'), 1800);   // rows and badges arrive one by one
+    // once it has risen, drop the class, so redrawing the sheet (any tap inside it) doesn't play the rise again
+    clearTimeout(S.mOpen); S.mOpen = setTimeout(() => modal.classList.remove('opening'), 460);
+  }
 }
 function renderModalNow() {
   if (!S.modal) { modal.hidden = true; modal.innerHTML = ''; return; }
@@ -5992,63 +7046,82 @@ function renderModalNow() {
     const st = settings();
     const tab = S.setTab || 'table';
     const tabs = `<div class="stabs" role="tablist">${[['table', 'Table'], ['sound', 'Sound'], ['game', 'Gameplay'], ['help', 'Helpers']].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="stab" data-v="${k}">${t}</button>`).join('')}</div>`;
+    // ===== Settings: a live table preview on top, then grouped cards with an icon on every row =====
+    const ic = n => `<svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${SICONS[n] || ''}</svg>`;
+    const item = (icon, label, ctl, note = '', wide = false) =>
+      `<div class="sitem"><div class="srow"><span class="sicw">${ic(icon)}</span><div class="stx"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</div>${wide ? '' : ctl}</div>${wide ? `<div class="sctl">${ctl}</div>` : ''}</div>`;
+    const card = (title, items) => `<div class="scap">${title}</div><div class="scard">${items.join('')}</div>`;
+    const tg = (k, cur, label) => `<button class="tgl${+cur ? ' on' : ''}${S.tgJust === k ? ' just' : ''}" role="switch" aria-checked="${!!+cur}" aria-label="${label}" data-act="set" data-k="${k}" data-v="${+cur ? 0 : 1}"><i></i></button>`;
+    const bdes = BACK_DESIGNS[st.backDesign] ? st.backDesign : 'stripes';
+    const pick = (k, cur, items) => `<div class="opt2 sm" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([v, t]) => `<button data-act="setc" data-k="${k}" data-v="${v}" class="${cur === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const panes = {
-      table: () => `<h3>Themed tables</h3><div class="presets">${PRESETS.map((pr, k) => { const t = THEMES[pr.table], c = CHIPS[pr.chipColor]
-        const cur = st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
-        return `<button data-act="preset" data-i="${k}" class="${cur ? 'on' : ''}" aria-pressed="${cur}"><span class="pv"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span><span class="chip${pr.chipColor === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:22px"></span></span>${pr.name}</button>`; }).join('')}</div>` +
-        `<h3>Table view</h3><div class="opt2">${[['flat', 'Flat'], ['3d', '3D']].map(([k, t]) => `<button data-act="setc" data-k="view" data-v="${k}" class="${(st.view === '3d' ? '3d' : 'flat') === k ? 'on' : ''}">${t}</button>`).join('')}</div>` +
-        `<h3>Style</h3><div class="opt2">${[['vibrant', 'Vibrant'], ['sleek', 'Sleek']].map(([k, t]) => `<button data-act="setc" data-k="style" data-v="${k}" class="${(st.style === 'sleek' ? 'sleek' : 'vibrant') === k ? 'on' : ''}">${t}</button>`).join('')}</div>` +
-        `<p class="note">${st.style === 'sleek' ? 'Flat, quiet and minimal.' : 'Casino lighting, glowing turns, card flips, flying chips and a big win celebration.'}</p>` +
-        `<h3>Table colour</h3><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button data-act="setc" data-k="table" data-v="${k}" class="${st.table === k ? 'on' : ''}" aria-pressed="${st.table === k}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${t.name}</button>`).join('')}</div>` +
-        `<h3>Chip colour</h3><div class="sw">${Object.entries(CHIPS).map(([k, c]) => `<button data-act="setc" data-k="chipColor" data-v="${k}" class="${st.chipColor === k ? 'on' : ''}" aria-pressed="${st.chipColor === k}"><span class="chip${k === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:28px"></span>${c.name}</button>`).join('')}</div>` +
-        `<h3>Bet chips</h3><div class="opt2">${[['value', 'Colour by value'], ['mine', 'My chip colour']].map(([k, t]) => `<button data-act="setc" data-k="betChips" data-v="${k}" class="${(st.betChips === 'mine' ? 'mine' : 'value') === k ? 'on' : ''}">${t}</button>`).join('')}</div>` +
-        (st.betChips === 'mine' ? '' : `<div class="legend">${DENOMS.slice().reverse().map(([v, c, e]) => `<span>${chipH([c, e])}${v >= 1000 ? v / 1000 + 'K' : v}</span>`).join('')}</div>`) +
-        `<h3>Card back</h3><div class="sw">${Object.entries(BACKS).map(([k, b]) => `<button data-act="setc" data-k="back" data-v="${k}" class="${st.back === k ? 'on' : ''}" aria-pressed="${st.back === k}"><span class="backsw" style="background:repeating-linear-gradient(45deg,${b[0]} 0 4px,${b[1]} 4px 8px)"></span>${b[2]}</button>`).join('')}</div>` +
-        `<h3>Deck</h3><div class="opt2">${[['standard', 'Standard'], ['big', 'Big print']].map(([k, t]) => `<button data-act="setc" data-k="deck" data-v="${k}" class="${(st.deck === 'big' ? 'big' : 'standard') === k ? 'on' : ''}">${t}</button>`).join('')}</div>` +
-        `<h3>Four-colour deck</h3>${seg('fourColor', st.fourColor, [[0, 'Off'], [1, 'On']])}<p class="note">Clubs green, diamonds blue, so every suit stands out.</p>` +
-        `<h3>Stack race bar</h3>${seg('raceBar', st.raceBar, [[0, 'Off'], [1, 'On']])}<p class="note">A thin bar under the top of the screen showing everyone's share of the chips.</p>` +
-        `<h3>Lamp haze</h3>${seg('haze', st.haze, [[0, 'Off'], [1, 'On']])}<p class="note">A faint haze drifting through the light above the table.</p>`,
-      sound: () => `<h3>Sound effects</h3>${seg('sound', st.sound, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>Dealer voice</h3>${seg('voice', st.voice, [[0, 'Off'], [1, 'On']])}` +
-        (+st.voice && englishVoices().length ? `<div class="row2"><select id="voicepick" aria-label="Dealer voice">${['', ...englishVoices().map(v => v.name)].slice(0, 30).map(n => `<option value="${esc(n)}"${(st.voiceName || '') === n ? ' selected' : ''}>${n ? esc(n) : 'Best available'}</option>`).join('')}</select><button class="q" data-act="voicetest">Test</button></div>` : '') +
-        `<p class="note">For the most natural voice on iPhone, download a Premium or Enhanced English voice in Settings › Accessibility › Spoken Content › Voices, then pick it here.</p>` +
-        `<h3>Casino background sound</h3>${seg('casino', st.casino, [[0, 'Off'], [1, 'On']])}` +
-        (+st.casino ? `<input type="range" id="s-cvol" min="0" max="100" step="5" value="${clamp(+st.casinoVol, 0, 100)}" aria-label="Casino sound volume">` : '') +
-        `<p class="note">A quiet murmur of the room and the odd clatter of chips, separate from the music.</p>` +
-        `<h3>Background music</h3>${seg('music', st.music, [[0, 'Off'], [1, 'On']])}` +
-        `<input type="range" id="s-mvol" min="0" max="100" step="5" value="${clamp(+st.musicVol, 0, 100)}" aria-label="Music volume">`,
-      game: () => `<h3>Handedness</h3><div class="opt2">${[['right', 'Right-handed'], ['left', 'Left-handed']].map(([k, t]) => `<button data-act="setc" data-k="hand" data-v="${k}" class="${(st.hand === 'left' ? 'left' : 'right') === k ? 'on' : ''}">${t}</button>`).join('')}</div><p class="note">Puts Raise and Call on the side your thumb is on.</p>` +
-        `<h3>Quick actions while others play</h3>${seg('preActs', st.preActs, [[0, 'Off'], [1, 'On']])}<p class="note">Tick Fold, Call or Raise/Bet while you wait. It happens the moment your turn comes.</p>` +
-        `<h3>Personalities &amp; table talk</h3>${seg('talk', st.talk, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>All-in slow motion</h3>${seg('drama', st.drama, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>Rabbit hunt button</h3>${seg('rabbit', st.rabbit, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>Outer-screen quick mode</h3><div class="opt2" style="grid-template-columns:repeat(3,1fr)">${[['off', 'Off'], ['auto', 'When folded'], ['on', 'Always']].map(([k, t]) => `<button data-act="setc" data-k="quick" data-v="${k}" class="${(st.quick || 'auto') === k ? 'on' : ''}">${t}</button>`).join('')}</div><p class="note">A one-handed layout with big buttons for the outer screen.</p>` +
-        `<h3>Quick-bet buttons</h3><div class="betq">${Object.entries(BETQ).map(([k, [t]]) => { const on = (Array.isArray(st.betQ) ? st.betQ : ['50', '100']).includes(k); return `<button data-act="betq" data-v="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${t}</button>`; }).join('')}</div><p class="note">Pick up to three for the bet panel, next to ALL IN. “2×” means twice the current bet (or big blind).</p>` +
-        `<h3>Fold to peek</h3>${seg('foldPeek', st.foldPeek, [[0, 'Off'], [1, 'On']])}<p class="note">Fold the phone and the outer screen shows just your two cards, big and private. Unfold to get the whole table back.</p>` +
-        `<h3>Rebuys &amp; add-ons</h3>${seg('rebuy', st.rebuy, [[0, 'Off'], [1, 'On']])}<p class="note">Cash games and pass &amp; play: rebuy when you run out of chips instead of the game ending. Tournaments: one add-on at the first break.</p>` +
-        `<h3>Turn timer</h3>${seg('timer', st.timer, [[0, 'Off'], [15, '15 s'], [30, '30 s']])}` +
-        `<p class="note">When time runs out you check if you can, or fold.</p>` +
-        `<h3>Undo button</h3>${seg('allowUndo', st.allowUndo, [[0, 'Off'], [1, 'On']])}` +
-        `<p class="note">Lets you take back your last action in cash games.</p>` +
-        `<h3>Skip button</h3>${seg('allowSkip', st.allowSkip, [[0, 'Off'], [1, 'On']])}` +
-        `<p class="note">Fast-forwards the rest of a hand after you fold.</p>` +
-        `<h3>My cards</h3>${seg('hideMine', st.hideMine, [[0, 'Always show'], [1, 'Hide · swipe to peek']])}` +
-        `<h3>Game</h3>` +
-        `<div class="row"><label for="s-chips">Starting chips</label><select id="s-chips">${opt([500, 1000, 2000, 5000, 10000], st.chips)}</select></div>` +
-        `<div class="row"><label for="s-bb">Blinds</label><select id="s-bb">${opt([10, 20, 50, 100], st.bb, v => `${v / 2} / ${v}`)}</select></div>` +
-        `<div class="row"><label for="s-every">Blinds go up (cash games)</label><select id="s-every">${opt([0, 5, 10, 20], st.every, v => v ? `Every ${v} hands` : 'Never')}</select></div>` +
-        `<p class="note">Chips and blinds apply when you start a new game. Everything else changes straight away.</p>` +
-        `<h3>Opponents’ skill</h3>${seg('skill', st.skill, [[0, 'Easy'], [1, 'Normal'], [2, 'Hard']])}` +
-        `<h3>Game speed</h3>${seg('speed', st.speed, [[0.35, 'Fast'], [0.8, 'Normal'], [1.4, 'Relaxed']])}`,
-      help: () => `<h3>Odds helper</h3>${seg('odds', st.odds, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>Board warnings</h3>${seg('boardWarn', st.boardWarn, [[0, 'Off'], [1, 'On']])}<p class="note">Underlines the board cards when a flush or a straight is possible, with a small tag under the board.</p>` +
-        `<h3>Hand review</h3>${seg('review', st.review, [[0, 'Off'], [1, 'On']])}<p class="note">After a hand you lose, a Review button explains your key decision, like folding when the price was right to call.</p>` +
-        `<h3>Everyone’s chances at the end of a hand</h3>${seg('replay', st.replay, [[0, 'Hide'], [1, 'Show']])}` +
-        `<h3>Tutorial tips</h3>${seg('tutorial', st.tutorial, [[0, 'Off'], [1, 'On']])}` +
-        `<h3>Tour</h3><button class="btn ghost" data-act="tourreset">Show the quick tour again</button>`
+      table: () => settingsPreviewH(st) +
+        card('Themed tables', [`<p class="note qtip">Tip: during a game, hold the settings cog to switch themed tables.</p><div class="presets sp">${PRESETS.map((pr, k) => { const t = THEMES[pr.table], c = CHIPS[pr.chipColor];
+          const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
+          return `<button data-act="preset" data-i="${k}" class="${cur ? 'on' : ''}" aria-pressed="${cur}"><span class="pv"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span><span class="chip${pr.chipColor === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:20px"></span></span>${pr.name}</button>`; }).join('')}</div>`]) +
+        card('Look', [
+          item('view', 'Table view', pick('view', st.view === '3d' ? '3d' : 'flat', [['flat', 'Flat'], ['3d', '3D']])),
+          item('style', 'Style', pick('style', st.style === 'sleek' ? 'sleek' : 'vibrant', [['sleek', 'Sleek'], ['vibrant', 'Vibrant']]), st.style === 'sleek' ? 'Flat, quiet and minimal.' : 'Casino lighting, glowing turns and big win celebrations.'),
+          item('palette', 'Table colour', `<div class="sw swr">${Object.entries(THEMES).map(([k, t]) => `<button data-act="setc" data-k="table" data-v="${k}" class="${st.table === k ? 'on' : ''}" aria-pressed="${st.table === k}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${t.name}</button>`).join('')}</div>`, '', true),
+          item('chip', 'Chip colour', `<div class="sw swr">${Object.entries(CHIPS).map(([k, c]) => `<button data-act="setc" data-k="chipColor" data-v="${k}" class="${st.chipColor === k ? 'on' : ''}" aria-pressed="${st.chipColor === k}"><span class="chip${k === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:26px"></span>${c.name}</button>`).join('')}</div>`, '', true),
+          item('stack', 'Bet chips', pick('betChips', st.betChips === 'mine' ? 'mine' : 'value', [['value', 'Colour by value'], ['mine', 'My chip colour']]) +
+            (st.betChips === 'mine' ? '' : `<div class="legend">${DENOMS.slice().reverse().map(([v, c, e]) => `<span>${chipH([c, e])}${v >= 1000 ? v / 1000 + 'K' : v}</span>`).join('')}</div>`), '', true),
+          item('back', 'Card back colour', `<div class="sw swr">${Object.entries(BACKS).map(([k, b]) => `<button data-act="setc" data-k="back" data-v="${k}" class="${st.back === k ? 'on' : ''}" aria-pressed="${st.back === k}"><span class="backsw" style="background:${backURL(bdes, b[0], b[1]) ? backURL(bdes, b[0], b[1]) + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${b[0]} 0 4px,${b[1]} 4px 8px)`}"></span>${b[2]}</button>`).join('')}</div>`, '', true),
+          item('deck', 'Card front design', `<div class="sw swr fronts">${Object.entries(FRONT_DESIGNS).map(([k, n]) => `<button data-act="setc" data-k="frontDesign" data-v="${k}" class="${(st.frontDesign || 'classic') === k ? 'on' : ''}" aria-pressed="${(st.frontDesign || 'classic') === k}"><span class="fdsw" data-front="${k}">${frontSample(k)}</span>${n}</button>`).join('')}</div>`, '', true),
+          item('deck', 'Card back design', `<div class="sw swr">${Object.entries(BACK_DESIGNS).map(([k, n]) => { const bk = BACKS[st.back] || BACKS.blue, u = backURL(k, bk[0], bk[1]); return `<button data-act="setc" data-k="backDesign" data-v="${k}" class="${bdes === k ? 'on' : ''}" aria-pressed="${bdes === k}"><span class="bdsw" style="background:${u ? u + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${bk[0]} 0 4px,${bk[1]} 4px 8px)`}"></span>${n}</button>`; }).join('')}</div>`, '', true)]) +
+        card('Cards', [
+          item('deck', 'Deck', pick('deck', st.deck === 'big' ? 'big' : 'standard', [['standard', 'Standard'], ['big', 'Big print']]), 'Big print makes the numbers and suits much larger.'),
+          item('suits', 'Four-colour deck', tg('fourColor', st.fourColor, 'Four-colour deck'), 'Clubs green, diamonds blue.'),
+          item('eye', 'Colour-blind mode', tg('cb', st.cb, 'Colour-blind mode'), 'Hearts and diamonds are drawn hollow, and wins and losses use blue and orange with arrows instead of green and red.')]) +
+        card('Effects', [
+          item('bar', 'Stack race bar', tg('raceBar', st.raceBar, 'Stack race bar'), 'Everyone’s share of the chips, along the top.'),
+          item('haze', 'Lamp haze', tg('haze', st.haze, 'Lamp haze'), 'A faint haze in the light above the table.'),
+          item('neon', 'Neon sign', tg('neon', st.neon, 'Neon sign'), 'The glowing HOLD’EM sign on the wall behind the table.'),
+          item('spark', 'Themed table animations', tg('roomFx', st.roomFx, 'Themed table animations'), roomOf(st) ? 'Snow, fireflies, lanterns and the like in the room around a themed table.' : 'Pick a themed table above to see these.')]),
+      sound: () => card('Sound', [
+          item('sound', 'Sound effects', tg('sound', st.sound, 'Sound effects')),
+          item('voice', 'Dealer voice', tg('voice', st.voice, 'Dealer voice'), 'For the most natural voice on iPhone, download a Premium or Enhanced English voice in Settings › Accessibility › Spoken Content › Voices.') +
+            (+st.voice && englishVoices().length ? `<div class="sctl"><div class="row2"><select id="voicepick" aria-label="Dealer voice">${['', ...englishVoices().map(v => v.name)].slice(0, 30).map(n => `<option value="${esc(n)}"${(st.voiceName || '') === n ? ' selected' : ''}>${n ? esc(n) : 'Best available'}</option>`).join('')}</select><button class="q" data-act="voicetest">Test</button></div></div>` : ''),
+          item('crowd', 'Casino background sound', tg('casino', st.casino, 'Casino background sound'), 'The murmur of the room and the odd clatter of chips.') +
+            (+st.casino ? `<div class="sctl"><input type="range" id="s-cvol" min="0" max="100" step="5" value="${clamp(+st.casinoVol, 0, 100)}" aria-label="Casino sound volume"></div>` : ''),
+          item('music', 'Background music', tg('music', st.music, 'Background music')) +
+            (+st.music ? `<div class="sctl"><input type="range" id="s-mvol" min="0" max="100" step="5" value="${clamp(+st.musicVol, 0, 100)}" aria-label="Music volume"></div>` : '')]),
+      game: () => card('Your controls', [
+          item('hand', 'Handedness', pick('hand', st.hand === 'left' ? 'left' : 'right', [['left', 'Left-handed'], ['right', 'Right-handed']]), 'Puts Raise and Call on your thumb’s side.', true),
+          item('bolt', 'Quick actions while others play', tg('preActs', st.preActs, 'Quick actions while others play'), 'Tick Fold, Call or Raise while you wait.'),
+          item('grid', 'Quick-bet buttons', `<div class="betq">${Object.entries(BETQ).map(([k, [t]]) => { const on = (Array.isArray(st.betQ) ? st.betQ : ['50', '100']).includes(k); return `<button data-act="betq" data-v="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${t}</button>`; }).join('')}</div>`, 'Pick up to three, next to ALL IN.', true),
+          item('eyeoff', 'My cards', seg('hideMine', st.hideMine, [[0, 'Always show'], [1, 'Hide · swipe to peek']]), '', true),
+          item('fold', 'Fold to peek', tg('foldPeek', st.foldPeek, 'Fold to peek'), 'Fold the phone to see just your two cards.'),
+          item('phone', 'Outer-screen quick mode', `<div class="opt2 sm" style="grid-template-columns:repeat(3,1fr)">${[['off', 'Off'], ['auto', 'When folded'], ['on', 'Always']].map(([k, t]) => `<button data-act="setc" data-k="quick" data-v="${k}" class="${(st.quick || 'auto') === k ? 'on' : ''}">${t}</button>`).join('')}</div>`, 'A one-handed layout with big buttons.', true),
+          item('undo', 'Undo button', tg('allowUndo', st.allowUndo, 'Undo button'), 'Take back your last action in cash games.'),
+          item('skip', 'Skip button', tg('allowSkip', st.allowSkip, 'Skip button'), 'Fast-forward a hand after you fold.')]) +
+        card('At the table', [
+          item('chat', 'Personalities and table talk', tg('talk', st.talk, 'Personalities and table talk')),
+          item('slow', 'All-in slow motion', tg('drama', st.drama, 'All-in slow motion')),
+          item('eye', 'Rabbit hunt button', tg('rabbit', st.rabbit, 'Rabbit hunt button')),
+          item('refresh', 'Rebuys and add-ons', tg('rebuy', st.rebuy, 'Rebuys and add-ons'), 'Rebuy instead of the game ending; one add-on in tournaments.'),
+          item('clock', 'Turn timer', seg('timer', st.timer, [[0, 'Off'], [15, '15 s'], [30, '30 s']]), 'When time runs out you check if you can, or fold.', true)]) +
+        card('New games', [
+          item('chip', 'Starting chips', `<select id="s-chips" aria-label="Starting chips">${opt([500, 1000, 2000, 5000, 10000], st.chips)}</select>`),
+          item('stack', 'Blinds', `<select id="s-bb" aria-label="Blinds">${opt([10, 20, 50, 100], st.bb, v => `${v / 2} / ${v}`)}</select>`),
+          item('up', 'Blinds go up', `<select id="s-every" aria-label="Blinds go up">${opt([0, 5, 10, 20], st.every, v => v ? `Every ${v} hands` : 'Never')}</select>`, 'Cash games. Chips and blinds apply to your next game.'),
+          item('target', 'Opponents’ skill', seg('skill', st.skill, [[0, 'Easy'], [1, 'Normal'], [2, 'Hard']]), '', true),
+          item('speed', 'Game speed', seg('speed', st.speed, [[0.35, 'Fast'], [0.8, 'Normal'], [1.4, 'Relaxed']]), '', true)]),
+      help: () => card('Helpers', [
+          item('percent', 'Odds helper', tg('odds', st.odds, 'Odds helper')),
+          item('alert', 'Board warnings', tg('boardWarn', st.boardWarn, 'Board warnings'), 'Marks the board when a flush or straight is possible.'),
+          item('bulb', 'Hand review', tg('review', st.review, 'Hand review'), 'Explains your key decision after a hand you lose.'),
+          item('chart', 'Everyone’s chances at the end', tg('replay', st.replay, 'Everyone’s chances at the end of a hand')),
+          item('cap', 'Tutorial tips', tg('tutorial', st.tutorial, 'Tutorial tips')),
+          item('map', 'Quick tour', `<button class="q" data-act="tourreset">Show again</button>`)])
     };
     const dir = S.tabDir || ''; S.tabDir = '';
     body = top('Settings') + tabs + `<div class="spane ${dir}">${(panes[tab] || panes.table)()}</div>` +
+        // save the whole current setup as your own default, and get back to it later
+        (() => { const mine = loadMyDefaults(), same = mine && JSON.stringify(myDefaultsOf(settings())) === JSON.stringify(mine), just = S.defSavedAt && performance.now() - S.defSavedAt < 2500;
+          return `<h3>&nbsp;</h3><button class="btn ghost setdef${just ? ' saved' : ''}" data-act="savedef">${just ? '✓ Saved as your default' : 'Set current settings as my default'}</button>` +
+            (mine && !same ? `<button class="q restdef" data-act="loaddef">Restore my default settings</button>` : '') +
+            `<p class="note">${mine ? (same ? 'These are your default settings.' : 'You’ve changed things since you saved your default.') : 'Saves your table, sound, gameplay and helper settings so you can come back to them any time.'}</p>`; })() +
         `<h3>&nbsp;</h3><button class="btn ghost" data-act="stats">Stats &amp; achievements</button>` +
         `<h3>&nbsp;</h3><button class="btn go" data-act="play">Start a new game</button>`;
   } else if (S.modal === 'stats') {
@@ -6067,9 +7140,9 @@ function renderModalNow() {
       card(fmt(sx.biggest), 'Biggest pot won') + (sx.bestCards && sx.bestCards.length === 5
         ? `<div class="stat statbest" style="grid-column:1/-1"><div class="cards">${sx.bestCards.map(([r2, s2], k) => `<span class="fl" style="--ci:${k}">${cardH({r: r2, s: s2}, true, 38, false)}</span>`).join('')}</div><small><strong>Best hand</strong> · ${esc(sx.bestName || '')}</small></div>`
         : card(esc(sx.bestName || '—'), 'Best hand')) +
-      card(fmt(sx.tWon) + ' / ' + fmt(sx.tPlayed), 'Tournaments won') + `</div>` +
+      card(fmt(sx.tWon) + ' / ' + fmt(sx.tPlayed), 'Tournaments won') + `</div>` + shStatsH(sx) +
       `<h3>Achievements · ${ACH.filter(x => a[x[0]]).length} of ${ACH.length}</h3><div class="achg">` +
-      ACH.map(([id, n, d]) => `<div class="ach${a[id] ? '' : ' lock'}">${TROPHY}<span><b>${n}</b><small>${d}</small></span></div>`).join('') + `</div>` +
+      ACH.map(([id, n, d], ai) => `<div class="ach${a[id] ? '' : ' lock'}" style="--ai:${ai}">${TROPHY}<span><b>${n}</b><small>${d}</small></span></div>`).join('') + `</div>` +
       `<button class="danger" data-act="resetstats">Reset stats</button> <button class="danger" data-act="resetach">Reset achievements</button>`;
   } else if (S.modal === 'log') {
     const f = S.histF || 'all';
@@ -6079,15 +7152,15 @@ function renderModalNow() {
     if (f === 'bad') rows = rows.filter(([h]) => h.bad);
     const chipsF = `<div class="hfilt">${[['all', 'All'], ['big', 'Biggest pots'], ['allin', 'All-ins'], ['bad', 'Bad beats']].map(([k, t]) => `<button data-act="histf" data-v="${k}" class="${f === k ? 'on' : ''}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>`;
     const hist = S.history.length ? `<h3>Replay a hand</h3>${chipsF}<div class="hist">${S.histNote ? `<p class="note">${esc(S.histNote)}</p>` : ''}${rows.length ? rows.map(([h, k]) =>
-      `<button class="hrow" data-act="rphist" data-i="${k}"><span class="hn">#${h.hand}</span><span class="hc">${esc(h.cards || '—')}</span><span class="hh">${esc(h.head)}<span class="htags">${h.pot ? `<em>${money(h.pot)} pot</em>` : ''}${h.allIn ? '<em class="ai">All in</em>' : ''}${h.bad ? `<em class="bb">Bad beat${h.badMine ? ' · you' : ''}</em>` : ''}</span></span><span class="hd ${h.delta > 0 ? 'up' : h.delta < 0 ? 'dn' : ''}">${h.delta > 0 ? '+' : h.delta < 0 ? '−' : ''}${fmt(Math.abs(h.delta))}</span><span class="hp">▶</span></button>`).join('')
+      `<button class="hrow" data-act="rphist" data-i="${k}" style="--ri:${Math.min(k, 14)}"><span class="hn">#${h.hand}</span><span class="hc">${esc(h.cards || '—')}</span><span class="hh">${esc(h.head)}<span class="htags">${h.pot ? `<em>${money(h.pot)} pot</em>` : ''}${h.allIn ? '<em class="ai">All in</em>' : ''}${h.bad ? `<em class="bb">Bad beat${h.badMine ? ' · you' : ''}</em>` : ''}</span></span><span class="hd ${h.delta > 0 ? 'up' : h.delta < 0 ? 'dn' : ''}">${h.delta > 0 ? '+' : h.delta < 0 ? '−' : ''}${fmt(Math.abs(h.delta))}</span><span class="hp">▶</span></button>`).join('')
       : `<p class="note">No ${f === 'allin' ? 'all-in' : f === 'bad' ? 'bad-beat' : ''} hands yet in this game.</p>`}</div><p class="note">The last ${S.history.length} hands of this game. Tap one to watch it again.</p><h3>Log</h3>` : '<p class="note">Hands you play appear here so you can replay them.</p><h3>Log</h3>';
     S.histNote = '';
     body = top('Hand history') + hist + `<ul class="log">${S.log.slice().reverse().map(l => `<li class="${l.startsWith('—') ? 'h' : ''}">${esc(l)}</li>`).join('')}</ul>`;
   } else {
     const ht = S.helpTab || 'rules';
-    const tabs = `<div class="seg two htabs"><button data-act="htab" data-v="rules" class="${ht === 'rules' ? 'on' : ''}">How to play</button><button data-act="htab" data-v="hands" class="${ht === 'hands' ? 'on' : ''}">Hand types</button></div>`;
-    body = top('Help') + tabs + (ht === 'rules' ? RULES_H : EX.map(([, name, cs], i) =>
-      `<div class="rank"><b>${i + 1}. ${name}</b><div class="cards">${cs.map(([r, s], k) => `<span class="hd" style="--ri:${i};--ci:${k}">${cardH({r, s}, true, 36, false)}</span>`).join('')}</div><p class="rx">${HAND_INFO[i][0]}</p><small class="rf">About ${HAND_INFO[i][1]} of hands</small></div>`).join('') +
+    const tabs = `<div class="seg htabs"><button data-act="htab" data-v="rules" class="${ht === 'rules' ? 'on' : ''}">How to play</button><button data-act="htab" data-v="hands" class="${ht === 'hands' ? 'on' : ''}">Hand types</button><button data-act="htab" data-v="start" class="${ht === 'start' ? 'on' : ''}">Starting hands</button></div>`;
+    body = top('Help') + tabs + (ht === 'start' ? startChartH() : ht === 'rules' ? RULES_H : (SHORT ? `<p class="note sdn"><b>Short deck:</b> the 2s to 5s are taken out. A flush beats a full house, and A-6-7-8-9 is the lowest straight.</p>` : '') + (SHORT ? EX_SHORT : EX).map(([cat, name, cs], i) =>
+      `<div class="rank"><b>${i + 1}. ${name}</b><div class="cards">${cs.map(([r, s], k) => `<span class="hd" style="--ri:${i};--ci:${k}">${cardH({r, s}, true, 36, false)}</span>`).join('')}</div><p class="rx">${HAND_INFO[8 - cat][0]}</p>${SHORT ? '' : `<small class="rf">About ${HAND_INFO[8 - cat][1]} of hands</small>`}</div>`).join('') +
       `<p class="note">Your hand is the best five cards from your two plus the five on the board. A higher hand type always beats a lower one. If two players have the same type, the higher cards win, and if it's still level the pot is split. "About x% of hands" is how often you'll end up with it by the river.</p>`);
   }
   modal.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${body}</div>`;
@@ -6156,9 +7229,23 @@ document.addEventListener('click', e => {
     case 'q': S.raiseTo = +b.dataset.v; render(); break;
     case 'confirm': perform(S.vw, {t: 'raise', to: S.raiseTo}); break;
     case 'pre': S.pre = S.pre === b.dataset.v ? null : b.dataset.v; S.preAmt = Math.max(0, Math.min(S.bet - me.rb, me.chips)); render(); break;
+    case 'sip': drinkFx(); break;
+    case 'chpos': S.chartPos = b.dataset.v; renderModal(); break;
+    case 'shsel': S.shSel = S.shSel === b.dataset.k ? null : b.dataset.k; renderModal(); break;
     case 'htab': S.helpTab = b.dataset.v; renderModal(); { const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0; } break;
     case 'stab': { const order = ['table', 'sound', 'game', 'help'], a = order.indexOf(S.setTab || 'table'), z = order.indexOf(b.dataset.v); S.tabDir = z > a ? 'fromR' : z < a ? 'fromL' : ''; }
-      S.setTab = b.dataset.v; renderModal(); { const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0; } break;
+      { const h0 = modal.querySelector('.sheet')?.getBoundingClientRect().height || 0;
+        S.setTab = b.dataset.v; renderModal();
+        const sh = modal.querySelector('.sheet');
+        if (sh) {
+          sh.scrollTop = 0;
+          // the sheet grows or shrinks smoothly to the new tab's size instead of snapping
+          const h1 = sh.getBoundingClientRect().height;
+          if (h0 && Math.abs(h1 - h0) > 2 && sh.animate && !reduceMotion())
+            sh.animate([{height: h0 + 'px', overflow: 'hidden'}, {height: h1 + 'px', overflow: 'hidden'}], {duration: 420, easing: 'cubic-bezier(.25,1,.35,1)'});
+        }
+      }
+      break;
     case 'tourreset': try { localStorage.removeItem(KEY_TOUR); } catch (e) {} S.modal = null; renderModal(); if (S.screen === 'game' && S.cur === S.vw) startTour(); break;
     case 'skip':
       S.fast = true; clearTimeout(S.timer);
@@ -6174,11 +7261,13 @@ document.addEventListener('click', e => {
       break;
     }
     case 'continue': unfoldThen(resume); break;
-    case 'back': S.screen = 'menu'; S.duoAnim = reduceMotion() ? '' : 'close'; render(); break;
+    case 'back':   // ‹ Menu: the reverse of opening — the open phone zooms back out onto the menu, then folds shut
+      frameToPhone(() => { S.screen = 'menu'; S.duoAnim = reduceMotion() ? '' : 'close'; render(); });
+      break;
     case 'cnt': S.setup.count = clamp(S.setup.count + Number(b.dataset.d), 2, 8); render(); break;
     case 'nm': S.setup.mode = b.dataset.v === 'custom' ? 'custom' : 'random'; render(); break;
     case 'start': if (TILT.ask && !TILT.granted && !TILT.denied && !localStorage.getItem('holdemduo.tiltasked')) { try { localStorage.setItem('holdemduo.tiltasked', '1'); } catch (er) {} tiltAsk(); } startFromSetup(); break;
-    case 'setc': { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') { render(); if (wipe && !S.wipeOld) S.wipeOld = wipe; } break; }
+    case 'setc': { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; const go = () => { setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') render(); }; if (['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign'].includes(b.dataset.k)) fadeApply(go); else go(); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; break; }
     case 'log': case 'rank': case 'settings':
       if (act === 'settings' && S.screen === 'game' && !S.modal && !reduceMotion()) {
         S.modal = act; renderModal();
@@ -6196,7 +7285,9 @@ document.addEventListener('click', e => {
       else back();
       break;
     }
-    case 'set': setSetting(b.dataset.k, +b.dataset.v); if (b.dataset.k === 'fourColor') applyTheme(); if (b.dataset.k === 'music' || b.dataset.k === 'casino') syncMusic(); if (b.dataset.k === 'tutorial') S.tutorial = b.dataset.v === '1'; renderModal(); if (S.screen === 'game') render(); break;
+    case 'set': S.tgJust = b.classList.contains('tgl') ? b.dataset.k : ''; setTimeout(() => { S.tgJust = ''; }, 300); setSetting(b.dataset.k, +b.dataset.v); if (b.dataset.k === 'fourColor') applyTheme(); if (b.dataset.k === 'music' || b.dataset.k === 'casino') syncMusic(); if (b.dataset.k === 'tutorial') S.tutorial = b.dataset.v === '1'; renderModal(); if (S.screen === 'game') render(); break;
+    case 'savedef': store(KEY_MYDEF, myDefaultsOf(settings())); S.defSavedAt = performance.now(); sfx('chip'); renderModal(); setTimeout(() => { if (S.modal === 'settings') renderModal(); }, 2600); break;
+    case 'loaddef': { const mine = loadMyDefaults(); if (mine) fadeApply(() => { store(KEY_SET, Object.assign({}, settings(), mine)); applyTheme(); syncMusic(); renderModal(); if (S.screen === 'game') render(); }); break; }
     case 'resetstats': store(KEY_STATS, STAT0); renderModal(); break;
     case 'resetach': store(KEY_ACH, {}); renderModal(); break;
     case 'undo': undo(); break;
@@ -6210,8 +7301,8 @@ document.addEventListener('click', e => {
     }
     case 'replaytoggle': if (oddsBtnMode()) S.oddsP = !S.oddsP; else S.replayOpen = !S.replayOpen; render(); break;
     case 'firstbuild': openFirstBuild(); break;
-    case 'stats': S.modal = 'stats'; renderModal(); break;
-    case 'preset': { const pr = PRESETS[+b.dataset.i]; if (pr) { const st = settings(), wipe = pr.table !== st.table ? feltSnap() : null; Object.assign(st, {table: pr.table, chipColor: pr.chipColor, style: pr.style, back: pr.back}); store(KEY_SET, st); applyTheme(); renderModal(); if (S.screen === 'game') { render(); if (wipe && !S.wipeOld) S.wipeOld = wipe; } } break; }
+    case 'stats': S.modal = 'stats'; renderModal(); statsCountUp(); break;
+    case 'preset': { if (b.dataset.qts) qtsClose(); const pr = PRESETS[+b.dataset.i]; if (pr) { const st = settings(), wipe = pr.table !== st.table ? feltSnap() : null; fadeApply(() => { Object.assign(st, {table: pr.table, chipColor: pr.chipColor, style: pr.style, back: pr.back, room: pr.room || ''}); store(KEY_SET, st); applyTheme(); renderModal(); if (S.screen === 'game') render(); }); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; } break; }
     case 'gm': S.setup.gm = ['tournament', 'pass', 'trainer'].includes(b.dataset.v) ? b.dataset.v : 'cash'; render(); break;
     case 'ppc': S.setup.pp = clamp(S.setup.pp + Number(b.dataset.d), 2, 4); render(); break;
     case 'ppa': S.setup.ppAi = clamp(S.setup.ppAi + Number(b.dataset.d), 0, 8 - S.setup.pp); render(); break;
@@ -6233,6 +7324,7 @@ document.addEventListener('click', e => {
     case 'tra': trAnswer(b.dataset.v); break;
     case 'trnext': trNew(); render(); break;
     case 'tut': S.setup.tut = b.dataset.v === '1'; render(); break;
+    case 'sdk': S.setup.short = b.dataset.v === '1'; render(); break;
   }
 });
 
