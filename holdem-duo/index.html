@@ -736,6 +736,21 @@ header .lv{color:var(--gold);font-size:12px}
 /* 19 tilt the phone and a sheen moves across your face-up cards */
 :root[data-sheen] .card:not(.back)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:.7;background:linear-gradient(115deg,transparent 32%,rgba(150,195,255,.28) 44%,rgba(255,255,255,.8) 50%,rgba(255,170,215,.26) 56%,transparent 68%) calc(50% + var(--shx,0) * 1.8%) calc(50% + var(--shy,0) * 1.4%)/320% 320% no-repeat}
 @media (prefers-reduced-motion:reduce){.odd.roll,.plate .wtrace{animation:none}.plate .wtrace{display:none}:root[data-sheen] .card:not(.back)::before{display:none}}
+/* finish a whole whiskey inside 20 seconds: the room blurs and sways for 10 seconds */
+html.drunk body{animation:drunk 10s ease-in-out both;transform-origin:50% 60%}
+@keyframes drunk{
+  0%{filter:none;transform:none}
+  8%{filter:blur(2px) saturate(1.2);transform:rotate(1.2deg) translate(8px,3px) scale(1.03)}
+  18%{filter:blur(3.5px) saturate(1.3);transform:rotate(-2deg) translate(-14px,-4px) scale(1.05)}
+  30%{filter:blur(2.5px) saturate(1.3);transform:rotate(2.4deg) translate(16px,6px) scale(1.05)}
+  42%{filter:blur(4px) saturate(1.35);transform:rotate(-2.2deg) translate(-12px,2px) scale(1.06)}
+  54%{filter:blur(3px) saturate(1.3);transform:rotate(1.8deg) translate(14px,-5px) scale(1.05)}
+  66%{filter:blur(3.5px) saturate(1.25);transform:rotate(-1.6deg) translate(-10px,4px) scale(1.04)}
+  78%{filter:blur(2px) saturate(1.15);transform:rotate(1deg) translate(6px,-2px) scale(1.03)}
+  90%{filter:blur(.8px);transform:rotate(-.4deg) translate(-3px,1px) scale(1.01)}
+  100%{filter:none;transform:none}}
+html.drunk body::after{content:'';position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(60,20,0,.35));animation:drunkTint 10s ease-in-out both}
+@keyframes drunkTint{0%,100%{opacity:0}12%,85%{opacity:1}}
 /* topping up the whiskey: a stream pours down from the top of the screen */
 .pour{position:fixed;top:0;z-index:57;pointer-events:none;width:5px;margin-left:-2.5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,rgba(150,70,10,.9),#f0a845 40%,#ffd08a 55%,#c66d1c);box-shadow:0 0 6px rgba(240,160,60,.55);transform-origin:50% 0}
 .pour::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(180deg,rgba(255,255,255,.0) 0 14px,rgba(255,240,200,.45) 14px 18px);animation:pourFlow .25s linear infinite}
@@ -744,6 +759,7 @@ header .lv{color:var(--gold);font-size:12px}
 @keyframes pourIn{from{transform:scaleY(0)}}
 .pour.out{animation:pourOut .35s ease-in both}
 @keyframes pourOut{to{clip-path:inset(100% 0 0 0)}}
+.pdrop{position:fixed;top:0;z-index:57;pointer-events:none;width:3px;height:7px;margin-left:-1.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#f0a845;box-shadow:0 0 4px rgba(240,160,60,.6)}
 .psplash{position:fixed;z-index:58;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#f6bd62;animation:pSplash .5s ease-out both}
 @keyframes pSplash{to{transform:translate(var(--x),var(--y));opacity:0}}
 /* the whiskey glass: tap it and drink, seen through your own eyes */
@@ -2539,6 +2555,7 @@ function sfx(kind, n) {
     else if (kind === 'fw') { snapNoise(t, 0.5, 0.55, 300); snapNoise(t + 0.03, 0.12, 0.35, 2600); tone(90, t, 0.4, 'sine', 0.3); for (let k = 0; k < 6; k++) snapNoise(t + 0.25 + k * 0.07, 0.03, 0.18, 4000 + k * 300); }
     else if (kind === 'clink') { [2793, 3729, 4435].forEach((f, k) => tone(f + Math.random() * 120, t + k * 0.05, 0.35, 'sine', 0.06)); snapNoise(t, 0.02, 0.15, 6000); }
     else if (kind === 'sip') { snapNoise(t, 0.7, 0.18, 500); [0.25, 0.62].forEach(d => { tone(150, t + d, 0.12, 'sine', 0.35); tone(95, t + d + 0.03, 0.16, 'sine', 0.3); }); [3100, 4200].forEach((f, k) => tone(f, t + 0.9 + k * 0.08, 0.3, 'sine', 0.04)); }
+    else if (kind === 'hic') { tone(520, t, 0.07, 'triangle', 0.18); tone(780, t + 0.02, 0.06, 'sine', 0.1); snapNoise(t, 0.05, 0.25, 1400); }
     else if (kind === 'pour') { snapNoise(t, 1.6, 0.25, 700); snapNoise(t + 0.1, 1.4, 0.15, 1500); snapNoise(t + 0.4, 1.2, 0.12, 420); for (let k = 0; k < 4; k++) tone(2900 + k * 260, t + 0.9 + k * 0.06, 0.25, 'sine', 0.04); }
     else if (kind === 'rain') { for (let k = 0; k < 40; k++) snapNoise(t + k * 0.1 + Math.random() * 0.08, 0.02, 0.06, 3000 + Math.random() * 3000); snapNoise(t, 4, 0.12, 1800); }
     else if (kind === 'buzz') { for (let k = 0; k < 6; k++) { const t0 = t + [0, .1, .26, .34, .6, .9][k]; tone(60, t0, 0.09, 'sawtooth', 0.09); tone(120, t0, 0.09, 'square', 0.03); snapNoise(t0, 0.03, 0.2, 5000); } }
@@ -4167,6 +4184,13 @@ const ICON = {
 };
 
 // ===== Part 9 =====
+// Too much, too fast: the whole screen blurs and sways for 10 seconds
+function drunkFx() {
+  const de = document.documentElement;
+  de.classList.remove('drunk'); void de.offsetWidth; de.classList.add('drunk');
+  sfx('hic'); setTimeout(() => sfx('hic'), 4200);
+  clearTimeout(S.drunkT); S.drunkT = setTimeout(() => de.classList.remove('drunk'), 10050);
+}
 // Topping up: a stream of whiskey pours down from the top of the screen and the glass fills
 function pourFx() {
   const gl = g.querySelector('.glass');
@@ -4187,8 +4211,24 @@ function pourFx() {
       document.body.appendChild(d); setTimeout(() => d.remove(), 520);
     }
   }, 90);
-  setTimeout(() => { clearInterval(splash); st.classList.remove('in'); st.classList.add('out'); }, 1500);
-  setTimeout(() => { st.remove(); sfx('clink'); if (S.screen === 'game') render(); }, 1900);
+  // the pour stops: the stream thins, and its tail falls down into the glass, speeding up as it drops
+  setTimeout(() => {
+    st.getAnimations().forEach(a => a.cancel()); st.classList.remove('in');
+    const fall = st.animate([
+      {top: '0px', height: y + 'px', width: '5px', marginLeft: '-2.5px'},
+      {top: y * .35 + 'px', height: y * .65 + 'px', width: '3px', marginLeft: '-1.5px', offset: .4},
+      {top: y + 'px', height: '0px', width: '2px', marginLeft: '-1px'}
+    ], {duration: 650, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'forwards'});
+    // a few last drops follow it down
+    for (let k = 0; k < 3; k++) {
+      const d = document.createElement('i'); d.className = 'pdrop'; d.style.left = x + 'px';
+      document.body.appendChild(d);
+      d.animate([{transform: 'translateY(0)', opacity: 1}, {transform: `translateY(${y}px)`, opacity: 1}], {duration: 620, delay: 250 + k * 140, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'both'})
+        .finished.then(() => { d.remove(); const sp = document.createElement('i'); sp.className = 'psplash'; sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.setProperty('--x', (k - 1) * 6 + 'px'); sp.style.setProperty('--y', '-6px'); document.body.appendChild(sp); setTimeout(() => sp.remove(), 520); });
+    }
+    fall.finished.then(() => { clearInterval(splash); st.remove(); });
+  }, 1450);
+  setTimeout(() => { sfx('clink'); if (S.screen === 'game') render(); }, 2600);
 }
 // 1 rolling digits: rewrite a number so each digit that changed rolls up into place
 function odoSet(el, txt) {
@@ -4223,7 +4263,11 @@ function drinkFx() {
   const lv = S.sipLv ?? 1;
   if (lv <= 0.05) { pourFx(); return; }   // empty: a stream of whiskey pours in from above
   const after = Math.max(0, lv - 0.25);
+  // finish a full glass inside 20 seconds and it goes to your head
+  if (lv >= 0.99) S.fullAt = performance.now();
+  const drunk = after <= 0.05 && S.fullAt && performance.now() - S.fullAt <= 20000;
   if (reduceMotion()) { S.sipLv = after; sfx('sip'); render(); return; }
+  if (drunk) setTimeout(drunkFx, 3300);
   const top0 = 236 - 190 * lv, top1 = 236 - 190 * after;
   const el = document.createElement('div'); el.className = 'drink'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="dk"></div><div class="dg"><svg viewBox="0 0 220 260">
