@@ -155,7 +155,8 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .istrip{position:relative;display:inline-flex;align-items:stretch;height:50px;max-width:100%;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.38)),rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.35);text-align:left}
 .istrip.ghost{visibility:hidden}
 .istrip>div{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;min-width:0}
-.istrip .ihand{flex:1 1 auto}
+.istrip .ihand{flex:1 1 auto;align-items:center;text-align:center}   /* the label and your hand sit in the middle of their section */
+.istrip .ihand b{max-width:100%}
 .istrip .ich{flex:none;flex-direction:row;align-items:center;gap:9px;padding:0 16px 0 12px}
 .istrip .ihand:not(:first-child){border-left:1px solid rgba(255,255,255,.12)}   /* win chance sits first, then your hand */
 .istrip .ich>div{display:flex;flex-direction:column;gap:4px}
@@ -737,7 +738,17 @@ header .lv{color:var(--gold);font-size:12px}
 :root[data-sheen] .card:not(.back)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:.7;background:linear-gradient(115deg,transparent 32%,rgba(150,195,255,.28) 44%,rgba(255,255,255,.8) 50%,rgba(255,170,215,.26) 56%,transparent 68%) calc(50% + var(--shx,0) * 1.8%) calc(50% + var(--shy,0) * 1.4%)/320% 320% no-repeat}
 @media (prefers-reduced-motion:reduce){.odd.roll,.plate .wtrace{animation:none}.plate .wtrace{display:none}:root[data-sheen] .card:not(.back)::before{display:none}}
 /* finish a whole whiskey inside 20 seconds: the room blurs and sways for 10 seconds */
-html.drunk body{animation:drunk 10s ease-in-out both;transform-origin:50% 60%}
+html.drunk body{animation:drunkIn 1.6s ease-out both,drunkSway 9s 1.6s ease-in-out infinite;transform-origin:50% 60%}
+html.drunk.sober body{animation:drunkOut 2.2s ease-in-out both}
+@keyframes drunkIn{from{filter:none;transform:none}to{filter:blur(2.5px) saturate(1.25);transform:rotate(1.2deg) translate(8px,3px) scale(1.03)}}
+@keyframes drunkOut{from{filter:blur(2.5px) saturate(1.25);transform:rotate(1.2deg) translate(8px,3px) scale(1.03)}to{filter:none;transform:none}}
+@keyframes drunkSway{
+  0%,100%{filter:blur(2.5px) saturate(1.25);transform:rotate(1.2deg) translate(8px,3px) scale(1.03)}
+  14%{filter:blur(3.5px) saturate(1.3);transform:rotate(-2deg) translate(-14px,-4px) scale(1.05)}
+  30%{filter:blur(2.5px) saturate(1.3);transform:rotate(2.4deg) translate(16px,6px) scale(1.05)}
+  46%{filter:blur(4px) saturate(1.35);transform:rotate(-2.2deg) translate(-12px,2px) scale(1.06)}
+  62%{filter:blur(3px) saturate(1.3);transform:rotate(1.8deg) translate(14px,-5px) scale(1.05)}
+  80%{filter:blur(3.5px) saturate(1.25);transform:rotate(-1.6deg) translate(-10px,4px) scale(1.04)}}
 @keyframes drunk{
   0%{filter:none;transform:none}
   8%{filter:blur(2px) saturate(1.2);transform:rotate(1.2deg) translate(8px,3px) scale(1.03)}
@@ -749,8 +760,31 @@ html.drunk body{animation:drunk 10s ease-in-out both;transform-origin:50% 60%}
   78%{filter:blur(2px) saturate(1.15);transform:rotate(1deg) translate(6px,-2px) scale(1.03)}
   90%{filter:blur(.8px);transform:rotate(-.4deg) translate(-3px,1px) scale(1.01)}
   100%{filter:none;transform:none}}
-html.drunk body::after{content:'';position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(60,20,0,.35));animation:drunkTint 10s ease-in-out both}
-@keyframes drunkTint{0%,100%{opacity:0}12%,85%{opacity:1}}
+html.drunk body::after{content:'';position:fixed;inset:0;z-index:99;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(60,20,0,.35));animation:drunkTint 1.6s ease-out both}
+html.drunk.sober body::after{animation:drunkTint 2.2s ease-in reverse both}
+@keyframes drunkTint{from{opacity:0}to{opacity:1}}
+/* switching the whisky on: the empty glass drops from the top of the screen, slams down, then fills */
+.glass.drop{animation:glassDrop .9s var(--gd,0s) both;transform-origin:50% 100%}
+@keyframes glassDrop{
+  0%{transform:translateY(-110vh) rotate(-10deg);animation-timing-function:cubic-bezier(.55,0,1,.6)}
+  62%{transform:translateY(0) rotate(0) scale(1,1)}
+  70%{transform:translateY(0) scale(1.14,.8)}
+  80%{transform:translateY(-7px) scale(.95,1.06)}
+  90%{transform:translateY(0) scale(1.03,.97)}
+  100%{transform:none}}
+.gdust{position:absolute;z-index:1;pointer-events:none;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);animation:gDust .55s ease-out forwards}
+@keyframes gDust{to{transform:translate(var(--x),-6px) scale(2.2);opacity:0}}
+/* the neon sign is a button: tap it to order a whisky or send it back; it blinks when tapped */
+button.neon{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;-webkit-appearance:none;appearance:none}
+button.neon:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:4px}
+.neon.tapped{animation:neonTap .45s steps(1) both}
+@keyframes neonTap{0%{opacity:.2}20%{opacity:1}35%{opacity:.35}55%,100%{opacity:1}}
+/* switching the whisky off: a waiter's arm comes in with a silver tray and takes the glass away */
+.waiter{position:fixed;z-index:58;pointer-events:none;width:560px;height:120px}
+.waiter svg{position:absolute;left:0;top:0;width:560px;height:120px;overflow:visible}
+.waiterglass{position:fixed;z-index:59;pointer-events:none}
+.glass.noice-a .ice.a,.glass.noice-b .ice.b{visibility:hidden}   /* (not opacity: the melt animation sets that, and would show the cubes) */
+.icecube{position:fixed;z-index:58;pointer-events:none;border-radius:22%;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(205,232,255,.55) 55%,rgba(170,210,240,.45));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 3px rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.25)}
 /* topping up the whiskey: a stream pours down from the top of the screen */
 .pour{position:fixed;top:0;z-index:57;pointer-events:none;width:5px;margin-left:-2.5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,rgba(150,70,10,.9),#f0a845 40%,#ffd08a 55%,#c66d1c);box-shadow:0 0 6px rgba(240,160,60,.55);transform-origin:50% 0}
 .pour::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(180deg,rgba(255,255,255,.0) 0 14px,rgba(255,240,200,.45) 14px 18px);animation:pourFlow .25s linear infinite}
@@ -759,6 +793,8 @@ html.drunk body::after{content:'';position:fixed;inset:0;z-index:99;pointer-even
 @keyframes pourIn{from{transform:scaleY(0)}}
 .pour.out{animation:pourOut .35s ease-in both}
 @keyframes pourOut{to{clip-path:inset(100% 0 0 0)}}
+.wbottle{position:fixed;z-index:58;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.wbottle svg{display:block;width:100%;height:100%}
 .pdrop{position:fixed;top:0;z-index:57;pointer-events:none;width:3px;height:7px;margin-left:-1.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#f0a845;box-shadow:0 0 4px rgba(240,160,60,.6)}
 .psplash{position:fixed;z-index:58;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#f6bd62;animation:pSplash .5s ease-out both}
 @keyframes pSplash{to{transform:translate(var(--x),var(--y));opacity:0}}
@@ -777,6 +813,15 @@ html.drunk body::after{content:'';position:fixed;inset:0;z-index:99;pointer-even
 @keyframes bFlame{to{transform:translate(var(--x),-18px) scale(1.7);opacity:0}}
 .bash{position:fixed;z-index:55;pointer-events:none;width:3px;height:3px;border-radius:1px;background:#3a3330;animation:bAsh 1.2s ease-in forwards}
 @keyframes bAsh{to{transform:translate(var(--x),60px) rotate(200deg);opacity:0}}
+/* rabbit hunt columns in the chances table */
+.replay th.rab,.replay td.rab{background:rgba(255,255,255,.035);color:#e9dcc0}
+.replay th.rab.first,.replay td.rab.first{border-left:1.5px dashed rgba(255,255,255,.35)}
+.replay th.rab small{display:block;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.replay td.rab{animation:rabCol .45s calc(var(--rk) * 220ms + 120ms) ease-out both}
+.replay td.rab.rwin{color:#ffe7a3;font-weight:800}
+@keyframes rabCol{from{opacity:0;transform:translateY(-4px)}}
+.replay .rabnote{margin:8px 2px 0;font-size:11px;line-height:1.35;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){.replay td.rab{animation:none}}
 /* the whiskey glass: tap it and drink, seen through your own eyes */
 .glass{pointer-events:auto!important;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none;font:inherit}
 .glass::after{content:'';position:absolute;inset:-12px}
@@ -880,9 +925,28 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .glass{position:absolute;right:5%;bottom:6%;z-index:1;width:var(--gw,26px);height:calc(var(--gw,26px)*1.15);pointer-events:none;border-radius:2px 2px 6px 6px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 30%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 -5px 0 rgba(255,255,255,.12);overflow:hidden}
 .glass .liq{position:absolute;left:0;right:0;bottom:0;height:calc(52% * var(--lv,1));transition:height .9s ease;background:linear-gradient(180deg,#d98b2b,#9a4f12);opacity:.85;transform-origin:50% 100%}
 .glass .liq::before{content:'';position:absolute;left:-10%;right:-10%;top:-2px;height:4px;border-radius:50%;background:#f0b35a}
-.glass .ice{position:absolute;left:22%;bottom:30%;width:38%;height:30%;border-radius:3px;background:rgba(235,248,255,.55);border:1px solid rgba(255,255,255,.7);rotate:-12deg}
-.glass.slosh .liq{animation:slosh 1.6s var(--sl,0s) ease-out both}
-.glass.slosh .ice{animation:iceBob 1.6s var(--sl,0s) ease-out both}
+.glass .ice{position:absolute;left:7%;bottom:max(5%,calc(52% * var(--lv,1) - 20%));width:36%;height:30%;border-radius:3px;background:rgba(235,248,255,.55);border:1px solid rgba(255,255,255,.7);rotate:-12deg;transition:bottom .9s ease;
+  animation:iceSwimA 7s calc(var(--clk,0s) * 1) ease-in-out infinite,iceMelt 60s var(--im,0s) linear forwards}
+.glass .ice.b{left:55%;width:30%;height:26%;rotate:14deg;bottom:max(5%,calc(52% * var(--lv,1) - 17%));animation:iceSwimB 9.5s calc(var(--clk,0s) - 3s) ease-in-out infinite,iceMelt 60s var(--im,0s) linear forwards}
+/* how much the ice and the drink move about: none in an empty glass, growing as it fills and fading as it drains
+   (tied to the level, so a pour eases the ice from resting on the bottom into floating and drifting, with no jump) */
+@property --lv{syntax:'<number>';inherits:true;initial-value:1}
+.glass{--sw:min(1,calc(var(--lv,1) / .35))}
+/* the pour: the level rises (and the ice with it) as an animation, so a redraw part way through carries on from the same spot */
+.glass.filling{animation:glassFill 1.25s var(--fd,0s) cubic-bezier(.3,.1,.35,1) both}
+@keyframes glassFill{from{--lv:0}to{--lv:1}}
+.glass.filling .liq,.glass.filling .ice,.glass.draining .liq,.glass.draining .ice{transition:none}   /* (the level is already moving smoothly: a transition on top would lag behind it) */
+.glass.draining{animation:glassDrain .9s var(--fd,0s) ease-in-out both}
+@keyframes glassDrain{from{--lv:var(--lv0,.25)}to{--lv:var(--lv1,0)}}
+/* the whisky rocks gently while the glass sits there, like the ice (wider than the glass so the tilted corners stay full) */
+.glass .liq{left:-15%;right:-15%;animation:liqSway 5.5s calc(var(--clk,0s) - 1s) ease-in-out infinite}
+@keyframes liqSway{0%,100%{rotate:0deg}22%{rotate:calc(2.6deg * var(--sw,1))}48%{rotate:calc(-.6deg * var(--sw,1))}72%{rotate:calc(-2.4deg * var(--sw,1))}88%{rotate:calc(.8deg * var(--sw,1))}}   /* stops drifting when empty, but keeps melting */
+/* the ice melts away over a minute: the cubes shrink, round off and turn clear */
+@keyframes iceMelt{0%{scale:1;opacity:1}60%{scale:.72;opacity:.85}88%{scale:.38;opacity:.55}100%{scale:0;opacity:0}}
+@keyframes iceSwimA{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(calc(1.5px * var(--sw,1)),calc(-1px * var(--sw,1))) rotate(calc(10deg * var(--sw,1)))}50%{transform:translate(calc(3px * var(--sw,1)),calc(.5px * var(--sw,1))) rotate(calc(4deg * var(--sw,1)))}75%{transform:translate(calc(1px * var(--sw,1)),calc(-1px * var(--sw,1))) rotate(calc(-8deg * var(--sw,1)))}}
+@keyframes iceSwimB{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(calc(-1.5px * var(--sw,1)),calc(.5px * var(--sw,1))) rotate(calc(-12deg * var(--sw,1)))}55%{transform:translate(calc(-3px * var(--sw,1)),calc(-1px * var(--sw,1))) rotate(calc(-4deg * var(--sw,1)))}80%{transform:translate(calc(-1px * var(--sw,1)),calc(.5px * var(--sw,1))) rotate(calc(9deg * var(--sw,1)))}}
+.glass.slosh .liq{animation:slosh 1.6s var(--sl,0s) ease-out both,liqSway 5.5s calc(var(--clk,0s) - 1s) ease-in-out infinite}
+.glass.slosh .ice{animation:iceBob 1.6s var(--sl,0s) ease-out both,iceMelt 60s var(--im,0s) linear forwards}
 @keyframes slosh{0%{transform:none}10%{transform:skewY(-14deg) translateY(-6%)}25%{transform:skewY(11deg)}40%{transform:skewY(-7deg)}55%{transform:skewY(4deg)}75%{transform:skewY(-2deg)}100%{transform:none}}
 @keyframes iceBob{15%{translate:-2px -3px;rotate:4deg}35%{translate:2px 1px;rotate:-18deg}60%{translate:-1px -1px;rotate:-8deg}100%{translate:0 0;rotate:-12deg}}
 /* 18 a moth flutters round the neon sign now and then */
@@ -1299,7 +1363,7 @@ header:has(.racebar){position:relative}
 nav button.bump{animation:navBump .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes navBump{40%{transform:scale(1.3);box-shadow:0 0 14px rgba(242,193,78,.9)}}
 /* 14 golden deck */
-:root.goldeck .card.back{--b1:#f2cf6b;--b2:#c4962e;border-color:#fff6d8;box-shadow:0 0 10px rgba(242,193,78,.55)}
+:root.goldeck .card.back{--b1:#f2cf6b;--b2:#c4962e;border-color:#fff6d8;box-shadow:0 0 10px rgba(242,193,78,.55);contain:paint}   /* (contain: the glint below stays inside each card instead of spreading over the seat around it) */
 :root.goldeck .card.back::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;animation:goldGlint 2.4s linear infinite;pointer-events:none}
 @keyframes goldGlint{from{background-position:130% 0}to{background-position:-130% 0}}
 /* 15 empty chair */
@@ -2247,7 +2311,7 @@ function equity(hole, board, opp, iters) {
 
 // ---------- Settings, stats, storage ----------
 const KEY_SET = 'holdemduo.settings', KEY_STATS = 'holdemduo.stats', KEY_TABLE = 'holdemduo.table.v1';
-const DEF = {neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
+const DEF = {whisky: 0, neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
 // Casino chip values and colours: [value, body, edge spots]
 const DENOMS = [[5000, '#8a1538', '#f3d27a'], [1000, '#f08a1c', '#ffffff'], [500, '#7b3fc4', '#ffffff'], [100, '#222222', '#e6e6e6'], [25, '#1e8f4e', '#ffffff'], [5, '#c8262e', '#ffffff'], [1, '#f2f2f2', '#2b6fd6']];
 const DEAL_STAGGER = 85, DEAL_FLY = 360;
@@ -2423,6 +2487,13 @@ function syncMusic() {
 }
 document.addEventListener('visibilitychange', syncMusic);
 
+// A struck-glass ring: a pure tone that starts sharply and dies away exponentially.
+function glassRing(f, t, dur, vol) {
+  const o = AC.createOscillator(), gn = AC.createGain();
+  o.type = 'sine'; o.frequency.value = f;
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.002); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+}
 function snapNoise(t, dur, vol, freq) {
   const len = Math.max(1, Math.floor(AC.sampleRate * dur)), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
@@ -2570,6 +2641,14 @@ function sfx(kind, n) {
     else if (kind === 'fw') { snapNoise(t, 0.5, 0.55, 300); snapNoise(t + 0.03, 0.12, 0.35, 2600); tone(90, t, 0.4, 'sine', 0.3); for (let k = 0; k < 6; k++) snapNoise(t + 0.25 + k * 0.07, 0.03, 0.18, 4000 + k * 300); }
     else if (kind === 'clink') { [2793, 3729, 4435].forEach((f, k) => tone(f + Math.random() * 120, t + k * 0.05, 0.35, 'sine', 0.06)); snapNoise(t, 0.02, 0.15, 6000); }
     else if (kind === 'sip') { snapNoise(t, 0.7, 0.18, 500); [0.25, 0.62].forEach(d => { tone(150, t + d, 0.12, 'sine', 0.35); tone(95, t + d + 0.03, 0.16, 'sine', 0.3); }); [3100, 4200].forEach((f, k) => tone(f, t + 0.9 + k * 0.08, 0.3, 'sine', 0.04)); }
+    else if (kind === 'icehit') {   // an ice cube dropping into a glass: a dull knock of ice, the glass ringing, a little bounce
+      const p = 0.96 + Math.random() * 0.08;
+      snapNoise(t, 0.03, 0.45, 1400); glassRing(240, t, 0.06, 0.1);
+      glassRing(3150 * p, t + 0.002, 0.35, 0.08); glassRing(4730 * p, t + 0.002, 0.22, 0.045); glassRing(6360 * p, t + 0.002, 0.14, 0.03); glassRing(8240 * p, t + 0.002, 0.08, 0.015);
+      snapNoise(t + 0.075, 0.018, 0.2, 2200); glassRing(3190 * p, t + 0.076, 0.2, 0.03);
+      snapNoise(t + 0.13, 0.012, 0.08, 2600);
+    }
+    else if (kind === 'thunk') { tone(110, t, 0.18, 'sine', 0.6); tone(70, t, 0.25, 'sine', 0.5); snapNoise(t, 0.06, 0.5, 700); snapNoise(t + 0.01, 0.03, 0.25, 3500); }
     else if (kind === 'ignite') { snapNoise(t, 0.5, 0.35, 900); snapNoise(t + 0.05, 0.9, 0.18, 2400); tone(90, t, 0.35, 'sine', 0.18); for (let k = 0; k < 8; k++) snapNoise(t + 0.15 + k * 0.09 + Math.random() * 0.04, 0.012, 0.1, 5000); }
     else if (kind === 'hic') { tone(520, t, 0.07, 'triangle', 0.18); tone(780, t + 0.02, 0.06, 'sine', 0.1); snapNoise(t, 0.05, 0.25, 1400); }
     else if (kind === 'pour') { snapNoise(t, 1.6, 0.25, 700); snapNoise(t + 0.1, 1.4, 0.15, 1500); snapNoise(t + 0.4, 1.2, 0.12, 420); for (let k = 0; k < 4; k++) tone(2900 + k * 260, t + 0.9 + k * 0.06, 0.25, 'sine', 0.04); }
@@ -3264,7 +3343,7 @@ function endRound() {
   S.deck.pop(); S.burn = (S.burn || 0) + 1;   // burn one, face down, beside the deck
   S.anim = Object.assign(S.anim || {}, {burn: true});
   S.anim = Object.assign(S.anim || {}, {from: S.board.length});
-  S.dealWait = reduceMotion() ? 0 : (S.street === 0 ? 3 : 1) * dealGap() + DEAL_FLY + 300;
+  S.dealWait = reduceMotion() ? 0 : (S.street === 0 ? 3 : 1) * dealGap() + DEAL_FLY + 300 + BURN_LEAD;
   if (S.street === 0) S.board.push(S.deck.pop(), S.deck.pop(), S.deck.pop()); else S.board.push(S.deck.pop());
   S.street++;
   addLog(`${STREETS[S.street]}: ${S.board.map(cardTxt).join(' ')}`);
@@ -3560,6 +3639,21 @@ function streetSnap() {
 }
 
 // How every player's chances moved street by street, for the end-of-hand panel.
+// Rabbit hunt: the chances again on each street the rabbit cards would have dealt,
+// for everyone who was dealt in, as if they had all stayed in the hand.
+function rabbitCols() {
+  if (!S.rabbit || !S.rabbit.length) return [];
+  const dealt = S.players.filter(p => p.hole.length === 2 && S.handStart && S.handStart[p.id] > 0);
+  if (dealt.length < 2) return [];
+  const full = S.board.concat(S.rabbit), out = [];
+  for (const n of [3, 4, 5]) {
+    if (n <= S.board.length) continue;
+    const board = full.slice(0, n), eq = equityAll(dealt.map(p => p.hole), board), m = {};
+    dealt.forEach((p, k) => { m[p.id] = eq[k]; });
+    out.push({st: n === 3 ? 1 : n === 4 ? 2 : 3, m, rab: true});
+  }
+  return out;
+}
 function computeReplay() {
   const dealt = S.players.filter(p => p.hole.length === 2 && S.handStart && S.handStart[p.id] > 0);
   const cols = S.streets.map(sn => {
@@ -3878,6 +3972,7 @@ function complete(potSize) {
 }
 
 function afterHand() {
+  if (S.drunkUntil && S.hand >= S.drunkUntil) soberUp();   // a hand later, the whiskey wears off
   const me = S.players[S.vw], r = S.result, sx = stats(), hs = S.hs;
   if (!me || S.mode === 'pass') return;   // pass & play doesn't count towards your stats
   if (hs && hs.dealt) {
@@ -4200,8 +4295,128 @@ const ICON = {
 };
 
 // ===== Part 9 =====
+// How much of the ice is left, 1 (fresh) to 0 (melted away); it takes a minute to melt.
+const iceLeft = () => S.iceAt == null ? 1 : Math.max(0, 1 - (performance.now() - S.iceAt) / 60000);
+// Two ice cubes drop from the top of the screen into the glass, one after the other, each with a clink.
+// While the drunk effect sways the page, the effects we add to <body> sit inside that sway. This turns a point on
+// the screen into the matching point inside the swaying page, so a pour or a falling cube still lines up with the glass.
+function bodyPt(x, y) {
+  const bs = getComputedStyle(document.body);
+  if (!bs.transform || bs.transform === 'none') return {x, y};
+  const m = new DOMMatrix(bs.transform), [ox, oy] = bs.transformOrigin.split(' ').map(parseFloat);
+  const p = new DOMPoint(x - ox, y - oy).matrixTransform(m.inverse());
+  return {x: p.x + ox, y: p.y + oy};
+}
+function iceDrop(then) {
+  const gl0 = g.querySelector('.glass');
+  if (!gl0) { S.iceOut = false; then && then(); return; }
+  // fresh ice: the melt starts again now (the cubes are still hidden), so they're full size when they appear
+  S.iceAt = performance.now(); S.iceLanded = 0; gl0.style.setProperty('--im', '0ms');
+  const glass = () => g.querySelector('.glass') || gl0;   // (the table may redraw while they fall)
+  const angle = e => { const m = new DOMMatrix(getComputedStyle(e).transform), base = parseFloat(getComputedStyle(e).rotate) || 0; return base + Math.atan2(m.b, m.a) * 180 / Math.PI; };
+  ['a', 'b'].forEach((name, k) => setTimeout(() => {
+    // each falling cube is the size of the cube it becomes, and lands exactly where (and at the angle) that cube sits
+    const t = glass().querySelector('.ice.' + name);
+    if (!t) return;
+    const tr = t.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, P = bodyPt(tr.left + tr.width / 2, tr.top + tr.height / 2);
+    const tx = P.x - w / 2, ty = P.y - h / 2, end = angle(t);
+    const c = document.createElement('i'); c.className = 'icecube';
+    c.style.width = w + 'px'; c.style.height = h + 'px'; c.style.left = tx + 'px'; c.style.top = '0px';
+    document.body.appendChild(c);
+    const spin = k ? 1 : -1;
+    c.animate([
+      {transform: `translateY(-${h * 3}px) rotate(${end + spin * 260}deg)`},
+      {transform: `translateY(${ty}px) rotate(${end + spin * 12}deg)`, offset: .82},
+      {transform: `translateY(${ty - 4}px) rotate(${end - spin * 4}deg)`, offset: .91},
+      {transform: `translateY(${ty}px) rotate(${end}deg)`}],
+      {duration: 600, easing: 'cubic-bezier(.55,0,1,.7)', fill: 'forwards'}).finished.then(() => {
+      sfx('icehit');
+      // hand over: the glass's own cube appears in the same frame as the falling one goes, so nothing moves
+      S.iceLanded = k + 1;
+      const gl = glass();
+      gl.classList.remove('noice-' + name);
+      if (k === 1) { S.iceOut = false; gl.classList.remove('noice'); }
+      requestAnimationFrame(() => c.remove());
+    });
+  }, k * 230));
+  setTimeout(() => { S.iceOut = false; then && then(); }, 230 + 600 + 240);
+}
+// Switching the whisky off mid-game: a waiter's arm in a black sleeve and white glove slides in from the side
+// with a silver tray, slips it under the glass, lifts it a little and carries it away.
+// The glass is lifted out of the table into its own layer first, exactly where it stands (drifting ice and all),
+// so nothing jumps when the tray takes it; tray and glass then move with the very same motion.
+function waiterFx() {
+  const done = () => { S.whiskyGone = false; S.waiterOn = false; glassRefresh(); };
+  const gl = g.querySelector('.glass');
+  if (!gl || reduceMotion() || S.screen !== 'game') { done(); return; }
+  const r = gl.getBoundingClientRect(), cx = r.left + r.width / 2, by = r.bottom;
+  const fromRight = cx > innerWidth / 2, flip = fromRight ? '' : 'scaleX(-1) ';
+  // the glass, in its own layer above the tray
+  const gw = document.createElement('div'); gw.className = 'waiterglass';
+  gw.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  const copy = gl.cloneNode(true); copy.classList.remove('slosh', 'drop');
+  copy.style.cssText += `;position:absolute;left:0;top:0;right:auto;bottom:auto;width:${r.width}px;height:${r.height}px;--clk:${gl.style.getPropertyValue('--clk') || g.style.getPropertyValue('--clk') || '0ms'}`;
+  gw.appendChild(copy); document.body.appendChild(gw);
+  S.waiterOn = true; gl.style.visibility = 'hidden';   // (and redraws leave it out while the waiter has it)
+  // the tray: its surface (drawn at x 48, y 41) comes to rest just under the base of the glass
+  const el = document.createElement('div'); el.className = 'waiter';
+  el.style.left = (cx - 48) + 'px'; el.style.top = (by - 41) + 'px';
+  el.innerHTML = `<svg viewBox="0 0 560 120" aria-hidden="true">
+    <defs><linearGradient id="wtray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#a9b1ba"/><stop offset="1" stop-color="#5d656e"/></linearGradient>
+      <linearGradient id="wsl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0c0c10"/></linearGradient></defs>
+    <path d="M96 74 C130 70 150 64 190 66 L560 66 L560 104 L200 104 C160 104 130 98 98 96 Z" fill="url(#wsl)"/>
+    <rect x="178" y="63" width="22" height="44" rx="5" fill="#f3f1ea"/><rect x="184" y="63" width="3" height="44" fill="#cfccc2"/>
+    <path d="M70 52 C70 46 78 44 96 46 L170 56 C182 58 184 70 178 78 L150 96 C140 102 120 102 104 96 L80 82 C70 76 68 62 70 52 Z" fill="#fbfaf6" stroke="#d9d5cb" stroke-width="1.5"/>
+    <ellipse cx="48" cy="44" rx="48" ry="7" fill="url(#wtray)"/><ellipse cx="48" cy="41" rx="46" ry="4.5" fill="#e9edf1"/>
+    <path d="M2 44 Q48 54 94 44" fill="none" stroke="#4b525a" stroke-width="1.2"/></svg>`;
+  document.body.appendChild(el);
+  const dist = (fromRight ? innerWidth - cx : cx) + 80;
+  // one smooth motion for the tray: in, a pause as it takes the weight, a gentle lift, then away
+  const T = 2100, frames = [
+    {transform: `${flip}translate(${dist}px,0)`, offset: 0, easing: 'cubic-bezier(.2,.8,.3,1)'},
+    {transform: `${flip}translate(0,0)`, offset: .36, easing: 'ease-in-out'},
+    {transform: `${flip}translate(0,0)`, offset: .44, easing: 'ease-out'},
+    {transform: `${flip}translate(0,-6px)`, offset: .56, easing: 'cubic-bezier(.5,0,.8,.4)'},
+    {transform: `${flip}translate(${dist + 60}px,-10px)`, offset: 1}];
+  el.animate(frames, {duration: T, fill: 'forwards'});
+  // the glass stays put until the tray is under it, then rides on it
+  const sx = fromRight ? 1 : -1;
+  const ga = gw.animate([
+    {transform: 'translate(0,0)', offset: 0},
+    {transform: 'translate(0,0)', offset: .44, easing: 'ease-out'},
+    {transform: 'translate(0,-6px)', offset: .56, easing: 'cubic-bezier(.5,0,.8,.4)'},
+    {transform: `translate(${sx * (dist + 60)}px,-10px)`, offset: 1}], {duration: T, fill: 'forwards'});
+  setTimeout(() => sfx('clink'), T * .4);
+  ga.finished.then(() => { el.remove(); gw.remove(); done(); });
+}
+// Switching the whisky on mid-game: the empty glass drops in from the top of the screen,
+// slams onto the rail, and then a stream pours in from above to fill it.
+function glassDrop() {
+  S.whiskyNew = false;
+  if (S.screen !== 'game' || !+settings().whisky) return;
+  S.sipLv = 0; S.fullAt = 0;
+  if (reduceMotion()) { S.sipLv = 1; glassRefresh(); return; }
+  S.iceOut = true; S.iceLanded = 0;   // it arrives empty, without its ice
+  S.dropAt = performance.now(); glassRefresh();
+  setTimeout(() => {   // the landing
+    sfx('thunk'); sfx('clink');
+    const gl = g.querySelector('.glass');
+    if (gl) for (let k = 0; k < 6; k++) {
+      const d = document.createElement('i'); d.className = 'gdust';
+      d.style.left = (gl.offsetLeft + gl.offsetWidth / 2 + (k - 2.5) * 4) + 'px'; d.style.top = (gl.offsetTop + gl.offsetHeight - 4) + 'px';
+      d.style.setProperty('--x', (k - 2.5) * 9 + 'px');
+      gl.parentNode.appendChild(d); setTimeout(() => d.remove(), 600);
+    }
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+  }, 560);
+  // once it's landed: two ice cubes drop in from above, then it's filled
+  setTimeout(() => { S.dropAt = 0; iceDrop(() => pourFx()); }, 950);   // (after the glass has finished bouncing)
+}
 // The burn card: flicked off the deck and away from the table. It catches fire as it flies,
 // trails flame and embers, burns away from one corner, and is gone before it leaves the screen.
+// the burn card goes first: the street's cards wait until it has flicked off the table and is burning up in the air
+const BURN_LEAD = 700;
+const burnLead = () => (S.anim && S.anim.burn && !reduceMotion() ? BURN_LEAD : 0);
 function burnFly() {
   const deck = g.querySelector('.sdeck:not(.tdeck)') || g.querySelector('.sdeck');
   if (!deck) return;
@@ -4256,50 +4471,116 @@ function burnFly() {
   a.finished.then(() => { clearInterval(trail); el.remove(); });
 }
 // Too much, too fast: the whole screen blurs and sways for 10 seconds
+// It lasts one hand: you sober up when the next hand after this one finishes.
 function drunkFx() {
+  if (S.screen !== 'game') return;
   const de = document.documentElement;
-  de.classList.remove('drunk'); void de.offsetWidth; de.classList.add('drunk');
-  sfx('hic'); setTimeout(() => sfx('hic'), 4200);
-  clearTimeout(S.drunkT); S.drunkT = setTimeout(() => de.classList.remove('drunk'), 10050);
+  de.classList.remove('drunk', 'sober'); void de.offsetWidth; de.classList.add('drunk');
+  S.drunkUntil = S.hand + 1;
+  sfx('hic');
+  clearInterval(S.hicT); S.hicT = setInterval(() => { if (de.classList.contains('drunk') && !de.classList.contains('sober')) sfx('hic'); }, 7000 + Math.random() * 3000);
+}
+function soberUp(now) {
+  const de = document.documentElement;
+  clearInterval(S.hicT); S.drunkUntil = 0;
+  if (!de.classList.contains('drunk')) return;
+  if (now || reduceMotion()) { de.classList.remove('drunk', 'sober'); return; }
+  de.classList.add('sober');
+  clearTimeout(S.drunkT); S.drunkT = setTimeout(() => de.classList.remove('drunk', 'sober'), 2250);
 }
 // Topping up: a stream of whiskey pours down from the top of the screen and the glass fills
+// the bottle that pours it: an original, unbranded whisky bottle with a steel pour spout
+function bottleSvg() {
+  return `<svg viewBox="0 0 60 160" aria-hidden="true"><defs>
+    <linearGradient id="wbG" x1="0" x2="1"><stop offset="0" stop-color="#3a1803"/><stop offset=".3" stop-color="#9a5212"/><stop offset=".55" stop-color="#c8741f"/><stop offset="1" stop-color="#4a2006"/></linearGradient>
+    <linearGradient id="wbS" x1="0" x2="1"><stop offset="0" stop-color="#7d868c"/><stop offset=".45" stop-color="#f2f5f7"/><stop offset="1" stop-color="#6b7378"/></linearGradient></defs>
+    <path d="M27.6 0 L32.4 0 L33.6 17 L26.4 17 Z" fill="url(#wbS)"/>
+    <rect x="22.5" y="16" width="15" height="9" rx="2.5" fill="#2a2a2a"/><rect x="22.5" y="16" width="15" height="2.5" rx="1.2" fill="#555"/>
+    <path d="M24.5 25 L35.5 25 L35.5 52 Q36 63 50 70 Q53 72 53 77 L53 152 Q53 158 47 158 L13 158 Q7 158 7 152 L7 77 Q7 72 10 70 Q24 63 24.5 52 Z" fill="url(#wbG)" stroke="rgba(255,220,170,.35)" stroke-width="1"/>
+    <path d="M12 80 L12 150" stroke="rgba(255,240,215,.45)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 28 L27 50" stroke="rgba(255,240,215,.35)" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="11" y="92" width="38" height="40" rx="2" fill="#efe2c2"/><rect x="13" y="94" width="34" height="36" rx="1.5" fill="none" stroke="#8a5a1c" stroke-width=".8"/>
+    <text x="30" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="7.4" font-weight="700" fill="#5a2c08" letter-spacing=".6">WHISKY</text>
+    <path d="M18 112 L42 112" stroke="#8a5a1c" stroke-width=".7"/>
+    <text x="30" y="121" text-anchor="middle" font-family="Georgia,serif" font-size="4.6" fill="#5a2c08">HOLD'EM</text>
+    <text x="30" y="127" text-anchor="middle" font-family="Georgia,serif" font-size="3.6" fill="#7a4a14" letter-spacing=".4">RESERVE</text>
+    <rect x="22" y="58" width="16" height="6" rx="1" fill="#efe2c2" opacity=".85"/></svg>`;
+}
 function pourFx() {
   const gl = g.querySelector('.glass');
   S.sipLv = 1;
-  if (!gl || reduceMotion()) { sfx('pour'); render(); return; }
-  if (document.querySelector('.pour')) return;
-  const r = gl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .18;
-  const st = document.createElement('i'); st.className = 'pour in';
-  st.style.left = x + 'px'; st.style.height = y + 'px';
-  document.body.appendChild(st);
-  sfx('pour');
-  setTimeout(() => { gl.style.setProperty('--lv', '1'); }, 300);   // the drink rises as it pours
-  const splash = setInterval(() => {
-    for (let k = 0; k < 2; k++) {
-      const d = document.createElement('i'); d.className = 'psplash';
-      d.style.left = x + 'px'; d.style.top = y + 'px';
-      d.style.setProperty('--x', Math.round((Math.random() - .5) * 22) + 'px'); d.style.setProperty('--y', -Math.round(4 + Math.random() * 10) + 'px');
-      document.body.appendChild(d); setTimeout(() => d.remove(), 520);
-    }
-  }, 90);
-  // the pour stops: the stream thins, and its tail falls down into the glass, speeding up as it drops
+  if (!gl || reduceMotion()) { sfx('pour'); glassRefresh(); return; }
+  if (document.querySelector('.pour, .wbottle')) return;
+  const LEAD = 420;   // the bottle comes in and tips over before the whisky starts to flow
+  S.fillAt = performance.now() + LEAD + 300; glassRefresh();   // (it holds empty until the pour reaches it, even if the table redraws)
+  // where the stream meets the glass, worked out in the page's own space so it lines up even while you're swaying drunk
+  // it lands on the whisky's surface: right down on the bottom of the empty glass at first, rising with the drink as it fills
+  const aim = () => {
+    const gg = (g.querySelector('.glass') || gl), r = gg.getBoundingClientRect(), lq = gg.querySelector('.liq');
+    const P = bodyPt(r.left + r.width / 2, r.bottom - (gg.clientTop || 1));
+    return {x: P.x, y: P.y - (lq ? lq.offsetHeight : 0)};
+  };
+  let {x, y} = aim();
+  // the bottle, near the top of the screen, tipped over the glass with its spout pointing down
+  const BH = Math.round(clamp(innerHeight * .2, 120, 200)), BW = Math.round(BH * 60 / 160);
+  const sy = Math.round(Math.max(BH * .95, innerHeight * .16));   // where the spout is (the whisky runs from here)
+  const bt = document.createElement('div'); bt.className = 'wbottle';
+  bt.style.cssText = `left:${x}px;top:${sy}px;width:${BW}px;height:${BH}px;margin-left:${-BW / 2}px`;
+  bt.innerHTML = bottleSvg();
+  document.body.appendChild(bt);
+  const T = LEAD + 1450 + 650, at = ms => ms / T;
+  bt.animate([
+    {transform: 'translate(-150px,-280px) rotate(95deg)', opacity: 0, offset: 0},
+    {transform: 'translate(0,0) rotate(156deg)', opacity: 1, offset: at(LEAD)},
+    {transform: 'translate(0,0) rotate(150deg)', offset: at(LEAD + 300)},
+    {transform: 'translate(0,0) rotate(152deg)', offset: at(LEAD + 900)},
+    {transform: 'translate(0,0) rotate(149deg)', offset: at(LEAD + 1450)},
+    {transform: 'translate(-12px,-10px) rotate(118deg)', opacity: 1, offset: at(LEAD + 1800)},
+    {transform: 'translate(-150px,-280px) rotate(95deg)', opacity: 0, offset: 1}
+  ].map(k => ({easing: 'ease-in-out', ...k})), {duration: T, fill: 'both'}).finished.then(() => bt.remove());   // (eased between each pose, not over the whole run)
+  sfx('clink');   // a soft clink as the bottle arrives
+  let st = null, following = true;
+  // keep the bottle and the stream over the glass the whole time, in case the table redraws or the glass is still settling
+  const follow = () => {
+    if (!following || !bt.isConnected) return;
+    ({x, y} = aim()); bt.style.left = x + 'px';
+    if (st) { st.style.left = x + 'px'; st.style.height = Math.max(0, y - sy) + 'px'; }
+    requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
   setTimeout(() => {
-    st.getAnimations().forEach(a => a.cancel()); st.classList.remove('in');
-    const fall = st.animate([
-      {top: '0px', height: y + 'px', width: '5px', marginLeft: '-2.5px'},
-      {top: y * .35 + 'px', height: y * .65 + 'px', width: '3px', marginLeft: '-1.5px', offset: .4},
-      {top: y + 'px', height: '0px', width: '2px', marginLeft: '-1px'}
-    ], {duration: 650, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'forwards'});
-    // a few last drops follow it down
-    for (let k = 0; k < 3; k++) {
-      const d = document.createElement('i'); d.className = 'pdrop'; d.style.left = x + 'px';
-      document.body.appendChild(d);
-      d.animate([{transform: 'translateY(0)', opacity: 1}, {transform: `translateY(${y}px)`, opacity: 1}], {duration: 620, delay: 250 + k * 140, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'both'})
-        .finished.then(() => { d.remove(); const sp = document.createElement('i'); sp.className = 'psplash'; sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.setProperty('--x', (k - 1) * 6 + 'px'); sp.style.setProperty('--y', '-6px'); document.body.appendChild(sp); setTimeout(() => sp.remove(), 520); });
-    }
-    fall.finished.then(() => { clearInterval(splash); st.remove(); });
-  }, 1450);
-  setTimeout(() => { sfx('clink'); if (S.screen === 'game') render(); }, 2600);
+    st = document.createElement('i'); st.className = 'pour in';
+    st.style.left = x + 'px'; st.style.top = sy + 'px'; st.style.height = Math.max(0, y - sy) + 'px';
+    document.body.appendChild(st);
+    sfx('pour');
+    const splash = setInterval(() => {
+      for (let k = 0; k < 2; k++) {
+        const d = document.createElement('i'); d.className = 'psplash';
+        d.style.left = x + 'px'; d.style.top = y + 'px';
+        d.style.setProperty('--x', Math.round((Math.random() - .5) * 22) + 'px'); d.style.setProperty('--y', -Math.round(4 + Math.random() * 10) + 'px');
+        document.body.appendChild(d); setTimeout(() => d.remove(), 520);
+      }
+    }, 90);
+    // the bottle tips back: the stream thins, and its tail falls down into the glass, speeding up as it drops
+    setTimeout(() => {
+      st.getAnimations().forEach(a => a.cancel()); st.classList.remove('in');
+      const L = Math.max(0, y - sy);
+      const fall = st.animate([
+        {top: sy + 'px', height: L + 'px', width: '5px', marginLeft: '-2.5px'},
+        {top: sy + L * .35 + 'px', height: L * .65 + 'px', width: '3px', marginLeft: '-1.5px', offset: .4},
+        {top: y + 'px', height: '0px', width: '2px', marginLeft: '-1px'}
+      ], {duration: 650, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'forwards'});
+      // a few last drops follow it down
+      for (let k = 0; k < 3; k++) {
+        const d = document.createElement('i'); d.className = 'pdrop'; d.style.left = x + 'px'; d.style.top = sy + 'px';
+        document.body.appendChild(d);
+        d.animate([{transform: 'translateY(0)', opacity: 1}, {transform: `translateY(${L}px)`, opacity: 1}], {duration: 620, delay: 250 + k * 140, easing: 'cubic-bezier(.55,0,.9,.6)', fill: 'both'})
+          .finished.then(() => { d.remove(); const sp = document.createElement('i'); sp.className = 'psplash'; sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.setProperty('--x', (k - 1) * 6 + 'px'); sp.style.setProperty('--y', '-6px'); document.body.appendChild(sp); setTimeout(() => sp.remove(), 520); });
+      }
+      fall.finished.then(() => { clearInterval(splash); st.remove(); });
+    }, 1450);
+    setTimeout(() => { following = false; sfx('clink'); glassRefresh(); }, 2600);
+  }, LEAD);
 }
 // 1 rolling digits: rewrite a number so each digit that changed rolls up into place
 function odoSet(el, txt) {
@@ -4332,28 +4613,42 @@ function wtraceH(p) {
 function drinkFx() {
   if (document.querySelector('.drink')) return;
   const lv = S.sipLv ?? 1;
-  if (lv <= 0.05) { pourFx(); return; }   // empty: a stream of whiskey pours in from above
+  if (lv <= 0.05) {   // empty: a stream of whiskey pours in from above (with fresh ice first if the old ice has melted)
+    if (iceLeft() <= 0 && !reduceMotion() && g.querySelector('.glass')) { S.iceOut = true; S.iceLanded = 0; glassRefresh(); iceDrop(() => pourFx()); }
+    else { if (iceLeft() <= 0) S.iceAt = performance.now(); pourFx(); }
+    return;
+  }
   const after = Math.max(0, lv - 0.25);
   // finish a full glass inside 20 seconds and it goes to your head
   if (lv >= 0.99) S.fullAt = performance.now();
   const drunk = after <= 0.05 && S.fullAt && performance.now() - S.fullAt <= 20000;
-  if (reduceMotion()) { S.sipLv = after; sfx('sip'); render(); return; }
+  if (reduceMotion()) { S.sipLv = after; sfx('sip'); glassRefresh(); return; }
   if (drunk) setTimeout(drunkFx, 3300);
-  const top0 = 236 - 190 * lv, top1 = 236 - 190 * after;
+  // a short, heavy rocks glass: near-straight walls, a thick solid base, and the drink sitting in the bottom half
+  // (the inside runs from the rim at 40 down to the floor at 196; the level matches the glass on the rail)
+  const FLOOR = 196, lvY = v => FLOOR - 82 * v;
+  const top0 = lvY(lv), top1 = after <= 0.05 ? FLOOR + 10 : lvY(after);   // the last sip leaves it bone dry
+  // the ice is whatever is in the glass on the rail: the same cubes, melted down by the same amount
+  const rg = g.querySelector('.glass'), melt = iceLeft();
+  const cubeOn = n => melt > 0 && !(rg && rg.classList.contains('noice-' + n));
+  const sz = Math.max(0.05, 0.3 + 0.7 * melt), cubeOp = (0.4 + 0.6 * melt).toFixed(2);
+  const cube = (n, cx, w, rot) => cubeOn(n) ? `<g class="cb ${n}" style="transform-box:fill-box;transform-origin:center;scale:${sz.toFixed(2)}"><rect x="${cx - w / 2}" y="${top0 - w * .55}" width="${w}" height="${w * .9}" rx="${w * .17}" fill="rgba(235,248,255,.42)" stroke="rgba(255,255,255,.8)" stroke-width="2" transform="rotate(${rot} ${cx} ${top0})"/><path d="M${cx - w * .32} ${top0 - w * .4} L${cx + w * .1} ${top0 - w * .4}" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" transform="rotate(${rot} ${cx} ${top0})"/></g>` : '';
   const el = document.createElement('div'); el.className = 'drink'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="dk"></div><div class="dg"><svg viewBox="0 0 220 260">
-    <defs><clipPath id="dclip"><path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z"/></clipPath>
+    <defs><clipPath id="dclip"><path d="M24 40 L196 40 L192 ${FLOOR} Q110 ${FLOOR + 6} 28 ${FLOOR} Z"/></clipPath>
       <linearGradient id="dliq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e89a3a"/><stop offset="1" stop-color="#8a420c"/></linearGradient>
-      <linearGradient id="dgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs>
-    <path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z" fill="rgba(210,225,235,.10)"/>
+      <linearGradient id="dgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="dbase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf4" stop-opacity=".5"/><stop offset="1" stop-color="#b9ccd8" stop-opacity=".28"/></linearGradient></defs>
+    <path d="M14 40 L206 40 L200 236 Q110 248 20 236 Z" fill="rgba(210,225,235,.08)"/>
     <g clip-path="url(#dclip)"><g class="lq"><rect x="-40" y="${top0}" width="300" height="300" fill="url(#dliq)" opacity=".9"/>
-      <ellipse cx="110" cy="${top0}" rx="150" ry="9" fill="#f6bd62" opacity=".9"/>
-      <g class="ic"><rect x="58" y="${top0 - 26}" width="52" height="46" rx="9" fill="rgba(235,248,255,.5)" stroke="rgba(255,255,255,.85)" stroke-width="2" transform="rotate(-14 84 ${top0})"/>
-      <rect x="112" y="${top0 - 18}" width="44" height="40" rx="8" fill="rgba(235,248,255,.42)" stroke="rgba(255,255,255,.8)" stroke-width="2" transform="rotate(10 134 ${top0})"/></g></g></g>
-    <path d="M24 14 L196 14 L182 236 Q110 250 38 236 Z" fill="url(#dgl)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
-    <path d="M38 236 Q110 250 182 236 L180 252 Q110 266 40 252 Z" fill="rgba(220,235,245,.35)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
-    <ellipse cx="110" cy="14" rx="86" ry="8" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3"/>
-    <path d="M40 30 L52 220" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"/></svg></div>`;
+      <ellipse cx="110" cy="${top0}" rx="150" ry="7" fill="#f6bd62" opacity=".9"/></g>
+      <g class="ic" style="opacity:${cubeOp}">${cube('a', 80, 50, -9)}${cube('b', 138, 44, 11)}</g></g>
+    <path d="M14 40 L206 40 L200 236 Q110 248 20 236 Z" fill="url(#dgl)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+    <path d="M28 ${FLOOR} Q110 ${FLOOR + 6} 192 ${FLOOR} L200 236 Q110 248 20 236 Z" fill="url(#dbase)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+    <path d="M46 ${FLOOR + 10} L44 234 M78 ${FLOOR + 12} L77 238 M110 ${FLOOR + 12} L110 240 M142 ${FLOOR + 12} L143 238 M174 ${FLOOR + 10} L176 234" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="110" cy="40" rx="96" ry="8" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"/>
+    <path d="M30 54 L34 226" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M190 58 L187 220" stroke="rgba(255,255,255,.18)" stroke-width="4" stroke-linecap="round"/></svg></div>`;
   document.body.appendChild(el);
   const dg = el.querySelector('.dg'), lq = el.querySelector('.lq'), ic = el.querySelector('.ic'), dk = el.querySelector('.dk');
   const T = 3400, o = (k, t) => Object.assign(k, {offset: t});
@@ -4371,16 +4666,20 @@ function drinkFx() {
   // the drink runs toward the rim as the glass tips up, then settles lower
   lq.animate([
     o({transform: 'translateY(0) rotate(0)'}, 0), o({transform: 'translateY(-2%) rotate(-4deg)'}, .2),
-    o({transform: `translateY(${-(top0 - 20) * .5}px) rotate(4deg)`}, .36), o({transform: `translateY(${-(top0 - 6) * .95}px) rotate(-3deg)`}, .5),
-    o({transform: `translateY(${-(top0 - 6) * .95}px) rotate(2deg)`}, .6),
+    o({transform: `translateY(${-(top0 - 46) * .5}px) rotate(4deg)`}, .36), o({transform: `translateY(${-(top0 - 40) * .95}px) rotate(-3deg)`}, .5),
+    o({transform: `translateY(${-(top0 - 40) * .95}px) rotate(2deg)`}, .6),
     o({transform: `translateY(${top1 - top0}px) rotate(3deg)`}, .78), o({transform: `translateY(${top1 - top0}px) rotate(0)`}, 1)
   ], {duration: T, easing: 'ease-in-out', fill: 'both'});
-  ic.animate([o({transform: 'translate(0,0)'}, 0), o({transform: 'translate(6px,-4px) rotate(4deg)'}, .3), o({transform: 'translate(-10px,-26px) rotate(-8deg)'}, .58), o({transform: 'translate(4px,4px)'}, .8), o({transform: 'translate(0,0)'}, 1)],
+  // the ice floats on the drink and slides with it; drained dry, it comes to rest on the bottom of the glass
+  const iceEnd = Math.min(top1, FLOOR - 22) - top0, iceHi = -(top0 - 52) * .9;
+  ic.animate([o({transform: 'translate(0,0)'}, 0), o({transform: 'translate(6px,-4px) rotate(4deg)'}, .2), o({transform: `translate(-6px,${iceHi * .5}px) rotate(4deg)`}, .36),
+    o({transform: `translate(-10px,${iceHi}px) rotate(-8deg)`}, .5), o({transform: `translate(-8px,${iceHi}px) rotate(-5deg)`}, .6),
+    o({transform: `translate(4px,${iceEnd}px) rotate(3deg)`}, .78), o({transform: `translate(0,${iceEnd}px)`}, 1)],
     {duration: T, easing: 'ease-in-out', fill: 'both'});
   dk.animate([o({opacity: 0}, 0), o({opacity: 0}, .38), o({opacity: 1}, .5), o({opacity: .9}, .62), o({opacity: 0}, .74), o({opacity: 0}, 1)], {duration: T, fill: 'both'});
   setTimeout(() => sfx('clink'), 450);
   setTimeout(() => sfx('sip'), 1500);
-  setTimeout(() => { S.sipLv = after; if (S.screen === 'game') render(); }, 2500);
+  setTimeout(() => { S.drainFrom = lv; S.drainAt = performance.now(); S.sipLv = after; glassRefresh(); }, 2500);   // (the level eases down, and the ice settles)
   setTimeout(() => sfx('clink'), 2900);
   setTimeout(() => el.remove(), T + 50);
 }
@@ -5064,7 +5363,7 @@ function centerH(w) {
   const gap = dealGap(), nb = S.board.length;
   const slots = [0, 1, 2, 3, 4].map(i => {
     if (S.board[i]) {
-      const h = cardH(S.board[i], true, w, i >= from ? (reduceMotion() ? true : (i - from) * gap + DEAL_FLY + 80) : false, true);
+      const h = cardH(S.board[i], true, w, i >= from ? (reduceMotion() ? true : (i - from) * gap + DEAL_FLY + 80 + burnLead()) : false, true);
       if (S.drama && i === 4 && i >= from && !reduceMotion())   // the river, revealed slowly
         return `<div class="rvr" style="--w:${w}px"><div class="rvf"><div class="card back" style="--w:${w}px"></div>${cardH(S.board[i], true, w, false, true)}</div><i class="rvb"></i></div>`;
       return h;
@@ -5215,11 +5514,17 @@ function replayH() {
   const names = ['Pre-flop', 'Flop', 'Turn', 'River'];
   const hc = h => h.map(c => `<span class="${c.s === 1 || c.s === 2 ? 'r' : ''}">${lab(c.r)}${SUIT[c.s]}</span>`).join(' ');
   const winners = S.result ? S.result.winners : new Set();
-  return `<div class="replay"><div class="rh"><b>Chances to win</b><button data-act="replaytoggle">Hide</button></div>` +
-    `<table><thead><tr><th>Player</th>${r.cols.map(c => `<th>${names[c.st] || ''}</th>`).join('')}</tr></thead><tbody>` +
-    r.rows.map(row => `<tr class="${winners.has(row.id) ? 'win' : ''}"><td>${esc(row.name)}<span class="hc">${hc(row.hole)}</span></td>` +
-      row.vals.map(v => v == null ? '<td class="out">—</td>' : `<td>${Math.round(v * 100)}%</td>`).join('') + '</tr>').join('') +
-    `</tbody></table></div>`;
+  // after a rabbit hunt, extra columns for the cards that would have come
+  if (S.rabbit && r.rabHand !== S.hand) { r.rab = rabbitCols(); r.rabHand = S.hand; }
+  const rab = S.rabbit && r.rabHand === S.hand ? r.rab : [];
+  const rw = rab.length ? r.rows.map(row => ({...row, rv: rab.map(c => c.m[row.id])})) : r.rows;
+  const best = rab.length ? Math.max(...rw.map(row => row.rv[row.rv.length - 1] ?? -1)) : -1;
+  return `<div class="replay${rab.length ? ' hasrab' : ''}"><div class="rh"><b>Chances to win</b><button data-act="replaytoggle">Hide</button></div>` +
+    `<table><thead><tr><th>Player</th>${r.cols.map(c => `<th>${names[c.st] || ''}</th>`).join('')}${rab.map((c, k) => `<th class="rab${k === 0 ? ' first' : ''}" title="Rabbit hunt">${names[c.st]}<small>if all stayed</small></th>`).join('')}</tr></thead><tbody>` +
+    rw.map(row => `<tr class="${winners.has(row.id) ? 'win' : ''}"><td>${esc(row.name)}<span class="hc">${hc(row.hole)}</span></td>` +
+      row.vals.map(v => v == null ? '<td class="out">—</td>' : `<td>${Math.round(v * 100)}%</td>`).join('') +
+      (row.rv || []).map((v, k) => `<td class="rab${k === 0 ? ' first' : ''}${k === row.rv.length - 1 && v === best && v > 0 ? ' rwin' : ''}" style="--rk:${k}">${v == null ? '—' : Math.round(v * 100) + '%'}</td>`).join('') + '</tr>').join('') +
+    `</tbody></table>${rab.length ? `<p class="rabnote">The columns after the dashed line use the rabbit hunt cards: everyone’s chances on each street if nobody had folded, worked out from the cards they really held.</p>` : ''}</div>`;
 }
 
 function humanDesc() {
@@ -5644,7 +5949,7 @@ function dealFlights(anim) {
   if (anim.from != null && anim.from < S.board.length) {
     for (let i = anim.from; i < S.board.length; i++) {
       const t = g.querySelector(`.board > :nth-child(${i + 1})`);
-      if (t) jobs.push([t, (i - anim.from) * dealGap() + 80]);
+      if (t) jobs.push([t, (i - anim.from) * dealGap() + 80 + burnLead()]);
     }
   }
   if (!jobs.length) return;
@@ -5671,7 +5976,7 @@ function dealFlights(anim) {
     const fly = c.animate([
       {transform: `translate(${fx}px,${fy}px) scale(${s0.toFixed(3)}) rotate(-25deg)`, opacity: 1},
       {transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1}
-    ], {duration: DEAL_FLY, delay: delayMs, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both'});
+    ], {duration: DEAL_FLY, delay: delayMs, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'});   // (unseen until its turn, so nothing waits on the deck while the burn card goes)
     fly.onfinish = () => c.animate([{opacity: 1}, {opacity: 0}], {duration: 120, fill: 'forwards'}).onfinish = () => c.remove();
     setTimeout(() => sfx('deal', 1), delayMs);
   }
@@ -5810,8 +6115,16 @@ function flipPlay(cap) {
     a.currentTime = el;
   }
 }
+// Leaving the table: clear away anything still running on top of the screen,
+// like the news banner, camera flashes and the room's fireworks, lanterns, rain or burn card.
+function clearTableExtras() {
+  document.querySelectorAll('#news, .camflash, .bolt, .rain, .vfw, .skylant, .bubbles, .cork, .pour, .pdrop, .psplash, .drink, .burnfly, .bember, .bflame, .bash, #qts').forEach(e => e.remove());
+  soberUp(true); clearTimeout(S.drunkT); S.whiskyNew = false; S.whiskyGone = false; S.waiterOn = false; S.iceOut = false; document.querySelectorAll('.icecube, .waiterglass, .wbottle, .pour, .pdrop').forEach(e => e.remove()); document.querySelectorAll('.waiter').forEach(e => e.remove());
+  clearTimeout(S.newsT); S.newsT = 0;
+}
 function render() {
   const same = lastScreen === S.screen;
+  if (S.screen !== 'game' && lastScreen === 'game') clearTableExtras();
   lastScreen = S.screen;
   const prevLeader = S.leader, oc = same && S.screen === 'game' ? g.querySelector('.crown') : null;
   const crect = oc ? oc.getBoundingClientRect() : null;
@@ -6460,6 +6773,35 @@ function cashOut(done) {
   setTimeout(finish, 1700);
 }
 // Each redraw: blind chips glide, computer players peek, depth of field, the jackpot lights, streak flame, shiver.
+// 17 the whisky glass on the rail. Built on its own so the whisky's animations can redraw just the glass
+// (glassRefresh) and never the whole table, which would restart the other animations around the board.
+function glassEl(now) {
+  if (!(((+settings().whisky && !S.whiskyNew) || S.whiskyGone) && !S.waiterOn)) return null;   // switched off: it stays until the waiter takes it
+  const gl = document.createElement('button');   // tap it to take a sip
+  const sl = S.slamAt ? now - S.slamAt : 1e9;
+  const ge = S.dropAt ? now - S.dropAt : 1e9;
+  gl.className = 'glass' + (sl < 1600 ? ' slosh' : '') + (ge < 900 ? ' drop' : '') + (S.iceOut ? ((S.iceLanded || 0) < 1 ? ' noice-a' : '') + ((S.iceLanded || 0) < 2 ? ' noice-b' : '') : '') + ((S.sipLv ?? 1) <= 0.05 ? ' empty' : ''); gl.dataset.act = 'sip';
+  const fe = S.fillAt ? now - S.fillAt : 1e9, de = S.drainAt ? now - S.drainAt : 1e9;
+  if (fe < 1300 && ge >= 900) { gl.classList.add('filling'); gl.style.setProperty('--fd', -Math.round(fe) + 'ms'); }   // (a positive delay holds it empty until the pour reaches it)
+  else if (de < 950 && ge >= 900) { gl.classList.add('draining'); gl.style.setProperty('--fd', -Math.round(de) + 'ms'); gl.style.setProperty('--lv0', (S.drainFrom ?? .25).toFixed(2)); gl.style.setProperty('--lv1', (S.sipLv ?? 0).toFixed(2)); }
+  if (ge < 900) gl.style.setProperty('--gd', -Math.round(ge) + 'ms');
+  gl.setAttribute('aria-label', (S.sipLv ?? 1) > 0.05 ? 'Your whisky: take a sip' : 'Your whisky glass is empty: top it up');
+  gl.style.setProperty('--lv', (S.sipLv ?? 1).toFixed(2));
+  if (S.iceAt == null) S.iceAt = now;   // the ice starts melting when the glass first appears
+  gl.style.setProperty('--im', -Math.round(Math.min(60000, now - S.iceAt)) + 'ms');
+  gl.style.setProperty('--gw', Math.round(clamp(innerWidth / 26, 18, 30)) + 'px'); gl.style.setProperty('--sl', -Math.round(sl) + 'ms');
+  gl.innerHTML = '<i class="liq"></i><i class="ice a"></i><i class="ice b"></i>';   // two cubes, drifting about in the drink
+  gl.style.setProperty('--clk', -Math.round(now) + 'ms');   // (its own clock, so its drifting carries on in step when it's swapped in on its own)
+  return gl;
+}
+function glassRefresh() {
+  if (S.screen !== 'game') return;
+  const tw = g.querySelector('.tw'); if (!tw) return;
+  const old = tw.querySelector(':scope > .glass'), gl = glassEl(performance.now());
+  if (old && gl) old.replaceWith(gl);
+  else if (old) old.remove();
+  else if (gl) { const ne = tw.querySelector(':scope > .neon'); ne ? ne.before(gl) : tw.prepend(gl); }
+}
 function lifeTail() {
   const now = performance.now();
   // 1 the Small blind and Big blind chips glide to their new seats
@@ -6488,22 +6830,18 @@ function lifeTail() {
   if (tw && S.riverAt && S.riverHand === S.hand && now - S.riverAt < 5200 && !S.replaying && !reduceMotion()) { tw.classList.add('rpush'); tw.style.setProperty('--rpd', -Math.round(now - S.riverAt) + 'ms'); }
   // 26 a neon sign in the room behind the table (it can be switched off in Settings)
   if (tw && S.screen === 'game' && !reduceMotion()) {
-    const ne = document.createElement('div'); ne.className = 'neon'; ne.setAttribute('aria-hidden', 'true');
+    const ne = document.createElement('button'); ne.className = 'neon';   // tap the sign to order a whisky, or send it back
+    ne.dataset.act = 'neonwhisky';
+    ne.setAttribute('aria-label', +settings().whisky ? 'Neon sign: send your whisky back' : 'Neon sign: order a whisky');
     if (!+settings().neon) ne.hidden = true;
     ne.innerHTML = "<i class='moth'></i><i class='nwire a'></i><i class='nwire b'></i><span class='nboard'><span class='ntube'>HOLD<i>'</i>E<b>M</b></span><span class='nsub'>♠ POKER ♠</span></span>";
     ne.style.setProperty('--nf', Math.round(clamp(innerWidth / 36, 11, 16)) + 'px');   // small, so it stays in the background
     ne.style.setProperty('--nd', -Math.round(now % 9000) + 'ms');
     if (S.buzzAt && now - S.buzzAt < 2000) { ne.classList.add('buzz'); ne.style.setProperty('--bz', -Math.round(now - S.buzzAt) + 'ms'); }
     tw.prepend(ne);
-    // 17 a whiskey glass on the rail; it sloshes for a few moments after a shove
-    const gl = document.createElement('button');   // tap it to take a sip
-    const sl = S.slamAt ? now - S.slamAt : 1e9;
-    gl.className = 'glass' + (sl < 1600 ? ' slosh' : ''); gl.dataset.act = 'sip';
-    gl.setAttribute('aria-label', (S.sipLv ?? 1) > 0.05 ? 'Your whiskey: take a sip' : 'Your whiskey glass is empty: top it up');
-    gl.style.setProperty('--lv', (S.sipLv ?? 1).toFixed(2));
-    gl.style.setProperty('--gw', Math.round(clamp(innerWidth / 26, 18, 30)) + 'px'); gl.style.setProperty('--sl', -Math.round(sl) + 'ms');
-    gl.innerHTML = '<i class="liq"></i><i class="ice"></i>';
-    tw.prepend(gl);
+    // 17 a whiskey glass on the rail (switched on in Settings); it sloshes for a few moments after a shove.
+    // Just switched on? It stays hidden until you're back at the table, then drops in (glassDrop).
+    { const gl = glassEl(now); if (gl) tw.prepend(gl); }
     // 19 to 25 the themed room
     const am = ambH();
     if (am) tw.insertAdjacentHTML('afterbegin', am);
@@ -6720,7 +7058,7 @@ function handNews() {
   else if (before > 0 && profit >= before) line = `<em>DOUBLE UP</em>${who} ${you ? 'double' : 'doubles'} up to ${money(p.chips)}${nm ? ' with ' + esc(nm) : ''}`;
   else if (amt >= S.bb * 30) line = `<em>BIG POT</em>${who} ${you ? 'take' : 'takes'} ${money(amt)}${nm ? ' with ' + esc(nm) : ''}`;
   if (huge) camFlashes();
-  if (line) setTimeout(() => news(line), 1800);
+  if (line) { clearTimeout(S.newsT); S.newsT = setTimeout(() => { S.newsT = 0; news(line); }, 1800); }
 }
 // 9 Card bend and 10 flick to fold, on your face-up cards.
 document.addEventListener('pointerdown', e => {
@@ -7059,6 +7397,7 @@ function tableStageH(skipHuman) {
 const opt = (vals, cur, lbl) => vals.map(v => `<option value="${v}"${+cur === v ? ' selected' : ''}>${lbl ? lbl(v) : fmt(v)}</option>`).join('');
 // Settings row icons: simple line drawings, drawn in the table's accent colour.
 const SICONS = {
+  glass: '<path d="M6 4h12l-1.4 15.2a1.8 1.8 0 0 1-1.8 1.6H9.2a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M6.8 11h10.4"/><rect x="9.5" y="7" width="3.4" height="3.4" rx=".6" transform="rotate(-12 11.2 8.7)"/>',
   neon: '<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 14v-5l4 5V9M14 9h3M14 11.5h2.5M14 14h3M8 6l2-3M16 6l-2-3"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/>',
@@ -7190,6 +7529,7 @@ function renderModalNow() {
           item('bar', 'Stack race bar', tg('raceBar', st.raceBar, 'Stack race bar'), 'Everyone’s share of the chips, along the top.'),
           item('haze', 'Lamp haze', tg('haze', st.haze, 'Lamp haze'), 'A faint haze in the light above the table.'),
           item('neon', 'Neon sign', tg('neon', st.neon, 'Neon sign'), 'The glowing HOLD’EM sign on the wall behind the table.'),
+          item('glass', 'Whisky', tg('whisky', st.whisky, 'Whisky'), 'A glass on the rail by your seat. Tap it to take a sip; tap the empty glass to top it up.'),
           item('spark', 'Themed table animations', tg('roomFx', st.roomFx, 'Themed table animations'), roomOf(st) ? 'Snow, fireflies, lanterns and the like in the room around a themed table.' : 'Pick a themed table above to see these.')]),
       sound: () => card('Sound', [
           item('sound', 'Sound effects', tg('sound', st.sound, 'Sound effects')),
@@ -7332,6 +7672,7 @@ document.addEventListener('click', e => {
       S.rabbit = add;
       const me = S.players[S.vw];
       S.rabbitTxt = me && me.hole.length === 2 && S.handStart && S.handStart[S.vw] > 0 ? `You'd have made ${describe(evaluate(me.hole.concat(b)))}` : '';
+      if (S.replay && +settings().replay) { if (oddsBtnMode()) S.oddsP = true; else S.replayOpen = true; }   // show the chances with the new columns
       sfx('flip'); setTimeout(() => sfx('flip'), 230); setTimeout(() => sfx('flip'), 460);
       render();
       break;
@@ -7343,6 +7684,14 @@ document.addEventListener('click', e => {
     case 'confirm': perform(S.vw, {t: 'raise', to: S.raiseTo}); break;
     case 'pre': S.pre = S.pre === b.dataset.v ? null : b.dataset.v; S.preAmt = Math.max(0, Math.min(S.bet - me.rb, me.chips)); render(); break;
     case 'sip': drinkFx(); break;
+    case 'neonwhisky': {   // the neon sign: order a whisky, or have the waiter take it away
+      if (S.screen !== 'game' || S.whiskyNew || S.whiskyGone || S.waiterOn || S.dropAt || document.querySelector('.drink, .pour, .wbottle')) break;
+      b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
+      sfx('snap');
+      if (+settings().whisky) { setSetting('whisky', 0); S.whiskyGone = true; setTimeout(waiterFx, 150); }
+      else { setSetting('whisky', 1); S.whiskyNew = true; setTimeout(glassDrop, 150); }
+      break;
+    }
     case 'chpos': S.chartPos = b.dataset.v; renderModal(); break;
     case 'shsel': S.shSel = S.shSel === b.dataset.k ? null : b.dataset.k; renderModal(); break;
     case 'htab': S.helpTab = b.dataset.v; renderModal(); { const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0; } break;
@@ -7390,7 +7739,7 @@ document.addEventListener('click', e => {
       } else { S.modal = act; renderModal(); }
       break;
     case 'close': {
-      const back = () => { S.modal = null; renderModal(); if (S.wipeOld) { const w0 = S.wipeOld; S.wipeOld = null; if (S.screen === 'game') setTimeout(() => feltWipe(w0), 520); } };
+      const back = () => { S.modal = null; renderModal(); if (S.whiskyNew && S.screen === 'game') setTimeout(glassDrop, 380); else S.whiskyNew = false; if (S.whiskyGone && S.screen === 'game') setTimeout(waiterFx, 380); else S.whiskyGone = false; if (S.wipeOld) { const w0 = S.wipeOld; S.wipeOld = null; if (S.screen === 'game') setTimeout(() => feltWipe(w0), 520); } };
       if (S.modal === 'settings' && S.screen === 'game' && !reduceMotion()) {   // back to the game: the joker flips over the settings window
         const sh = modal.querySelector('.sheet');
         cardWipe(() => { back(); modal.classList.add('flipc'); }, true, sh && sh.getBoundingClientRect());
@@ -7398,7 +7747,12 @@ document.addEventListener('click', e => {
       else back();
       break;
     }
-    case 'set': S.tgJust = b.classList.contains('tgl') ? b.dataset.k : ''; setTimeout(() => { S.tgJust = ''; }, 300); setSetting(b.dataset.k, +b.dataset.v); if (b.dataset.k === 'fourColor') applyTheme(); if (b.dataset.k === 'music' || b.dataset.k === 'casino') syncMusic(); if (b.dataset.k === 'tutorial') S.tutorial = b.dataset.v === '1'; renderModal(); if (S.screen === 'game') render(); break;
+    case 'set': if (b.dataset.k === 'whisky') {   // (before the setting changes, so settings().whisky is the old value)
+        const on = +b.dataset.v === 1, inGame = S.screen === 'game';
+        if (on) { if (S.whiskyGone) S.whiskyGone = false; else S.whiskyNew = inGame && !+settings().whisky; }   // back on before Done: the glass never left
+        else { if (S.whiskyNew) S.whiskyNew = false; else S.whiskyGone = inGame && !!+settings().whisky; }      // off before Done: it never arrived
+      }
+      S.tgJust = b.classList.contains('tgl') ? b.dataset.k : ''; setTimeout(() => { S.tgJust = ''; }, 300); setSetting(b.dataset.k, +b.dataset.v); if (b.dataset.k === 'fourColor') applyTheme(); if (b.dataset.k === 'music' || b.dataset.k === 'casino') syncMusic(); if (b.dataset.k === 'tutorial') S.tutorial = b.dataset.v === '1'; renderModal(); if (S.screen === 'game') render(); break;
     case 'savedef': store(KEY_MYDEF, myDefaultsOf(settings())); S.defSavedAt = performance.now(); sfx('chip'); renderModal(); setTimeout(() => { if (S.modal === 'settings') renderModal(); }, 2600); break;
     case 'loaddef': { const mine = loadMyDefaults(); if (mine) fadeApply(() => { store(KEY_SET, Object.assign({}, settings(), mine)); applyTheme(); syncMusic(); renderModal(); if (S.screen === 'game') render(); }); break; }
     case 'resetstats': store(KEY_STATS, STAT0); renderModal(); break;
