@@ -4246,7 +4246,7 @@ function putShown(v) {
   if (S.screen !== 'game' || S.replaying || reduceMotion() || PUTR.v == null || v < PUTR.v) { PUTR.v = v; PUTR.from = PUTR.to = v; PUTR.t0 = 0; return v; }
   if (v !== PUTR.v) {
     PUTR.from = putCur(); PUTR.to = v; PUTR.v = v; PUTR.t0 = performance.now();
-    if (!PUTR.raf) { const step = () => { PUTR.raf = 0; const b = g.querySelector('.iin .pv'); if (b) odoSet(b, money(putCur())); if (performance.now() - PUTR.t0 < 750) PUTR.raf = requestAnimationFrame(step); }; PUTR.raf = requestAnimationFrame(step); }
+    if (!PUTR.raf) { const step = () => { PUTR.raf = 0; const b = g.querySelector('.iin .putv'); if (b) odoSet(b, money(putCur())); if (performance.now() - PUTR.t0 < 750) PUTR.raf = requestAnimationFrame(step); }; PUTR.raf = requestAnimationFrame(step); }
   }
   return putCur();
 }
@@ -4832,7 +4832,7 @@ function handBadgeH() {
 // Always on the strip: what you've put in this hand, out of the whole pot ($0 until you put chips in).
 function inPotH(put, pot) {
   const chips = put > 0 ? betChipList(put, 3).map(chipH).join('') : '<span class="chip ghostchip"></span>';
-  return `<div class="iin${put > 0 ? '' : ' zero'}" role="img" aria-label="You've put ${money(put)} into the ${money(pot)} pot"><span class="cstk">${chips}</span><div><small>${g.dataset.mode === 'quick' ? 'IN POT' : 'YOU’VE PUT IN'}</small><b><span class="pv">${money(putShown(put))}</span><em> of ${money(pot)}</em></b></div></div>`;
+  return `<div class="iin${put > 0 ? '' : ' zero'}" role="img" aria-label="You've put ${money(put)} into the ${money(pot)} pot"><span class="cstk">${chips}</span><div><small>${g.dataset.mode === 'quick' ? 'IN POT' : 'YOU’VE PUT IN'}</small><b><span class="putv">${money(putShown(put))}</span><em> of ${money(pot)}</em></b></div></div>`;
 }
 function infoStripH() {
   const me = S.players[S.vw];
