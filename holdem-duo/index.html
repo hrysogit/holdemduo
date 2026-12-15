@@ -6190,6 +6190,21 @@ function render() {
     parallax();
   }
   if (S.screen === 'game' && !S.replaying && prevLeader != null && S.leader != null && prevLeader !== S.leader) crownHop(crect);
+  syncLoops();
+}
+// Redrawing the table builds it afresh, which would restart every looping animation on it (your cards breathing on
+// your turn, glows, pulses, flickers…) and make them visibly snap: the street being dealt and the burn card flying off
+// is one of those redraws. So each simple loop runs on one shared clock (the page's own), and a redraw picks it up
+// exactly where it was. (Loops that already keep their place with a negative delay, and ones that wait a moment
+// before they start, are left as they are.)
+function syncLoops() {
+  if (!g.getAnimations) return;
+  for (const a of g.getAnimations({subtree: true})) {
+    if (!a.animationName || a.playState !== 'running') continue;   // CSS animations only
+    const t = a.effect && a.effect.getTiming();
+    if (!t || t.iterations !== Infinity || t.delay !== 0 || a.startTime === 0) continue;
+    a.startTime = 0;
+  }
 }
 const CROWN = '<i class="crown" aria-label="Chip leader"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14.6 3.4 4.2 8.4 9 12 2.4 15.6 9 20.6 4.2 22 14.6Z" fill="#f2c14e" stroke="#8a5a12" stroke-width="1" stroke-linejoin="round"/><path d="M4 12.6 4.9 6.8 8.6 10.4 12 4.6" fill="none" stroke="#fff3c4" stroke-width="1" stroke-linecap="round" opacity=".8"/><rect x="2" y="14.4" width="20" height="3" rx="1" fill="#d9a52c" stroke="#8a5a12" stroke-width=".8"/><circle cx="12" cy="2.4" r="1.7" fill="#fff3c4"/><circle cx="3.4" cy="4.2" r="1.2" fill="#fff3c4"/><circle cx="20.6" cy="4.2" r="1.2" fill="#fff3c4"/></svg></i>';
 // Show your cards: a button beside your nameplate once everyone else has folded to you.
