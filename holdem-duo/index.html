@@ -1969,6 +1969,25 @@ header nav{margin-left:auto}
 /* ---- Rebuy / add-on prompts ---- */
 .over.ask .box p small{opacity:.7}
 /* ---- Hand review ---- */
+.ctl{position:relative}
+/* the hand grade: floats just above the end-of-hand buttons, so nothing moves */
+.gradep{position:absolute;left:50%;bottom:calc(100% + 8px);z-index:12;width:min(440px,96%);translate:-50% 0;display:flex;align-items:flex-start;gap:11px;padding:10px 34px 10px 10px;border-radius:16px;text-align:left;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 22%,#10161a),color-mix(in srgb,var(--gc) 9%,#0b0f12));border:1px solid color-mix(in srgb,var(--gc) 60%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--gc) 25%,transparent);
+  animation:gradeIn .55s var(--gd,0s) cubic-bezier(.25,1.4,.45,1) both,gradeOut .45s calc(var(--gd,0s) + 7s) ease-in forwards}
+.gradep.stay{animation:gradeIn .45s var(--gd,0s) cubic-bezier(.25,1.4,.45,1) both}
+@keyframes gradeOut{to{opacity:0;transform:translateY(10px) scale(.96);visibility:hidden}}
+.gbtn .gl{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:5px;border-radius:5px;font:900 13px/1 'Barlow Condensed',Barlow,sans-serif;color:#0b0f12;background:var(--gc)}
+.gbtn.great{--gc:#f2c14e}.gbtn.good{--gc:#3ecf7a}.gbtn.meh{--gc:#ffab3d}.gbtn.bad{--gc:#ff5b5b}
+.gradep.great{--gc:#f2c14e}.gradep.good{--gc:#3ecf7a}.gradep.meh{--gc:#ffab3d}.gradep.bad{--gc:#ff5b5b}
+.gbadge{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:900 26px/1 'Barlow Condensed',Barlow,sans-serif;color:#0b0f12;background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 70%,#fff),var(--gc));box-shadow:0 3px 10px color-mix(in srgb,var(--gc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.5);animation:gradeStamp .5s calc(var(--gd,0s) + .25s) cubic-bezier(.3,1.8,.5,1) both}
+.gtx{display:grid;gap:2px;min-width:0}
+.gtx b{font:800 15px/1.15 Barlow,sans-serif;color:color-mix(in srgb,var(--gc) 45%,#fff)}
+.gtx p{margin:0;font-size:13px;line-height:1.3;color:rgba(255,255,255,.88)}
+.gtx small{font-size:11.5px;color:rgba(255,255,255,.6);font-style:italic}
+.gx{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;opacity:.7;font-size:12px}
+@keyframes gradeIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes gradeStamp{from{transform:scale(1.8) rotate(-12deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gradep,.gbadge{animation:none}}
 .review{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(255,196,80,.16),rgba(255,196,80,.06));border:1px solid rgba(255,196,80,.5);text-align:left;animation:rvIn .35s cubic-bezier(.3,1.4,.5,1)}
 .review.ok{background:linear-gradient(180deg,rgba(80,220,140,.14),rgba(80,220,140,.05));border-color:rgba(80,220,140,.45)}
 @keyframes rvIn{from{transform:translateY(8px);opacity:0}}
@@ -2415,7 +2434,7 @@ function equity(hole, board, opp, iters) {
 
 // ---------- Settings, stats, storage ----------
 const KEY_SET = 'holdemduo.settings', KEY_STATS = 'holdemduo.stats', KEY_TABLE = 'holdemduo.table.v1';
-const DEF = {whisky: 0, neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
+const DEF = {grade: 1, whisky: 0, neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
 // Casino chip values and colours: [value, body, edge spots]
 const DENOMS = [[5000, '#8a1538', '#f3d27a'], [1000, '#f08a1c', '#ffffff'], [500, '#7b3fc4', '#ffffff'], [100, '#222222', '#e6e6e6'], [25, '#1e8f4e', '#ffffff'], [5, '#c8262e', '#ffffff'], [1, '#f2f2f2', '#2b6fd6']];
 const DEAL_STAGGER = 85, DEAL_FLY = 360;
@@ -3081,7 +3100,7 @@ function startHand() {
     if (S.players[S.vw] && S.players[S.vw].chips > 0) { S.addonAsk = true; render(); return; }
   }
   S.addonAsk = false;
-  S.dec = []; S.review = null; S.reviewOpen = false;
+  S.dec = []; S.review = null; S.reviewOpen = false; S.grade = null;
   if (S.mode === 'pass') { S.players.forEach(q => { q.human = false; }); S.curtain = null; }   // dealt face down until someone takes the phone
   S.undo = null;
   for (const p of S.players) {
@@ -3336,9 +3355,9 @@ function perform(i, a) {
   clearTimeout(S.timer);
   if (i === S.vw && S.mode === 'cash' && +settings().allowUndo) S.undo = snapshot();
   const p = S.players[i], toCall = Math.max(0, S.bet - p.rb), before = p.rb, chips0 = p.chips, pot0 = pot();
-  if (i === S.vw && p.human && S.mode !== 'pass' && +settings().review && p.hole.length === 2 && !S.replaying) {
+  if (i === S.vw && p.human && S.mode !== 'pass' && (+settings().review || +settings().grade) && p.hole.length === 2 && !S.replaying) {
     const opp = S.players.filter(q => q.id !== i && live(q)).length;
-    if (opp) (S.dec = S.dec || []).push({st: S.street, toCall: Math.min(toCall, p.chips), pot: pot0, eq: equity(p.hole, S.board, opp, 500), t: a.t, opp, allIn: a.t === 'raise' && a.to >= p.rb + p.chips});
+    if (opp) (S.dec = S.dec || []).push({st: S.street, toCall: Math.min(toCall, p.chips), pot: pot0, eq: equity(p.hole, S.board, opp, 500), t: a.t, opp, allIn: a.t === 'raise' && a.to >= p.rb + p.chips, hole: p.hole.slice()});
   }
   if (i === S.vw && a.t === 'call' && toCall > 0 && S.street === 3) S.rvCall = S.hand;   // for HERO CALL
   let label, kind;
@@ -4084,6 +4103,9 @@ function complete(potSize) {
   if (S.result) {
     const me = S.players[S.vw], d = me && S.handStart ? me.chips - S.handStart[S.vw] : 0;
     if (+settings().review && S.mode !== 'pass' && d < 0 && S.dec && S.dec.length) S.review = buildReview(S.dec);
+    // the hand grade: a quick verdict on how you played it, win or lose (a helper, on by default)
+    S.grade = +settings().grade && S.mode !== 'pass' && !S.replaying && S.dec && S.dec.length ? gradeHand(S.dec, d) : null;
+    S.gradeAt = performance.now() + 1500; S.gradeShut = false; S.gradeStay = false;
     const allIn = S.players.some(q => q.allIn && q.tot > 0 && !q.folded) && Object.keys(S.result.names || {}).length > 1;
     S.history.unshift({hand: S.hand, frames: REC.frames, fx: REC.fx, cards: me && me.hole.length === 2 ? me.hole.map(cardTxt).join(' ') : '', delta: d, head: S.result.headline.split('\n')[0], won: S.result.humanWon,
       pot: potSize || 0, allIn, bad: !!S.result.badBeat, badMine: !!(S.result.badBeat && S.result.badBeat.id === S.vw), review: S.review, who: me ? me.name : ''});
@@ -4301,6 +4323,60 @@ function buildReview(decs) {
   return {text: 'No big mistakes: each of your decisions matched the odds you were getting. Some hands just lose.', ok: true};
 }
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+// After a hand: how well you played it, judged on your decisions against the odds you had at the time (not on
+// whether you won). Each decision is good, fine, a small slip or a mistake; the hand gets a grade from the worst
+// of them, with a line on the decision that mattered most, and a word on luck when the result and the play disagree.
+function gradeHand(decs, net) {
+  const pc = x => Math.round(x * 100) + '%', stn = k => ['before the flop', 'on the flop', 'on the turn', 'on the river'][k] || '';
+  const hand = h => h && h.length === 2 ? h.map(cardTxt).join(' ') : 'your hand';
+  let worst = null, best = null;
+  const bad = (cost, text) => { if (!worst || cost > worst.cost) worst = {cost, text}; };
+  const good = (weight, text) => { if (!best || weight > best.weight) best = {weight, text}; };
+  for (const d of decs) {
+    const need = d.toCall > 0 ? d.toCall / (d.pot + d.toCall) : 0, at = stn(d.st), size = d.pot + d.toCall;
+    const t = d.t === 'call' && d.toCall <= 0 ? 'check' : d.t;   // (a call with nothing to call is a check)
+    if (t === 'fold') {
+      if (d.toCall <= 0) bad(size * .5, `${cap(at)}, you folded when you could have checked for free.`);
+      else if (d.eq > need + .07) bad((d.eq - need) * size, `${cap(at)}, you folded with a ${pc(d.eq)} chance when you only needed ${pc(need)}: calling was better.`);
+      else if (d.st === 0 && d.eq < .3) good(.6, `Folding ${hand(d.hole)} before the flop was right: it wins too rarely to pay for.`);
+      else good(d.toCall / Math.max(1, size) + .4, `${cap(at)}, you let it go with a ${pc(d.eq)} chance when the price needed ${pc(need)}: a good fold.`);
+    } else if (t === 'call') {
+      if (d.eq < need - .08) bad((need - d.eq) * size, `${cap(at)}, you called ${money(d.toCall)} with a ${pc(d.eq)} chance; the price needed ${pc(need)}.`);
+      else if (d.eq < need) bad((need - d.eq) * size * .4, `${cap(at)}, your call was a little loose: ${pc(d.eq)} against the ${pc(need)} you needed.`);
+      else good(.5 + (d.eq - need), `${cap(at)}, you called getting ${ratioTxt(d.pot / Math.max(1, d.toCall))} with a ${pc(d.eq)} chance: the right price.`);
+    } else if (t === 'raise') {
+      if (d.eq < .22 && d.opp >= 2) bad((.3 - d.eq) * d.pot * .6, `${cap(at)}, you ${d.allIn ? 'went all in' : 'bet'} into ${d.opp} players with only a ${pc(d.eq)} chance; bluffing several players rarely works.`);
+      else if (d.eq >= .5) good(.7 + d.eq, `${cap(at)}, you ${d.allIn ? 'got it all in' : 'bet'} with a ${pc(d.eq)} chance: good value.`);
+      else good(.3, `${cap(at)}, a well-timed bet with a ${pc(d.eq)} chance kept the pressure on.`);
+    } else if (t === 'check') {
+      if (d.st >= 1 && d.eq >= .72) bad(d.pot * .08, `${cap(at)}, you checked with a ${pc(d.eq)} chance; a bet would likely have won more.`);
+    }
+  }
+  const potNow = decs.reduce((m, d) => Math.max(m, d.pot + d.toCall), 1);
+  let g;
+  if (worst && worst.cost >= potNow * .18) g = {grade: 'D', title: 'A clear mistake', tone: 'bad', text: worst.text};
+  else if (worst) g = {grade: 'C', title: 'Mostly fine, one slip', tone: 'meh', text: worst.text};
+  else if (best && best.weight >= .7) g = {grade: 'A', title: 'Well played', tone: 'great', text: best.text};
+  else g = {grade: 'B', title: 'Solid', tone: 'good', text: best ? best.text : 'Every decision matched the odds you were getting.'};
+  if (net > 0 && worst && g.grade === 'D') g.luck = 'You won it, but you got lucky this time.';
+  else if (net < 0 && (g.grade === 'A' || g.grade === 'B') && decs.some(x => x.t !== 'fold')) g.luck = 'Right play, wrong cards: that one’s on the deck.';
+  return g;
+}
+function gradeH() {
+  const g = S.grade;
+  if (!g || S.gradeShut || !S.over || S.replaying) return '';
+  const el = performance.now() - (S.gradeAt || 0);
+  return `<div class="gradep ${g.tone}${S.gradeStay ? ' stay' : ''}" style="--gd:${-Math.round(el)}ms" role="status" aria-label="Hand grade ${g.grade}: ${esc(g.title)}">` +
+    `<span class="gbadge" aria-hidden="true">${g.grade}</span><div class="gtx"><b>${esc(g.title)}</b><p>${esc(g.text)}</p>${g.luck ? `<small>${esc(g.luck)}</small>` : ''}</div>` +
+    `<button class="gx" data-act="gradeshut" aria-label="Close the hand grade">✕</button></div>`;
+}
+// beside Replay and Odds: the grade's letter, to bring the verdict back after it has tucked itself away
+function gradeBtnH() {
+  const g = S.grade;
+  if (!g || S.replaying) return '';
+  const showing = !S.gradeShut && (S.gradeStay || performance.now() - (S.gradeAt || 0) < 7400);
+  return `<button class="btn rab gbtn ${g.tone}" style="--k:1" data-act="gradetoggle" aria-pressed="${showing}"><b class="gl">${g.grade}</b><span>Grade</span></button>`;
+}
 function reviewH(rv) {
   rv = rv || S.review;
   if (!rv) return '';
@@ -5771,7 +5847,8 @@ function controlsH(vertical) {
     const me0 = S.players[S.vw];
     const shb = '';   // Show now sits beside your nameplate (showBtnH)
     const rvb = S.review ? `<button class="btn rab${S.reviewOpen ? ' on' : ''}" style="--k:1" data-act="reviewtoggle" aria-pressed="${!!S.reviewOpen}"><svg class="bi ol" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 10.6A4.4 4.4 0 1 1 10.4 10.6V12H5.6z"/><path d="M6.2 14.4h3.6"/></svg><span>Review</span></button>` : '';
-    return (S.reviewOpen ? reviewH() : replayH()) + `<div class="btns endb${oe < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(oe)}ms">${rpb + rvb + odb + rab ? `<div class="xrow">${rpb}${rvb}${odb}${rab}</div>` : ''}<button class="btn go deal" style="--k:4" data-act="deal" data-sym="♠\uFE0E"><span class="bi" aria-hidden="true">♠\uFE0E</span>Deal next hand</button></div>`;
+    const grb = gradeBtnH();
+    return gradeH() + (S.reviewOpen ? reviewH() : replayH()) + `<div class="btns endb${oe < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(oe)}ms">${rpb + rvb + grb + odb + rab ? `<div class="xrow">${rpb}${rvb}${grb}${odb}${rab}</div>` : ''}<button class="btn go deal" style="--k:4" data-act="deal" data-sym="♠\uFE0E"><span class="bi" aria-hidden="true">♠\uFE0E</span>Deal next hand</button></div>`;
   }
   const me = S.players[S.vw];
   if (S.cur === S.vw) {
@@ -7835,6 +7912,7 @@ function renderModalNow() {
       help: () => card('Helpers', [
           item('percent', 'Odds helper', tg('odds', st.odds, 'Odds helper')),
           item('alert', 'Board warnings', tg('boardWarn', st.boardWarn, 'Board warnings'), 'Marks the board when a flush or straight is possible.'),
+          item('target', 'Hand grade', tg('grade', st.grade, 'Hand grade'), 'After each hand, a quick grade on how well you played it.'),
           item('bulb', 'Hand review', tg('review', st.review, 'Hand review'), 'Explains your key decision after a hand you lose.'),
           item('chart', 'Everyone’s chances at the end', tg('replay', st.replay, 'Everyone’s chances at the end of a hand')),
           item('cap', 'Tutorial tips', tg('tutorial', st.tutorial, 'Tutorial tips')),
@@ -8050,6 +8128,9 @@ document.addEventListener('click', e => {
     case 'rebuy': answerRebuy(b.dataset.v === '1'); break;
     case 'addon': answerAddon(b.dataset.v === '1'); break;
     case 'reviewtoggle': S.reviewOpen = !S.reviewOpen; render(); break;
+    case 'gradeshut': S.gradeShut = true; S.gradeStay = false; render(); break;
+    case 'gradetoggle': { const showing = !S.gradeShut && (S.gradeStay || performance.now() - (S.gradeAt || 0) < 7400);
+      if (showing) { S.gradeShut = true; S.gradeStay = false; } else { S.gradeShut = false; S.gradeStay = true; S.gradeAt = performance.now(); } render(); break; }
     case 'histf': S.histF = b.dataset.v; renderModal(); break;
     case 'peektable': S.peekTable = true; render(); break;
     case 'tilt': tiltAsk(); break;
