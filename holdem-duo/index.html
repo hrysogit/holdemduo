@@ -74,6 +74,18 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .head.street .sl i{width:calc(var(--w)*.85);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--sc))}
 .head.street .sl i:last-child{background:linear-gradient(270deg,transparent,var(--sc))}
 .head.street .pips{display:flex;gap:6px}
+/* the burn count, under the street name while a card burns */
+.head.street{position:relative}
+.burnct{position:absolute;top:calc(100% + 5px);left:50%;translate:-50% 0;white-space:nowrap;z-index:3;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:99px;background:linear-gradient(180deg,rgba(60,20,4,.72),rgba(30,10,2,.72));border:1px solid rgba(255,140,50,.45);box-shadow:0 0 12px rgba(255,110,20,.3);font:800 10.5px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd7a8;
+  animation:burnCt 2s var(--bd,0s) both;pointer-events:none}
+.burnct svg{width:9px;height:12px;fill:#ff8a2a;filter:drop-shadow(0 0 3px #ff6a00);animation:burnFl .35s var(--bd,0s) ease-in-out infinite alternate;transform-origin:50% 100%}
+.burnct .bcs{display:flex;gap:3px;margin-left:2px}
+.burnct .bcs i{width:7px;height:10px;border-radius:1.5px;border:1px solid rgba(255,215,168,.45)}
+.burnct .bcs i.ash{background:#3a3430;border-color:#5b524b}
+.burnct .bcs i.lit{background:radial-gradient(circle at 70% 80%,#2a0e02 0 22%,#ff7a1a 34%,#ffcf7a 60%,#ffeec8);border-color:#ffd08a;box-shadow:0 0 6px #ff7a1a;animation:burnCard 1.4s var(--bd,0s) ease-in both}
+@keyframes burnCt{0%{opacity:0;transform:translateY(-4px) scale(.9)}10%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(2px) scale(.96)}}
+@keyframes burnFl{to{transform:scaleY(.82) scaleX(1.08)}}
+@keyframes burnCard{0%,30%{opacity:1}100%{background:#3a3430;border-color:#5b524b;box-shadow:none}}
 .head.street .pips b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
 .head.street .pips b.on{background:var(--sc);box-shadow:0 0 8px var(--sc)}
 .head.street.fresh .sl span{animation:stIn .65s var(--sd,0s) cubic-bezier(.3,1.5,.5,1) both}
@@ -137,7 +149,7 @@ nav svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-lin
 .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ch{color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;font-size:.9em;display:flex;align-items:center;gap:.3em}
 .dbtn{position:absolute;left:0;top:50%;transform:translate(-55%,-50%);width:1.35em;height:1.35em;border-radius:50%;background:#fff;color:#111;font:800 .72em/1.35em Barlow,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.seat.cur .plate{border:2.5px solid var(--gold);box-shadow:0 0 12px rgba(242,193,78,.65)}
+.seat.cur .plate{border-color:var(--gold);outline:1.5px solid var(--gold);box-shadow:0 0 12px rgba(242,193,78,.65)}   /* (a ring outside the 1px border, so the plate doesn't change size and nudge the seat when the turn moves) */
 .seat.win .plate{border:2.5px solid #ff9f1c}
 .st{font-size:calc(var(--f)*.85);color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:1.25em}
 /* Your status line keeps the height of an action pill even when empty, so a pill appearing ("Folded", "Call $20") doesn't nudge the table */
@@ -1098,6 +1110,7 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .spv:not(.sleek)::before{content:'';position:absolute;left:50%;top:-30%;width:80%;height:110%;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,236,190,.16),transparent);pointer-events:none}
 .pvtbl{position:absolute;left:50%;top:18px;width:76%;height:94px;translate:-50% 0;transform-origin:50% 65%;transition:transform .5s cubic-bezier(.3,1,.4,1)}
 .spv.v3d .pvtbl{transform:rotateX(36deg) scale(1.1)}
+.spv.vfp .pvtbl{transform:perspective(260px) rotateX(58deg) scale(1.45) translateY(18%)}
 .pvfelt{position:absolute;inset:0;border-radius:999px;background:radial-gradient(closest-side,var(--ph),var(--pf) 62%,var(--pe));border:7px solid var(--pr);box-shadow:inset 0 0 16px rgba(0,0,0,.5)}
 .spv:not(.sleek) .pvfelt{box-shadow:inset 0 0 16px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--pf) 55%,transparent)}
 .pvboard{position:absolute;left:50%;top:52%;translate:-50% -40%;display:flex;gap:3px}
@@ -1116,6 +1129,84 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .scap{font:800 11px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin:18px 6px 8px}
 .scard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
 .scard>.presets.sp{padding:10px;margin:0}
+/* ===== Themed tables: a tile for each, with a little scene of its room ===== */
+.ttiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 12px 4px}
+.ttile{position:relative;display:grid;justify-items:center;text-align:center;gap:2px;padding:0 0 11px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));transition:transform .18s,border-color .2s,box-shadow .2s}
+.ttile:active{transform:scale(.97)}
+.modal.fresh .ttile{animation:ttIn .45s calc(.1s + var(--k) * 45ms) cubic-bezier(.2,1,.3,1) both}
+@keyframes ttIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.ttile.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 6px 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ttile .tok{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ttile .tok::after{content:'';position:absolute;left:7px;top:4px;width:5px;height:9px;border:solid #fff;border-width:0 2.4px 2.4px 0;rotate:42deg}
+.tsc{position:relative;width:100%;height:84px;overflow:hidden;background:radial-gradient(90% 80% at 50% 0%,var(--s1),var(--s2) 85%);margin-bottom:6px;perspective:220px}
+.tsc::after{content:'';position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+.ttbl{position:absolute;left:50%;bottom:-2px;width:80%;height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,var(--ph),var(--pf) 60%,var(--pe));border:5px solid #4a2c15;box-shadow:0 -2px 10px rgba(0,0,0,.4),inset 0 0 10px rgba(0,0,0,.45);transform:rotateX(46deg);transform-origin:50% 100%}
+.tcd{position:absolute;top:13px;width:16px;height:22px;border-radius:2px;border:1.5px solid #f4f4f4;background:repeating-linear-gradient(45deg,var(--b1) 0 2.5px,var(--b2) 2.5px 5px);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tcd{left:calc(50% - 17px);rotate:-10deg}.tcd+.tcd{left:calc(50% - 2px);rotate:9deg}
+.tch{position:absolute;left:calc(50% + 19px);top:21px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle,var(--chip) 0 34%,#fff 35% 44%,var(--chip) 45%);border:2px dashed var(--chip2);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.tnm{font:700 15px/1.1 Barlow,sans-serif;color:#fff;padding:0 8px}
+.ttg{font-size:11px;color:var(--dim);padding:0 8px;line-height:1.2;min-height:1.2em}
+.tdeco{position:absolute;pointer-events:none}
+/* the rooms */
+.tsc[data-d=lamp] .tdeco:not(.b){left:50%;top:-6px;width:70%;height:80%;translate:-50% 0;background:radial-gradient(50% 60% at 50% 0%,rgba(255,232,180,.32),transparent 70%)}
+.tsc[data-d=lamp] .tdeco.b{left:50%;top:0;width:18px;height:7px;translate:-50% 0;border-radius:0 0 9px 9px;background:linear-gradient(#2b2b2b,#111);box-shadow:0 3px 10px rgba(255,220,150,.5)}
+.tsc[data-d=neon] .tdeco:not(.b){left:12%;top:12px;width:44px;height:14px;border:2px solid #ff4fd8;border-radius:5px;box-shadow:0 0 8px #ff4fd8,inset 0 0 6px #ff4fd8;animation:tNeon 3.2s infinite}
+.tsc[data-d=neon] .tdeco.b{right:13%;top:16px;width:26px;height:2px;background:#4ff3ff;box-shadow:0 0 8px #4ff3ff,0 8px 0 #4ff3ff,0 8px 8px #4ff3ff}
+@keyframes tNeon{0%,46%,50%,54%,100%{opacity:1}48%,52%{opacity:.35}}
+.tsc[data-d=sun] .tdeco:not(.b){left:50%;top:8px;width:42px;height:42px;translate:-50% 0;border-radius:50%;background:linear-gradient(#ffe27a,#ff6f61);box-shadow:0 0 18px rgba(255,170,90,.8);-webkit-mask:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 7px);mask:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 7px)}
+.tsc[data-d=sun] .tdeco.b{left:2%;bottom:6px;width:46px;height:62px;transform-origin:40% 100%;animation:tPalm 4s ease-in-out infinite alternate;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'%3E%3Cg fill='none' stroke='%232a0f2e' stroke-linecap='round'%3E%3Cpath d='M20 62 Q22 40 19 16' stroke-width='3.4'/%3E%3Cpath d='M19 16 Q8 10 1 17' stroke-width='3'/%3E%3Cpath d='M19 16 Q12 4 4 5' stroke-width='3'/%3E%3Cpath d='M19 16 Q24 2 33 4' stroke-width='3'/%3E%3Cpath d='M19 16 Q32 10 41 18' stroke-width='3'/%3E%3Cpath d='M19 16 Q30 18 34 27' stroke-width='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes tPalm{to{rotate:-2deg}}
+.tsc[data-d=chand] .tdeco:not(.b){left:50%;top:0;width:2px;height:14px;translate:-50% 0;background:#d9c38a}
+.tsc[data-d=chand] .tdeco.b{left:50%;top:13px;width:36px;height:14px;translate:-50% 0;border-radius:0 0 18px 18px;border:2px solid #f2d78a;border-top:0;box-shadow:0 0 14px rgba(255,230,160,.7);background:radial-gradient(circle,#fff6d0 0 1.5px,transparent 2px) 0 4px/7px 7px;animation:tTwinkle 2.4s ease-in-out infinite;transform-origin:50% -13px}
+@keyframes tTwinkle{0%,100%{rotate:-3deg;filter:brightness(1)}50%{rotate:3deg;filter:brightness(1.35)}}
+.tsc[data-d=lantern] .tdeco{top:6px;width:14px;height:18px;border-radius:45%;background:radial-gradient(circle at 50% 40%,#ffd36a,#e0331f 60%,#8a1010);box-shadow:0 0 12px rgba(255,90,40,.7);transform-origin:50% -6px;animation:tLantern 2.8s ease-in-out infinite alternate}
+.tsc[data-d=lantern] .tdeco:not(.b){left:20%}.tsc[data-d=lantern] .tdeco.b{right:20%;top:12px;animation-delay:-1.3s}
+@keyframes tLantern{from{rotate:-7deg}to{rotate:7deg}}
+.tsc[data-d=aurora] .tdeco:not(.b){left:-10%;right:-10%;top:4px;height:30px;background:linear-gradient(90deg,transparent,rgba(80,255,170,.55),rgba(90,200,255,.45),rgba(170,110,255,.4),transparent);filter:blur(5px);border-radius:50%;animation:tAur 6s ease-in-out infinite alternate}
+.tsc[data-d=aurora] .tdeco.b{inset:0;background:radial-gradient(circle,#fff 0 1px,transparent 1.5px) 3px 2px/31px 23px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.2px) 17px 11px/23px 29px;opacity:.55}
+@keyframes tAur{to{transform:translateX(12%) scaleY(1.3)}}
+.tsc[data-d=rain] .tdeco:not(.b){inset:0;background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(190,210,230,.28) 9px 10px);animation:tRain .6s linear infinite}
+.tsc[data-d=rain] .tdeco.b{left:0;right:0;bottom:22px;height:10px;background:linear-gradient(rgba(120,150,170,.35),transparent)}
+@keyframes tRain{to{background-position:-10px 30px}}
+.tsc[data-d=snow] .tdeco:not(.b){inset:-20px 0 0;background:radial-gradient(circle,#fff 0 1.4px,transparent 2px) 0 0/19px 15px,radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.5px) 7px 5px/13px 11px;animation:tSnow 3.5s linear infinite}
+.tsc[data-d=snow] .tdeco.b{inset:0;box-shadow:inset 0 0 18px rgba(220,240,255,.55)}
+@keyframes tSnow{to{background-position:0 15px,7px 16px}}
+@media (prefers-reduced-motion:reduce){.tsc .tdeco,.modal.fresh .ttile{animation:none!important}}
+/* ===== Settings, livelier: a gold title with a turning suit, icon tabs with a sliding lit pill, cards that arrive in turn ===== */
+.shset h2{display:flex;align-items:center;gap:10px}
+.shtt{background:linear-gradient(100deg,#fff 0%,#ffe7a3 40%,#f2c14e 55%,#fff 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shtShine 5s ease-in-out infinite;font-weight:800;letter-spacing:.01em}
+@keyframes shtShine{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
+.shsuit{position:relative;width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 55%,#fff 10%),color-mix(in srgb,var(--acc2,var(--acc)) 80%,#000));box-shadow:0 3px 10px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden}
+.shsuit b{grid-area:1/1;font-size:17px;line-height:1;color:#fff;opacity:0;transform:translateY(60%) scale(.6);animation:shSuit 8s infinite;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.shsuit b.r{color:#ffe1e1}
+.shsuit b:nth-child(2){animation-delay:2s}.shsuit b:nth-child(3){animation-delay:4s}.shsuit b:nth-child(4){animation-delay:6s}
+@keyframes shSuit{0%{opacity:0;transform:translateY(60%) scale(.6)}5%,22%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-60%) scale(.6)}}
+.stabs{position:sticky}
+.stabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;background:transparent!important;transition:color .25s}
+.stabs button .sic{width:15px;height:15px;opacity:.75;transition:opacity .25s,transform .3s}
+.stabs button.on .sic{opacity:1;transform:scale(1.1)}
+.stabs button:not(.on){color:rgba(255,255,255,.72)}
+.stabs::before{content:'';position:absolute;left:2px;right:2px;top:6px;bottom:10px;border-radius:11px;background:rgba(255,255,255,.07);pointer-events:none}
+.stabi{position:absolute;z-index:0;top:6px;bottom:10px;left:2px;width:calc((100% - 4px - 12px) / 4);border-radius:10px;background:linear-gradient(180deg,var(--acc),var(--acc2,var(--acc)));box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transform:translateX(calc(var(--ti) * (100% + 4px)));pointer-events:none}
+.stabi.mv{animation:stabSlide .38s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes stabSlide{from{transform:translateX(calc(var(--tf) * (100% + 4px)))}}
+.scap{display:flex;align-items:center;gap:8px}
+.scap::before{content:'';width:14px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),transparent)}
+.scard{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.035));box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06)}
+.modal.fresh .scard,.spane.fromL .scard,.spane.fromR .scard{animation:scIn .42s cubic-bezier(.2,1,.3,1) both}
+.modal.fresh .scard:nth-of-type(2),.spane .scard:nth-of-type(2){animation-delay:.05s}
+.modal.fresh .scard:nth-of-type(3),.spane .scard:nth-of-type(3){animation-delay:.1s}
+.modal.fresh .scard:nth-of-type(4),.spane .scard:nth-of-type(4){animation-delay:.15s}
+.modal.fresh .scard:nth-of-type(5),.spane .scard:nth-of-type(5){animation-delay:.2s}
+@keyframes scIn{from{opacity:0;transform:translateY(12px)}}
+/* each row's icon in its own colour */
+.sitem:nth-child(5n+1) .sicw{--ic:#f2c14e}.sitem:nth-child(5n+2) .sicw{--ic:#4fd1c5}.sitem:nth-child(5n+3) .sicw{--ic:#a78bfa}.sitem:nth-child(5n+4) .sicw{--ic:#ff8a7a}.sitem:nth-child(5n+5) .sicw{--ic:#60a5fa}
+.sicw{background:linear-gradient(160deg,color-mix(in srgb,var(--ic,var(--acc)) 38%,transparent),color-mix(in srgb,var(--ic,var(--acc)) 16%,transparent));color:color-mix(in srgb,var(--ic,var(--acc)) 70%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic,var(--acc)) 30%,transparent)}
+.ttiles+.qtip{text-align:center;margin:8px 14px 12px}
+@media (prefers-reduced-motion:reduce){.shtt,.shsuit b,.stabi.mv,.modal.fresh .scard,.spane .scard{animation:none!important}.shsuit b:first-child{opacity:1;transform:none}}
+
+
 .sitem+.sitem{border-top:1px solid rgba(255,255,255,.08)}
 .srow{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:54px}
 .sicw{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 22%,transparent);color:color-mix(in srgb,var(--acc) 40%,#fff)}
@@ -1419,6 +1510,18 @@ nav button.bump{animation:navBump .5s cubic-bezier(.3,1.6,.5,1)}
 .replay .hc .r{color:#ff6b6b}
 .replay td.out{color:rgba(255,255,255,.35)}
 .tilt .felt{transform-origin:50% 50%}
+/* first person: the room behind the players across from you, a soft panelled wall lit from above */
+.fpwall{position:absolute;left:-6%;right:-6%;top:-40px;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 70% at 50% 0%,rgba(255,226,170,.10),transparent 70%),
+    linear-gradient(180deg,transparent 40%,rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 90px);
+  -webkit-mask:linear-gradient(180deg,transparent,#000 30%);mask:linear-gradient(180deg,transparent,#000 30%)}
+.fpb{position:absolute;left:50%;bottom:calc(100% - 2.2em);z-index:-1;width:96%;height:auto;aspect-ratio:1;translate:-50% 0;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));transition:opacity .5s,filter .5s}
+.fpb.out{opacity:.42;filter:saturate(.4) brightness(.7)}
+.pos:has(.seat.cur) .fpb{filter:drop-shadow(0 0 10px rgba(242,193,78,.45)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.tw.fp{overflow-x:clip}   /* (the felt is wider than the screen in first person: keep it inside the table's own area) */
+.tilt.fp .board{transform:perspective(600px) rotateX(46deg);transform-origin:50% 70%}
 .tilt .board{transform:perspective(600px) rotateX(28deg);transform-origin:50% 70%}
 .tilt .pos{transform-origin:50% 50%}
 .card.flipreveal{animation:flipin .5s cubic-bezier(.3,1.3,.5,1) both}
@@ -2073,10 +2176,11 @@ header nav{margin-left:auto}
 @media (max-width:440px){.towers{right:auto;left:calc(100% + 24px)}}
 #g[data-mode=stack] .seat.hero .towers{right:calc(100% + 14px);left:auto}
 /* ---- Riffle shuffle ---- */
-.sdeck.shuffling{animation:deckLift .78s ease-in-out}
+.sdeck.shuffling{animation:deckArrive .01s var(--rd,0s) both,deckLift .78s var(--rd,0s) ease-in-out}   /* (hidden until the gathered pile lands on it) */
+@keyframes deckArrive{from{opacity:0}to{opacity:1}}
 .sdeck .rif{position:absolute;inset:-3%;border-radius:inherit;background:repeating-linear-gradient(45deg,var(--b1,#2a47a6) 0 3px,var(--b2,#1c3282) 3px 6px);border:inherit;box-shadow:1px 1px 0 #d9d9d9,2px 2px 0 #bdbdbd}
-.sdeck .rif.a{animation:rifA .78s cubic-bezier(.4,0,.3,1)}
-.sdeck .rif.b{animation:rifB .78s cubic-bezier(.4,0,.3,1)}
+.sdeck .rif.a{animation:rifA .78s var(--rd,0s) cubic-bezier(.4,0,.3,1)}
+.sdeck .rif.b{animation:rifB .78s var(--rd,0s) cubic-bezier(.4,0,.3,1)}
 @keyframes rifA{0%{transform:none}25%{transform:translate(-38%,-8%) rotate(-12deg)}55%{transform:translate(-16%,-3%) rotate(-5deg) skewX(8deg)}80%,100%{transform:none}}
 @keyframes rifB{0%{transform:none}25%{transform:translate(38%,-8%) rotate(12deg)}55%{transform:translate(16%,-3%) rotate(5deg) skewX(-8deg)}80%,100%{transform:none}}
 @keyframes deckLift{40%{transform:translateY(-4px) scale(1.08)}}
@@ -2340,6 +2444,27 @@ const CHIPS = {
 };
 const BACKS = {blue: ['#2a47a6', '#1c3282', 'Blue'], red: ['#b3262d', '#86191f', 'Red'], black: ['#2e2e2e', '#141414', 'Black'], green: ['#1f7a45', '#135230', 'Green'], purple: ['#6a3cb0', '#4b2884', 'Purple'],
   sunset: ['#ff4f8b', '#ff8a3d', 'Sunset'], navy: ['#24356e', '#121c42', 'Navy'], gold: ['#c99a2e', '#8a6514', 'Gold'], teal: ['#159a94', '#0b5f5b', 'Teal'], burgundy: ['#7a1f3a', '#4d1124', 'Burgundy'], ice: ['#9ccbe4', '#5b93b5', 'Ice']};
+// How each themed table looks on its tile in Settings: the room behind it, what's in the room, and a one-line tag.
+const PRESET_LOOK = {
+  'Casino': {sky: ['#3a1216', '#0d0405'], d: 'lamp', tag: 'Red felt, gold chips'},
+  'Classic Club': {sky: ['#14301f', '#050c08'], d: 'lamp', tag: 'The original green'},
+  'Neon Night': {sky: ['#3b0f57', '#0b0318'], d: 'neon', tag: 'Pink neon after dark'},
+  'High Roller': {sky: ['#2a2414', '#070605'], d: 'lamp', tag: 'Onyx and gold rims'},
+  'Vice City': {sky: ['#ff8a5c', '#6a1f72'], d: 'sun', tag: 'Sunset, palms, fireworks'},
+  'Monte Carlo': {sky: ['#24306a', '#070b1f'], d: 'chand', tag: 'Chandelier and champagne'},
+  'Macau': {sky: ['#5a0e14', '#16030a'], d: 'lantern', tag: 'Red lanterns swaying'},
+  'Northern Lights': {sky: ['#073a3a', '#020a14'], d: 'aurora', tag: 'Aurora over the felt'},
+  'Riverboat': {sky: ['#30261a', '#0a0805'], d: 'rain', tag: 'Rain on the river'},
+  'Ice Palace': {sky: ['#4a7fa3', '#0c1c2b'], d: 'snow', tag: 'Frost and falling snow'}
+};
+// A themed table's tile: a little scene of its room and table (felt, rail, cards in its back colour, a chip), its name and tag.
+function themeTileH(pr, k, st) {
+  const t = THEMES[pr.table], c = CHIPS[pr.chipColor], bk = BACKS[pr.back] || BACKS.blue, lk = PRESET_LOOK[pr.name] || {sky: ['#1a1d22', '#07080a'], d: 'lamp', tag: ''};
+  const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
+  return `<button class="ttile${cur ? ' on' : ''}" data-act="preset" data-i="${k}" aria-pressed="${cur}" style="--k:${k};--s1:${lk.sky[0]};--s2:${lk.sky[1]};--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--b1:${bk[0]};--b2:${bk[1]};--chip:${c.c};--chip2:${c.e}">` +
+    `<span class="tsc" data-d="${lk.d}" aria-hidden="true"><i class="tdeco"></i><i class="tdeco b"></i><span class="ttbl"><i class="tcd"></i><i class="tcd"></i><i class="tch${pr.chipColor === 'highroller' ? ' hr' : ''}"></i></span></span>` +
+    `<b class="tnm">${pr.name}</b><small class="ttg">${lk.tag}</small>${cur ? '<i class="tok" aria-hidden="true"></i>' : ''}</button>`;
+}
 const PRESETS = [
   {name: 'Casino', table: 'red', chipColor: 'gold', style: 'vibrant', back: 'black'},
   {name: 'Classic Club', table: 'green', chipColor: 'black', style: 'vibrant', back: 'red'},
@@ -2975,7 +3100,7 @@ function startHand() {
   S.tokAt = performance.now();   // the position chips have moved: full names for a moment, then chips
   if (active === 2) { S.sbSeat = S.dealer; S.bbSeat = nextIdx(S.dealer, inH); }
   else { S.sbSeat = nextIdx(S.dealer, inH); S.bbSeat = nextIdx(S.sbSeat, inH); }
-  const swept = sweepTable();   // last hand's cards are gathered up and slid back to the dealer
+  const swept = sweepTable();   // last hand's cards meet in the middle, then the pile is passed to the new dealer
   Object.assign(S, {chk: new Set(), agg: {}, paid: false, shown: null, betLvl: null, rr: null, bluff: null, board: [], result: null, reveal: false, over: false, street: 0, deck: shuffle(fullDeck()), acted: new Set(), muck: 0, cur: null, tell: null,
     liveEq: null, prevEq: null, drama: false, rabbit: null, rabbitTxt: '', replay: null, anim: null, burn: 0, aggr: null, flips: null, prem: null});
   addLog(`— Hand #${S.hand} —`);
@@ -2986,12 +3111,15 @@ function startHand() {
   // the dealer riffles the deck, then deals
   const go = () => { S.shuffling = false; S.pendingDeal = null; dealHand(active, inH); };
   if (reduceMotion()) { go(); return; }
-  S.shuffling = true; S.pendingDeal = go; S.shufAt = performance.now();
+  // the new dealer riffles once the pile has reached them (their deck stays hidden until it lands)
+  const wait = swept ? Math.max(0, swept.arrive - performance.now()) : 0;
+  S.shuffling = true; S.pendingDeal = go; S.shufAt = performance.now() + wait;
   if (S.hand === 1 && !S.sudShown) { S.sudShown = true; setTimeout(shuffleUpBanner, 250); }
   render();
-  sfx('riffle');
-  setTimeout(() => { if (S.shuffling) sfx('snap'); }, 1000);   // the cut
-  S.timer = setTimeout(go, 1240 + (levelUp ? 700 : 0) + (swept ? 420 : 0));   // deal once the table's been cleared
+  if (swept) swept.pass();
+  setTimeout(() => { if (S.shuffling) sfx('riffle'); }, wait);
+  setTimeout(() => { if (S.shuffling) sfx('snap'); }, wait + 1000);   // the cut
+  S.timer = setTimeout(go, wait + 1240 + (levelUp ? 700 : 0));   // deal once the deck has been shuffled
 }
 
 function dealHand(active, inH) {
@@ -3058,38 +3186,76 @@ function checkRipple(id) {
 }
 
 // Board cards and the muck slide back to the dealer before the next shuffle.
+// Between hands: every card on the table (the board, the muck, everyone's cards, your tossed cards) flies into the
+// middle, turning face down on the way, and is squared up into one neat pile; then the pile is passed across the felt
+// to the new dealer, who riffles it and deals. Returns the gathered pile, whose pass() runs once the table has been
+// redrawn (so the new dealer's deck is in place to aim at), or null when there was nothing to gather.
+const SWEEP = {gather: 480, square: 200, hold: 70, pass: 440};
 function sweepTable() {
-  // Between hands: every card on the table (the board, the muck, everyone's cards, your tossed cards) is gathered
-  // into a neat pile in the middle, turned face down on the way, then the pile slides back to the dealer's deck.
-  if (reduceMotion() || S.screen !== 'game' || !document.body.animate) return 0;
-  const deck = g.querySelector('.sdeck') || g.querySelector('.pot'), layer = document.getElementById('fly');
-  if (!deck || !layer) return 0;
-  const d = deck.getBoundingClientRect(), bd = g.querySelector('.board'), mid = (bd || deck).getBoundingClientRect();
+  if (reduceMotion() || S.screen !== 'game' || !document.body.animate) return null;
+  const layer = document.getElementById('fly');
+  if (!layer) return null;
+  const tw = g.querySelector('.felt') || g.querySelector('.tw') || g, bd = g.querySelector('.board');
+  const mid = (bd && bd.getBoundingClientRect().width ? bd : tw).getBoundingClientRect();
   const cx = mid.left + mid.width / 2, cy = mid.top + mid.height / 2;
-  const items = [...g.querySelectorAll('.board .card, .muck .card, .seat .hole .card, .sdeck .burn i, .toss .tc .card')]
-    .filter(el => { const st = getComputedStyle(el); return st.visibility !== 'hidden' && st.display !== 'none'; });
-  const dur = 1050;
+  const items = [...g.querySelectorAll('.board .card, .muck .card, .seat .hole .card, .toss .tc .card')]
+    .filter(el => { const st = getComputedStyle(el); return st.visibility !== 'hidden' && st.display !== 'none' && +st.opacity > 0.05; });
+  if (!items.length) return null;
+  const sd = g.querySelector('.sdeck'), dw = sd ? sd.getBoundingClientRect().width : 0;
+  const pileW = clamp(dw ? dw * 1.7 : 40, 30, 56);   // the pile in the middle: a little bigger than a deck
+  const t0 = performance.now(), G = SWEEP.gather, Q = SWEEP.square, n = items.length;
+  const cards = [];
   items.forEach((el, k) => {
     const r = el.getBoundingClientRect(); if (!r.width) return;
     const c = el.cloneNode(true);
     c.classList.add('flycard');
-    c.style.cssText += `;--w:${r.width}px;width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;transform:none;animation:none`;
+    c.style.cssText += `;--w:${r.width}px;width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;transform:none;animation:none;z-index:${60 + k}`;
     layer.appendChild(c);
-    const px = cx - r.left - r.width / 2 + ((k * 7) % 11) - 5, py = cy - r.top - r.height / 2 + ((k * 5) % 9) - 4, rot = ((k * 37) % 26) - 13;
-    const sx = d.left + d.width / 2 - r.left - r.width / 2, sy = d.top + d.height / 2 - r.top - r.height / 2;
-    const a = c.animate([
-      {transform: 'translate(0,0) rotateY(0deg)', opacity: 1},
-      {transform: `translate(${px * 0.55}px,${py * 0.55}px) rotateY(90deg) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.25},
-      {transform: `translate(${px}px,${py}px) rotateY(0deg) rotate(${rot}deg) scale(.92)`, opacity: 1, offset: 0.48},
-      {transform: `translate(${px}px,${py}px) rotateY(0deg) rotate(${rot}deg) scale(.92)`, opacity: 1, offset: 0.62},
-      {transform: `translate(${sx}px,${sy}px) rotate(${rot * 1.6}deg) scale(.5)`, opacity: .15}
-    ], {duration: dur, delay: k * 18, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'backwards'});
-    // turn it face down as it goes edge-on
-    setTimeout(() => { c.className = 'card back flycard'; c.innerHTML = ''; }, k * 18 + dur * 0.25);
-    a.onfinish = () => c.remove();
+    const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    const dx = cx - ox, dy = cy - oy, s = pileW / r.width;
+    const lift = -(k / Math.max(1, n - 1)) * 3;   // stacked: each card a hair above the one before
+    const rot = ((k * 37) % 30) - 15, jx = ((k * 7) % 13) - 6, jy = ((k * 5) % 9) - 4;
+    const delay = Math.round((k / Math.max(1, n)) * 150);
+    // into the middle, scattered, turning over as it goes edge-on…
+    c.animate([
+      {transform: 'translate(0,0) rotateY(0deg) rotate(0deg) scale(1)'},
+      {transform: `translate(${dx * .5 + jx}px,${dy * .5 + jy}px) rotateY(90deg) rotate(${rot * .6}deg) scale(${(1 + s) / 2})`, offset: .4},
+      {transform: `translate(${dx + jx}px,${dy + jy}px) rotateY(0deg) rotate(${rot}deg) scale(${s})`}
+    ], {duration: G - delay, delay, easing: 'cubic-bezier(.3,.6,.35,1)', fill: 'forwards'});
+    // …then squared up into one tidy pile
+    c.animate([
+      {transform: `translate(${dx + jx}px,${dy + jy}px) rotate(${rot}deg) scale(${s})`},
+      {transform: `translate(${dx}px,${dy + lift}px) rotate(0deg) scale(${s})`}
+    ], {duration: Q, delay: G, easing: 'cubic-bezier(.4,0,.2,1.25)', fill: 'forwards'});
+    setTimeout(() => { c.className = 'card back flycard'; c.innerHTML = ''; }, delay + (G - delay) * 0.4);   // face down from edge-on
+    cards.push({c, dx, dy: dy + lift, s, ow: r.width, ox, oy});
   });
-  if (items.length) { sfx('deal', 2); setTimeout(() => sfx('deal', 1), dur * 0.62); }
-  return items.length;
+  sfx('deal', 2);
+  setTimeout(() => sfx('deal', 1), G * .55);
+  setTimeout(() => sfx('tock'), G + Q * .7);   // the pile is knocked square on the felt
+  const arrive = t0 + G + Q + SWEEP.hold + SWEEP.pass;
+  return {
+    arrive,
+    // the pile slides across to the new dealer's deck and becomes it
+    pass() {
+      const deck = g.querySelector('.sdeck');
+      const at = performance.now() - t0, start = G + Q + SWEEP.hold;
+      const dr = deck ? deck.getBoundingClientRect() : null;
+      const tx = dr && dr.width ? dr.left + dr.width / 2 : cx, ty = dr && dr.width ? dr.top + dr.height / 2 : cy;
+      const tw2 = dr && dr.width ? dr.width : pileW * .6;
+      const sideways = (tx - cx) * .08;
+      setTimeout(() => sfx('deal', 1), Math.max(0, start - at));
+      cards.forEach(({c, dx, dy, s, ow, ox, oy}, k) => {
+        const ex = tx - ox, ey = ty - oy - (k / Math.max(1, cards.length - 1)) * 1.5, es = tw2 / ow;
+        c.animate([
+          {transform: `translate(${dx}px,${dy}px) rotate(0deg) scale(${s})`},
+          {transform: `translate(${dx + (ex - dx) * .55}px,${dy + (ey - dy) * .55 - 10}px) rotate(${sideways > 0 ? 6 : -6}deg) scale(${(s + es) / 2 * 1.04})`, offset: .55},
+          {transform: `translate(${ex}px,${ey}px) rotate(0deg) scale(${es})`}
+        ], {duration: SWEEP.pass, delay: Math.max(0, start - at), easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards'})
+          .finished.then(() => setTimeout(() => c.remove(), 40));
+      });
+    }
+  };
 }
 // A banner sweeps across the table when the blinds go up.
 function blindsSweep(sb, bb) {
@@ -3341,6 +3507,7 @@ function endRound() {
     return;
   }
   S.deck.pop(); S.burn = (S.burn || 0) + 1;   // burn one, face down, beside the deck
+  S.burnAt = performance.now(); S.burnHand = S.hand;   // (the street name shows the burn count while it burns)
   S.anim = Object.assign(S.anim || {}, {burn: true});
   S.anim = Object.assign(S.anim || {}, {from: S.board.length});
   S.dealWait = reduceMotion() ? 0 : (S.street === 0 ? 3 : 1) * dealGap() + DEAL_FLY + 300 + BURN_LEAD;
@@ -5017,6 +5184,20 @@ function cardH(c, up, w, anim, hl) {
   return `<div class="card s${c.s}${c.s === 1 || c.s === 2 ? ' red' : ''}${anim !== false && anim != null ? ' deal' : ''}${x}${wa ? wa.cls : ''}${fx.cls}" data-s="${SUIT[c.s]}" style="--w:${w}px${ad}${wa ? ';' + wa.style : ''}" aria-label="${NAME[c.r]} of ${SUITNAME[c.s]}">${fx.html}<b>${lab(c.r)}</b><i>${SUIT[c.s]}</i></div>`;
 }
 
+// First person: the players across the table, as simple head-and-shoulders figures sitting behind their cards
+// (in their avatar's colour, lit from the lamp above; dimmed once they've folded, gone when they're out).
+const avHue = p => { let h = 0; for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) % 360; return p.person ? 42 : h; };
+function fpBodyH(p) {
+  if (p.busted) return '';
+  const hu = avHue(p);
+  return `<svg class="fpb${p.folded ? ' out' : ''}" viewBox="0 0 100 100" aria-hidden="true" style="--h:${hu}">
+    <defs><linearGradient id="fpg${p.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hu} 30% 34%)"/><stop offset="1" stop-color="hsl(${hu} 32% 13%)"/></linearGradient></defs>
+    <path d="M6 100 Q7 70 30 63 Q41 60 44 56 L44 50 L56 50 L56 56 Q59 60 70 63 Q93 70 94 100 Z" fill="url(#fpg${p.id})"/>
+    <ellipse cx="50" cy="34" rx="15.5" ry="18" fill="url(#fpg${p.id})"/>
+    <path d="M36 27 Q50 12 64 27" fill="none" stroke="rgba(255,232,190,.35)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M14 76 Q22 66 36 63" fill="none" stroke="rgba(255,232,190,.18)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M86 76 Q78 66 64 63" fill="none" stroke="rgba(255,232,190,.18)" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
 function avatarH(p) {
   let h = 0;
   for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) % 360;
@@ -5314,7 +5495,7 @@ function seatH(p, w) {
   const tkd = ` style="--tkd:${Math.round(3600 - (performance.now() - (S.tokAt || -1e6)))}ms"`;   // slides over (~0.6 s), then 3 s with the full name
   const tok = p.busted ? '' : [S.dealer === p.id && `<span class="tok d"${tkd}><span class="tl">Dealer</span></span>`, S.sbSeat === p.id && S.hand > 0 && `<span class="tok sb"${tkd}><span class="tl">Small blind</span></span>`, S.bbSeat === p.id && S.hand > 0 && `<span class="tok bb"${tkd}><span class="tl">Big blind</span></span>`].filter(Boolean).join('');
   const toks = tok && !sd ? `<div class="toks">${tok}</div>` : '';
-  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i><i class="bridge" style="animation-delay:${Math.round(700 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>` : '';
+  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i><i class="bridge" style="animation-delay:${Math.round(700 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>` : '';
   const eqb = eqbH(p);
   // Unfolded portrait, end of hand: each player gets one tag, the winner a gold one; folded players get nothing.
   let tag = '';
@@ -5358,6 +5539,15 @@ function potHeat() {
   const v = clamp(pt / Math.max(1, avg), 0, 1);
   return {v: v.toFixed(2), cls: v < 0.12 ? '' : v >= 0.6 ? ' heat blaze' : ' heat'};
 }
+// Under the street name while a card is burned: which burn of the hand this is (1 of 3 on the flop, and so on),
+// with three little cards: the ones already burned turned to ash, this one alight. It fades once the card's gone.
+function burnCountH() {
+  const el = S.burnHand === S.hand && S.burnAt ? performance.now() - S.burnAt : 1e9, n = clamp(S.burn || 0, 1, 3);
+  if (el > 2000 || reduceMotion()) return '';
+  return `<div class="burnct" style="--bd:${-Math.round(el)}ms" role="status" aria-label="Burn card ${n} of 3">` +
+    `<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C7 4 10 5.5 10 9.5A4 4 0 0 1 2 9.5C2 7 3.5 6 4 4c.8 1.6 1.6 2 2 2.2C6.4 4.8 6.6 3 6 1z"/></svg>` +
+    `<b>Burn ${n}</b><span class="bcs">${[1, 2, 3].map(k => `<i class="${k < n ? 'ash' : k === n ? 'lit' : ''}"></i>`).join('')}</span></div>`;
+}
 function centerH(w) {
   const from = S.anim && S.anim.from != null ? S.anim.from : 99;
   const gap = dealGap(), nb = S.board.length;
@@ -5384,13 +5574,13 @@ function centerH(w) {
       `<div class="bname" style="--n:${nm.length};animation-delay:${Math.round(1350 - el)}ms">${esc(nm)}</div>`;
   }
   // The board stays put: the pot hangs above it and the text below, so growing chip stacks never nudge the cards.
-  const below = settings().view === '3d' && g.dataset.mode !== 'compact' && g.dataset.mode !== 'quick';   // 3D: the chances sit under the board
+  const below = tdView() && g.dataset.mode !== 'compact' && g.dataset.mode !== 'quick';   // 3D: the chances sit under the board
   // the street name pops in when it changes; later renders pick the animation up where it is
   const sk = S.hand + ':' + S.street;
   if (S.stKey !== sk) { S.stKey = sk; S.stAt = performance.now(); }
   const stEl = performance.now() - (S.stAt || 0);
   const streetH = !S.result && !allin && !S.over && S.street < 4
-    ? `<div class="head street s${S.street}${stEl < 1400 ? ' fresh' : ''}" style="--sd:${-Math.round(stEl)}ms" aria-label="${STREETS[S.street]}"><div class="sl"><i></i><span>${STREETS[S.street]}</span><i></i></div><div class="pips">${[0, 1, 2, 3].map(k => `<b class="${k <= S.street ? 'on' : ''}${k === S.street ? ' now' : ''}"></b>`).join('')}</div></div>${rab ? `<div class="head">${rab}</div>` : ''}`
+    ? `<div class="head street s${S.street}${stEl < 1400 ? ' fresh' : ''}" style="--sd:${-Math.round(stEl)}ms" aria-label="${STREETS[S.street]}"><div class="sl"><i></i><span>${STREETS[S.street]}</span><i></i></div><div class="pips">${[0, 1, 2, 3].map(k => `<b class="${k <= S.street ? 'on' : ''}${k === S.street ? ' now' : ''}"></b>`).join('')}</div>${burnCountH()}</div>${rab ? `<div class="head">${rab}</div>` : ''}`
     : '';
   // the showdown gets its own label: while hands are turned over, and above the result after
   const isSD = S.street === 4 && (S.flips || (S.result && Object.keys(S.result.names || {}).length > 1));
@@ -6123,6 +6313,11 @@ function clearTableExtras() {
   clearTimeout(S.newsT); S.newsT = 0;
 }
 function render() {
+  const loops = loopSnap();   // where every looping animation is now, so the fresh table carries on from there
+  renderTable();
+  syncLoops(loops);
+}
+function renderTable() {
   const same = lastScreen === S.screen;
   if (S.screen !== 'game' && lastScreen === 'game') clearTableExtras();
   lastScreen = S.screen;
@@ -6190,20 +6385,63 @@ function render() {
     parallax();
   }
   if (S.screen === 'game' && !S.replaying && prevLeader != null && S.leader != null && prevLeader !== S.leader) crownHop(crect);
-  syncLoops();
 }
-// Redrawing the table builds it afresh, which would restart every looping animation on it (your cards breathing on
-// your turn, glows, pulses, flickers…) and make them visibly snap: the street being dealt and the burn card flying off
-// is one of those redraws. So each simple loop runs on one shared clock (the page's own), and a redraw picks it up
-// exactly where it was. (Loops that already keep their place with a negative delay, and ones that wait a moment
-// before they start, are left as they are.)
-function syncLoops() {
-  if (!g.getAnimations) return;
+// Redrawing the table builds it afresh (on every action: fold, check, bet, a new street…), which would restart
+// every looping animation on it (glows, pulses, flickers, the neon, the haze, your cards breathing, the whisky
+// rocking) and make them visibly snap. So just before a redraw we note where each loop is, and straight after it
+// the same loop on the fresh table carries on from exactly there. A loop that's new starts gently from its beginning,
+// and one the redraw stops eases back to rest.
+// One-off animations caught part way through (a banner sliding in, a winner's glow) carry on the same way rather
+// than starting over; ones that had already finished, and new ones, play as the redraw intends.
+function loopKey(a) {
+  let el = a.effect && a.effect.target, k = (a.effect.pseudoElement || '') + '#' + a.animationName;
+  while (el && el !== g) {
+    const par = el.parentElement;
+    k = el.tagName + '.' + (el.classList[0] || '') + (el.dataset && el.dataset.seat != null ? '@' + el.dataset.seat : '') + ':' + (par ? Array.prototype.indexOf.call(par.children, el) : 0) + '>' + k;
+    el = par;
+  }
+  return el === g ? k : null;
+}
+const isLoop = a => a.animationName && a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity;
+const midway = a => a.animationName && a.playState === 'running' && a.effect && a.effect.getTiming().iterations !== Infinity && a.effect.getComputedTiming().progress != null && a.currentTime > 0;
+function loopSnap() {
+  if (!g.getAnimations || S.screen !== 'game') return null;
+  const m = new Map(), ends = [];
   for (const a of g.getAnimations({subtree: true})) {
-    if (!a.animationName || a.playState !== 'running') continue;   // CSS animations only
-    const t = a.effect && a.effect.getTiming();
-    if (!t || t.iterations !== Infinity || t.delay !== 0 || a.startTime === 0) continue;
-    a.startTime = 0;
+    if (!isLoop(a) && !midway(a)) continue;
+    const k = loopKey(a); if (!k) continue;
+    m.set(k, a.currentTime - a.effect.getTiming().delay);   // (how far into the animation itself, whatever its delay)
+    // for a loop, also where it has got to, in case the redraw stops it (your turn ends, so your cards stop breathing)
+    if (isLoop(a)) {
+      const el = a.effect.target, pe = a.effect.pseudoElement || null, cs = getComputedStyle(el, pe), from = {};
+      for (const kf of a.effect.getKeyframes()) for (const pr in kf) if (!['offset', 'easing', 'composite', 'computedOffset'].includes(pr)) from[pr] = cs[pr];
+      const path = []; for (let e = el; e && e !== g; e = e.parentElement) path.unshift(Array.prototype.indexOf.call(e.parentElement.children, e));
+      ends.push({k, name: a.animationName, path, pe, from});
+    }
+  }
+  return {m, ends, at: performance.now()};
+}
+function syncLoops(snap) {
+  if (!g.getAnimations || S.screen !== 'game') return;
+  const dt = snap ? performance.now() - snap.at : 0;
+  for (const a of g.getAnimations({subtree: true})) {
+    const loop = isLoop(a);
+    if (!loop && !(a.animationName && a.playState === 'running')) continue;
+    const k = snap && loopKey(a), was = k != null ? snap.m.get(k) : undefined;
+    if (was != null) { a.effect.updateTiming({delay: -(was + dt)}); a.currentTime = 0; }   // the same animation as before the redraw: carry on from where it was
+  }
+  // a loop the redraw has stopped (its element is still there, but no longer animating): ease it back to rest
+  // from wherever it was, instead of letting it snap there
+  if (!snap || reduceMotion()) return;
+  const now = new Set(g.getAnimations({subtree: true}).filter(isLoop).map(loopKey));
+  for (const e of snap.ends) {
+    if (now.has(e.k)) continue;
+    let el = g; for (const i of e.path) { el = el && el.children[i]; }
+    if (!el || !el.animate) continue;
+    const cs = getComputedStyle(el, e.pe), to = {}, from = {};
+    let moved = false;
+    for (const pr in e.from) { to[pr] = cs[pr]; from[pr] = e.from[pr]; if (to[pr] !== from[pr]) moved = true; }
+    if (moved) try { el.animate([from, to], {duration: 380, easing: 'cubic-bezier(.3,.7,.4,1)', pseudoElement: e.pe || undefined}); } catch (er) {}
   }
 }
 const CROWN = '<i class="crown" aria-label="Chip leader"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14.6 3.4 4.2 8.4 9 12 2.4 15.6 9 20.6 4.2 22 14.6Z" fill="#f2c14e" stroke="#8a5a12" stroke-width="1" stroke-linejoin="round"/><path d="M4 12.6 4.9 6.8 8.6 10.4 12 4.6" fill="none" stroke="#fff3c4" stroke-width="1" stroke-linecap="round" opacity=".8"/><rect x="2" y="14.4" width="20" height="3" rx="1" fill="#d9a52c" stroke="#8a5a12" stroke-width=".8"/><circle cx="12" cy="2.4" r="1.7" fill="#fff3c4"/><circle cx="3.4" cy="4.2" r="1.2" fill="#fff3c4"/><circle cx="20.6" cy="4.2" r="1.2" fill="#fff3c4"/></svg></i>';
@@ -6530,7 +6768,7 @@ function handNumH() {
 }
 // 13 Tilt parallax: the 3D table shifts a touch as you tilt the phone.
 function parallax() {
-  if (TILT.b == null || settings().view !== '3d') return;
+  if (TILT.b == null || !tdView()) return;
   const t = g.querySelector('.tw');
   if (!t) return;
   t.style.setProperty('--px', clamp(TILT.gm / 25, -1, 1).toFixed(2));
@@ -6812,8 +7050,9 @@ function glassEl(now) {
 function glassRefresh() {
   if (S.screen !== 'game') return;
   const tw = g.querySelector('.tw'); if (!tw) return;
+  const loops = loopSnap();   // (the new glass carries on its drifting and melting from where the old one was)
   const old = tw.querySelector(':scope > .glass'), gl = glassEl(performance.now());
-  if (old && gl) old.replaceWith(gl);
+  if (old && gl) { old.replaceWith(gl); syncLoops(loops); }
   else if (old) old.remove();
   else if (gl) { const ne = tw.querySelector(':scope > .neon'); ne ? ne.before(gl) : tw.prepend(gl); }
 }
@@ -7152,7 +7391,7 @@ function renderNow() {
   S.lastOver = !!S.over;
   const before = glide ? layoutSnap() : null;
   const W = g.clientWidth, H = g.clientHeight;
-  const td = settings().view === '3d';
+  const td = tdView();
   let mode = (W > H && W >= 900 && H >= 420) ? 'split' : (W > H && W >= 560 && H >= 300) ? 'side' : (W >= 500 && H >= 560) ? 'stack' : 'compact';
   if (td && mode === 'compact' && H >= 520) mode = 'stack';   // 3D needs the round table
   const qm = settings().quick;
@@ -7227,7 +7466,7 @@ function placeToss() {
   const slot = board.firstElementChild ? board.firstElementChild.getBoundingClientRect() : null;
   const hc = hole.querySelector('.card'), hcw = hc ? hc.getBoundingClientRect().width : hr.width / 2;
   const cw = Math.round(clamp(Math.min(slot && slot.width ? slot.width * 1.05 : hcw, hcw), 22, 70)), ch = cw * 1.4;
-  const td = settings().view === '3d', rx = td ? 42 : 0, chh = ch * Math.cos(rx * Math.PI / 180);
+  const td = tdView(), rx = td ? (fpView() ? 64 : 42) : 0, chh = ch * Math.cos(rx * Math.PI / 180);
   // Land close to you, where your cards were (your seat's cards have gone), clear of the board and the
   // result text in the middle of the table, with room for the tag underneath.
   const x = br.left + br.width / 2;
@@ -7336,11 +7575,17 @@ function slideSeats(el) {
   S.seatXY = now; S.seatKey = key;
 }
 
+// The round table's camera: '3d' looks down at the table from above your seat; 'fp' (first person) puts you in
+// the chair, eyes just above the rail, looking across the felt at everyone sitting opposite.
+const viewOf = () => { const v = settings().view; return v === 'fp' ? '3d' : v; };   // (first person was taken out of the options: a saved choice of it shows 3D)
+const tdView = () => viewOf() === '3d' || viewOf() === 'fp';
+const fpView = () => viewOf() === 'fp';
 function renderOval(el, skipHuman) {
   const w = el.clientWidth, h = el.clientHeight, n = Math.max(1, S.players.length);
-  const td = settings().view === '3d';
+  const td = tdView(), fp = fpView();
   el.classList.toggle('tilt', td);
-  const cw = clamp(Math.min(w / 11, h / 9), 24, 64), hw = cw * (td ? 1.45 : 1.3), sw = cw * 2.7, sh = cw * 1.4 + 46, hsh = skipHuman ? sh : hw * 1.4 + 46;
+  el.classList.toggle('fp', fp);
+  const cw = clamp(Math.min(w / 11, h / 9), 24, 64), hw = cw * (fp ? 1.75 : td ? 1.45 : 1.3), sw = cw * 2.7, sh = cw * 1.4 + 46, hsh = skipHuman ? sh : hw * 1.4 + 46;
   let s = '';
   if (!td) {
     const rx = Math.max(0, w / 2 - sw / 2), ryT = Math.max(0, h / 2 - sh / 2), ryB = Math.max(0, h / 2 - hsh / 2);
@@ -7357,14 +7602,18 @@ function renderOval(el, skipHuman) {
   }
   // 3D: the felt is a flat plane tilted away from you, drawn with real perspective,
   // and every seat is placed (and scaled) where its spot on the rail projects to.
-  const tilt = 56 * Math.PI / 180, P = h * 1.05, sinT = Math.sin(tilt), cosT = Math.cos(tilt);
-  const fw = Math.min(w * 0.92, h * 1.1), fh = h * 0.95, cx = w / 2, cy = h * 0.42;
+  // First person: you're in the chair, so the felt tips much further away, the near rail runs off the bottom of
+  // the screen, and the far side shrinks into the distance, with the room behind the players opposite.
+  const TD = fp ? {tiltDeg: 66, P: h * 0.9, fw: Math.min(w * 1.25, h * 1.3), fh: h * 1.1, cy: h * 0.56} : {tiltDeg: 56, P: h * 1.05, fw: Math.min(w * 0.92, h * 1.1), fh: h * 0.95, cy: h * 0.42};
+  const tilt = TD.tiltDeg * Math.PI / 180, P = TD.P, sinT = Math.sin(tilt), cosT = Math.cos(tilt);
+  const fw = TD.fw, fh = TD.fh, cx = w / 2, cy = TD.cy;
   const proj = (x, y) => { const k = P / (P - y * sinT); return {x: cx + x * k, y: cy + y * cosT * k, k}; };
-  s = `<div class="felt" style="left:${cx - fw / 2}px;top:${cy - fh / 2}px;width:${fw}px;height:${fh}px;border-width:${Math.max(10, cw * .4)}px;transform:perspective(${P}px) rotateX(${56}deg)">${feltLogo(fw)}</div>`;
+  s = (fp ? `<div class="fpwall" style="height:${Math.round(proj(0, -fh / 2).y + cw * .3)}px" aria-hidden="true"></div>` : '') +
+    `<div class="felt" style="left:${cx - fw / 2}px;top:${cy - fh / 2}px;width:${fw}px;height:${fh}px;border-width:${Math.max(10, cw * (fp ? .55 : .4))}px;transform:perspective(${P}px) rotateX(${TD.tiltDeg}deg)">${feltLogo(fw)}</div>`;
   const c0 = proj(0, -fh * 0.06);
   // someone sitting at the top middle (heads up): the pot and board move down so the pot's chips stay clear of their nameplate
   const topMid = S.players.some((p, i) => { if (p.human || (skipHuman && p.id === S.vw)) return false; const a = seatAngle(p, (i - S.vw + n) % n, n); return Math.abs(Math.cos(a)) <= 0.05 && Math.sin(a) < 0; });
-  const ocY = c0.y - h * 0.16 + (topMid ? cw * 1.05 : 0);
+  const ocY = fp ? proj(0, fh * 0.1).y - h * 0.2 : c0.y - h * 0.16 + (topMid ? cw * 1.05 : 0);
   s += `<div class="oc${topMid ? ' tmid' : ''}" style="inset:auto;left:0;right:0;top:${ocY}px;height:${h * 0.32}px">${centerH(cw * 0.95)}</div>`;
   S.players.forEach((p, i) => {
     if (skipHuman && p.id === S.vw) return;
@@ -7373,13 +7622,20 @@ function renderOval(el, skipHuman) {
     let x, y, sc;
     if (p.human) {
       x = cx; y = h - hsh / 2 - 2; sc = 1;
+    } else if (fp) {
+      // sitting just behind the rail: the further away, the smaller and higher up the screen
+      // (the players beside you sit further round the rail towards you, at the edges of the screen)
+      const pt = proj(fw / 2 * 1.06 * cs, fh / 2 * 1.04 * (sn < 0 ? sn : sn * 1.25));
+      sc = clamp(pt.k * 1.05, 0.66, 1.05);
+      x = clamp(pt.x, pw * sc / 2, w - pw * sc / 2);
+      y = clamp(pt.y - sh * sc * 0.5, sh * sc * 1.2, h - hsh - sh * sc * 0.4);
     } else {
       const pt = proj(fw / 2 * 1.04 * cs, fh / 2 * 1.08 * sn);
       sc = clamp(pt.k * 0.9, 0.6, 1.02);
       x = clamp(pt.x, pw * sc / 2, w - pw * sc / 2);
       y = clamp(pt.y - sh * sc * 0.28, sh * sc / 2, h - hsh - sh * sc * 0.4);
     }
-    s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="left:${x}px;top:${y}px;width:${pw}px;transform:translate(-50%,-50%) scale(${sc.toFixed(3)})">${seatH(p, p.human ? hw : cw)}</div>`;
+    s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="left:${x}px;top:${y}px;width:${pw}px;transform:translate(-50%,-50%) scale(${sc.toFixed(3)})">${fp && !p.human && sn < -0.25 ? fpBodyH(p) : ''}${seatH(p, p.human ? hw : cw)}</div>`;
   });
   el.innerHTML = s + tableStageH(skipHuman) + tableDeckH(skipHuman);
   slideSeats(el);
@@ -7390,7 +7646,7 @@ function renderOval(el, skipHuman) {
 // Unfolded landscape: when you're the dealer, your deck sits at your place on the table.
 function tableDeckH(skipHuman) {
   if (!skipHuman || S.dealer !== S.vw || !S.players[S.vw] || S.players[S.vw].busted) return '';
-  return `<div class="sdeck tdeck${S.shuffling ? ' shuffling' : ''}" style="--w:${Math.round(g.querySelector('#tw') ? 40 : 40)}px" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>`;
+  return `<div class="sdeck tdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms;--w:${Math.round(g.querySelector('#tw') ? 40 : 40)}px" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>`;
 }
 // The burn pile: one card for each street, turned sideways under the deck.
 function burnH() {
@@ -7460,7 +7716,7 @@ function settingsPreviewH(st) {
   const bump = S.pvKey && S.pvKey !== key; S.pvKey = key;
   const back = `<i class="pvb" style="background:repeating-linear-gradient(45deg,${bk[0]} 0 3px,${bk[1]} 3px 6px)"></i>`;
   const board = [[14, 3], [13, 1], [10, 0]].map(([r, s]) => cardH({r, s}, true, 28, false)).join('');
-  return `<div class="spv${st.view === '3d' ? ' v3d' : ''}${st.style === 'sleek' ? ' sleek' : ''}${bump ? ' bump' : ''}" role="img" aria-label="Preview of your table" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--pb:${t.bg1};--pr:${t.rail || '#5b3519'}">` +
+  return `<div class="spv${st.view === '3d' || st.view === 'fp' ? ' v3d' : ''}${st.style === 'sleek' ? ' sleek' : ''}${bump ? ' bump' : ''}" role="img" aria-label="Preview of your table" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--pb:${t.bg1};--pr:${t.rail || '#5b3519'}">` +
     (+st.raceBar ? '<div class="pvrace"><i style="flex:3;background:#e5484d"></i><i style="flex:2;background:#2f7fd6"></i><i style="flex:4;background:#f2c14e"></i><i style="flex:2;background:#2bc26b"></i></div>' : '') +
     `<div class="pvtbl"><div class="pvfelt"><div class="pvopp l">${back}${back}</div><div class="pvopp r">${back}${back}</div>` +
     `<div class="pvpot"><span class="cstk">${betChipList(260, 4).map(chipH).join('')}</span></div><div class="pvboard">${board}</div></div></div>` +
@@ -7512,7 +7768,10 @@ function renderModalNow() {
   if (S.modal === 'settings') {
     const st = settings();
     const tab = S.setTab || 'table';
-    const tabs = `<div class="stabs" role="tablist">${[['table', 'Table'], ['sound', 'Sound'], ['game', 'Gameplay'], ['help', 'Helpers']].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="stab" data-v="${k}">${t}</button>`).join('')}</div>`;
+    // the tabs: each with its icon, and a lit pill that slides across to the one you pick
+    const TABS = [['table', 'Table', 'palette'], ['sound', 'Sound', 'sound'], ['game', 'Gameplay', 'hand'], ['help', 'Helpers', 'bulb']];
+    const ti = Math.max(0, TABS.findIndex(([k]) => k === tab)), tf = S.tabFrom != null ? S.tabFrom : ti; S.tabFrom = null;
+    const tabs = `<div class="stabs" role="tablist" style="--ti:${ti};--tf:${tf}"><i class="stabi${tf !== ti ? ' mv' : ''}" aria-hidden="true"></i>${TABS.map(([k, t, icn]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="stab" data-v="${k}"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${SICONS[icn] || ''}</svg>${t}</button>`).join('')}</div>`;
     // ===== Settings: a live table preview on top, then grouped cards with an icon on every row =====
     const ic = n => `<svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${SICONS[n] || ''}</svg>`;
     const item = (icon, label, ctl, note = '', wide = false) =>
@@ -7523,11 +7782,9 @@ function renderModalNow() {
     const pick = (k, cur, items) => `<div class="opt2 sm" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([v, t]) => `<button data-act="setc" data-k="${k}" data-v="${v}" class="${cur === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const panes = {
       table: () => settingsPreviewH(st) +
-        card('Themed tables', [`<p class="note qtip">Tip: during a game, hold the settings cog to switch themed tables.</p><div class="presets sp">${PRESETS.map((pr, k) => { const t = THEMES[pr.table], c = CHIPS[pr.chipColor];
-          const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
-          return `<button data-act="preset" data-i="${k}" class="${cur ? 'on' : ''}" aria-pressed="${cur}"><span class="pv"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span><span class="chip${pr.chipColor === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:20px"></span></span>${pr.name}</button>`; }).join('')}</div>`]) +
+        card('Themed tables', [`<div class="ttiles">${PRESETS.map((pr, k) => themeTileH(pr, k, st)).join('')}</div><p class="note qtip">Tip: during a game, hold the settings cog to switch themed tables.</p>`]) +
         card('Look', [
-          item('view', 'Table view', pick('view', st.view === '3d' ? '3d' : 'flat', [['flat', 'Flat'], ['3d', '3D']])),
+          item('view', 'Table view', pick('view', st.view === '3d' || st.view === 'fp' ? '3d' : 'flat', [['flat', 'Flat'], ['3d', '3D']])),
           item('style', 'Style', pick('style', st.style === 'sleek' ? 'sleek' : 'vibrant', [['sleek', 'Sleek'], ['vibrant', 'Vibrant']]), st.style === 'sleek' ? 'Flat, quiet and minimal.' : 'Casino lighting, glowing turns and big win celebrations.'),
           item('palette', 'Table colour', `<div class="sw swr">${Object.entries(THEMES).map(([k, t]) => `<button data-act="setc" data-k="table" data-v="${k}" class="${st.table === k ? 'on' : ''}" aria-pressed="${st.table === k}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${t.name}</button>`).join('')}</div>`, '', true),
           item('chip', 'Chip colour', `<div class="sw swr">${Object.entries(CHIPS).map(([k, c]) => `<button data-act="setc" data-k="chipColor" data-v="${k}" class="${st.chipColor === k ? 'on' : ''}" aria-pressed="${st.chipColor === k}"><span class="chip${k === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:26px"></span>${c.name}</button>`).join('')}</div>`, '', true),
@@ -7584,7 +7841,8 @@ function renderModalNow() {
           item('map', 'Quick tour', `<button class="q" data-act="tourreset">Show again</button>`)])
     };
     const dir = S.tabDir || ''; S.tabDir = '';
-    body = top('Settings') + tabs + `<div class="spane ${dir}">${(panes[tab] || panes.table)()}</div>` +
+    const head = `<div class="sh shset"><h2><span class="shsuit" aria-hidden="true"><b>♠</b><b class="r">♥</b><b>♣</b><b class="r">♦</b></span><span class="shtt">Settings</span></h2><button class="done" data-act="close">Done</button></div>`;
+    body = head + tabs + `<div class="spane ${dir}">${(panes[tab] || panes.table)()}</div>` +
         // save the whole current setup as your own default, and get back to it later
         (() => { const mine = loadMyDefaults(), same = mine && JSON.stringify(myDefaultsOf(settings())) === JSON.stringify(mine), just = S.defSavedAt && performance.now() - S.defSavedAt < 2500;
           return `<h3>&nbsp;</h3><button class="btn ghost setdef${just ? ' saved' : ''}" data-act="savedef">${just ? '✓ Saved as your default' : 'Set current settings as my default'}</button>` +
@@ -7710,7 +7968,7 @@ document.addEventListener('click', e => {
     case 'chpos': S.chartPos = b.dataset.v; renderModal(); break;
     case 'shsel': S.shSel = S.shSel === b.dataset.k ? null : b.dataset.k; renderModal(); break;
     case 'htab': S.helpTab = b.dataset.v; renderModal(); { const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0; } break;
-    case 'stab': { const order = ['table', 'sound', 'game', 'help'], a = order.indexOf(S.setTab || 'table'), z = order.indexOf(b.dataset.v); S.tabDir = z > a ? 'fromR' : z < a ? 'fromL' : ''; }
+    case 'stab': { const order = ['table', 'sound', 'game', 'help'], a = order.indexOf(S.setTab || 'table'), z = order.indexOf(b.dataset.v); S.tabDir = z > a ? 'fromR' : z < a ? 'fromL' : ''; S.tabFrom = Math.max(0, a); }
       { const h0 = modal.querySelector('.sheet')?.getBoundingClientRect().height || 0;
         S.setTab = b.dataset.v; renderModal();
         const sh = modal.querySelector('.sheet');
