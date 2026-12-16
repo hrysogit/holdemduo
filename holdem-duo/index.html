@@ -1970,6 +1970,15 @@ header nav{margin-left:auto}
 .over.ask .box p small{opacity:.7}
 /* ---- Hand review ---- */
 .ctl{position:relative}
+/* winning while drunk: the splat on the felt */
+.puke{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%);animation:pukeIn .5s .9s cubic-bezier(.2,1.5,.4,1) both}
+.puke svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));animation:pukeWobble 1.4s 1.3s ease-in-out both}
+@keyframes pukeIn{0%{opacity:0;transform:translate(-50%,-140%) scale(.3,1.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.25,.7)}75%{transform:translate(-50%,-50%) scale(.95,1.06)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes pukeWobble{25%{transform:scale(1.03,.97)}60%{transform:scale(.99,1.01)}}
+.pkd{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:#a7c43a;box-shadow:inset -1px -1px 0 #6f8a1e;opacity:0;animation:pkDrop .55s calc(1s + var(--k) * 25ms) cubic-bezier(.2,.7,.4,1) both}
+@keyframes pkDrop{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:1;transform:rotate(var(--a)) translateX(var(--r))}}
+.hurk{position:absolute;left:50%;top:-14%;translate:-50% 0;font:900 18px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.06em;color:#d6e86a;-webkit-text-stroke:1px #3d5010;text-shadow:0 2px 0 #3d5010,0 4px 8px rgba(0,0,0,.5);opacity:0;animation:hurk 1.6s .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hurk{0%{opacity:0;transform:scale(.3) rotate(-14deg)}18%{opacity:1;transform:scale(1.15) rotate(-6deg)}30%,75%{opacity:1;transform:scale(1) rotate(-6deg)}100%{opacity:0;transform:translateY(-14px) rotate(-6deg)}}
 /* the hand grade: floats just above the end-of-hand buttons, so nothing moves */
 .gradep{position:absolute;left:50%;bottom:calc(100% + 8px);z-index:12;width:min(440px,96%);translate:-50% 0;display:flex;align-items:flex-start;gap:11px;padding:10px 34px 10px 10px;border-radius:16px;text-align:left;
   background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 22%,#10161a),color-mix(in srgb,var(--gc) 9%,#0b0f12));border:1px solid color-mix(in srgb,var(--gc) 60%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--gc) 25%,transparent);
@@ -2794,6 +2803,19 @@ function sfx(kind, n) {
     }
     else if (kind === 'thunk') { tone(110, t, 0.18, 'sine', 0.6); tone(70, t, 0.25, 'sine', 0.5); snapNoise(t, 0.06, 0.5, 700); snapNoise(t + 0.01, 0.03, 0.25, 3500); }
     else if (kind === 'ignite') { snapNoise(t, 0.5, 0.35, 900); snapNoise(t + 0.05, 0.9, 0.18, 2400); tone(90, t, 0.35, 'sine', 0.18); for (let k = 0; k < 8; k++) snapNoise(t + 0.15 + k * 0.09 + Math.random() * 0.04, 0.012, 0.1, 5000); }
+    else if (kind === 'hurl') {   // a cartoon retch: two heaves (a low gurgling groan sliding down), then the splash
+      const heave = (t0, f0, f1, len, v) => {
+        const o = AC.createOscillator(), lp = AC.createBiquadFilter(), gn = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + len);
+        lfo.frequency.value = 23; lg.gain.value = f0 * .12; lfo.connect(lg); lg.connect(o.frequency);   // the gurgle
+        lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 6;
+        gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(v, t0 + .05); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+        o.connect(lp); lp.connect(gn); gn.connect(AC.destination); o.start(t0); lfo.start(t0); o.stop(t0 + len + .05); lfo.stop(t0 + len + .05);
+      };
+      heave(t, 210, 120, .28, .16); heave(t + .38, 260, 70, .55, .22);
+      snapNoise(t + .55, .5, .45, 600); snapNoise(t + .6, .35, .3, 1800); hiss(t + .62, .45, .12, 2500);   // the splash on the felt
+      for (let k = 0; k < 5; k++) snapNoise(t + .75 + k * .07 + Math.random() * .04, .05, .18, 900 + Math.random() * 900);   // the last drips
+    }
     else if (kind === 'hic') { tone(520, t, 0.07, 'triangle', 0.18); tone(780, t + 0.02, 0.06, 'sine', 0.1); snapNoise(t, 0.05, 0.25, 1400); }
     else if (kind === 'pour') { snapNoise(t, 1.6, 0.25, 700); snapNoise(t + 0.1, 1.4, 0.15, 1500); snapNoise(t + 0.4, 1.2, 0.12, 420); for (let k = 0; k < 4; k++) tone(2900 + k * 260, t + 0.9 + k * 0.06, 0.25, 'sine', 0.04); }
     else if (kind === 'rain') { for (let k = 0; k < 40; k++) snapNoise(t + k * 0.1 + Math.random() * 0.08, 0.02, 0.06, 3000 + Math.random() * 3000); snapNoise(t, 4, 0.12, 1800); }
@@ -3119,6 +3141,7 @@ function startHand() {
   S.tokAt = performance.now();   // the position chips have moved: full names for a moment, then chips
   if (active === 2) { S.sbSeat = S.dealer; S.bbSeat = nextIdx(S.dealer, inH); }
   else { S.sbSeat = nextIdx(S.dealer, inH); S.bbSeat = nextIdx(S.sbSeat, inH); }
+  cleanPuke();   // (the mess is wiped up with the cards)
   const swept = sweepTable();   // last hand's cards meet in the middle, then the pile is passed to the new dealer
   Object.assign(S, {chk: new Set(), agg: {}, paid: false, shown: null, betLvl: null, rr: null, bluff: null, board: [], result: null, reveal: false, over: false, street: 0, deck: shuffle(fullDeck()), acted: new Set(), muck: 0, cur: null, tell: null,
     liveEq: null, prevEq: null, drama: false, rabbit: null, rabbitTxt: '', replay: null, anim: null, burn: 0, aggr: null, flips: null, prem: null});
@@ -4103,6 +4126,9 @@ function complete(potSize) {
   if (S.result) {
     const me = S.players[S.vw], d = me && S.handStart ? me.chips - S.handStart[S.vw] : 0;
     if (+settings().review && S.mode !== 'pass' && d < 0 && S.dec && S.dec.length) S.review = buildReview(S.dec);
+    // won a hand while drunk: it all comes back up, onto the felt
+    { const de = document.documentElement;
+      if (S.result.winners && S.result.winners.has(S.vw) && de.classList.contains('drunk') && !de.classList.contains('sober') && !S.replaying) { const hand = S.hand; setTimeout(() => { if (S.hand === hand && S.screen === 'game') throwUp(); }, 1300); } }
     // the hand grade: a quick verdict on how you played it, win or lose (a helper, on by default)
     S.grade = +settings().grade && S.mode !== 'pass' && !S.replaying && S.dec && S.dec.length ? gradeHand(S.dec, d) : null;
     S.gradeAt = performance.now() + 1500; S.gradeShut = false; S.gradeStay = false;
@@ -4715,6 +4741,34 @@ function burnFly() {
 }
 // Too much, too fast: the whole screen blurs and sways for 10 seconds
 // It lasts one hand: you sober up when the next hand after this one finishes.
+// Too much whisky, and then you win: you lean over and throw up on the table. A cartoon splat lands on the felt
+// in front of you (with a few flying drops and a "HURK!"), and stays there until the cards are gathered up.
+function throwUp() {
+  if (reduceMotion()) return;
+  const hole = g.querySelector('.seat.hero .hole') || g.querySelector('.seat.hero'), felt = g.querySelector('.felt');
+  if (!hole) return;
+  const hr = hole.getBoundingClientRect(), fr = felt ? felt.getBoundingClientRect() : hr;
+  const P = bodyPt(hr.left + hr.width / 2, Math.max(fr.top + fr.height * .55, hr.top - hr.height * .55));   // on the felt, just in front of you
+  const W = Math.round(clamp(hr.width * 1.15, 90, 170));
+  sfx('hurl');
+  // the lurch
+  document.body.animate([{translate: '0 0'}, {translate: '0 -10px', offset: .25}, {translate: '0 14px', offset: .55}, {translate: '0 0'}], {duration: 700, delay: 380, easing: 'ease-in-out', composite: 'add'});
+  const el = document.createElement('div'); el.className = 'puke';
+  el.style.cssText = `left:${P.x}px;top:${P.y}px;width:${W}px;height:${Math.round(W * .62)}px`;
+  el.innerHTML = `<svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="pkg" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#d6e86a"/><stop offset=".55" stop-color="#a7c43a"/><stop offset="1" stop-color="#6f8a1e"/></radialGradient></defs>
+    <path d="M18 58 C6 46 22 30 38 36 C40 18 64 14 74 28 C84 10 112 14 112 32 C130 24 150 40 138 54 C156 62 146 84 124 80 C118 96 92 96 84 84 C70 98 44 94 44 80 C24 86 8 72 18 58 Z" fill="url(#pkg)" stroke="#5c7418" stroke-width="2"/>
+    <circle cx="8" cy="40" r="5" fill="#a7c43a"/><circle cx="150" cy="30" r="6" fill="#a7c43a"/><circle cx="146" cy="88" r="4" fill="#94b032"/><circle cx="14" cy="88" r="3.5" fill="#94b032"/>
+    <g fill="#e8d27a" stroke="#9a7f2a" stroke-width="1"><circle cx="58" cy="52" r="4"/><circle cx="92" cy="44" r="3.4"/><circle cx="104" cy="66" r="4.2"/><circle cx="72" cy="70" r="3"/><ellipse cx="120" cy="52" rx="4.5" ry="3"/><ellipse cx="40" cy="64" rx="3.5" ry="2.6"/></g>
+    <g fill="#c98a3a" opacity=".8"><circle cx="82" cy="58" r="2.4"/><circle cx="50" cy="44" r="2"/><circle cx="112" cy="40" r="2.2"/></g>
+    <ellipse cx="66" cy="40" rx="16" ry="6" fill="#fff" opacity=".35" transform="rotate(-12 66 40)"/></svg>` +
+    Array.from({length: 7}, (_, k) => `<i class="pkd" style="--a:${k * 51 + 10}deg;--r:${Math.round(W * (.45 + (k % 3) * .14))}px;--s:${4 + (k % 3) * 2}px;--k:${k}"></i>`).join('') +
+    `<b class="hurk">HURK!</b>`;
+  document.body.appendChild(el);
+  S.pukeHand = S.hand;
+}
+function cleanPuke() {
+  document.querySelectorAll('.puke').forEach(e => { if (e.animate && !reduceMotion()) e.animate([{opacity: 1}, {opacity: 0, transform: 'translate(-50%,-50%) scale(.8)'}], {duration: 380, fill: 'forwards'}).onfinish = () => e.remove(); else e.remove(); });
+}
 function drunkFx() {
   if (S.screen !== 'game') return;
   const de = document.documentElement;
@@ -6385,7 +6439,7 @@ function flipPlay(cap) {
 // Leaving the table: clear away anything still running on top of the screen,
 // like the news banner, camera flashes and the room's fireworks, lanterns, rain or burn card.
 function clearTableExtras() {
-  document.querySelectorAll('#news, .camflash, .bolt, .rain, .vfw, .skylant, .bubbles, .cork, .pour, .pdrop, .psplash, .drink, .burnfly, .bember, .bflame, .bash, #qts').forEach(e => e.remove());
+  document.querySelectorAll('.puke, #news, .camflash, .bolt, .rain, .vfw, .skylant, .bubbles, .cork, .pour, .pdrop, .psplash, .drink, .burnfly, .bember, .bflame, .bash, #qts').forEach(e => e.remove());
   soberUp(true); clearTimeout(S.drunkT); S.whiskyNew = false; S.whiskyGone = false; S.waiterOn = false; S.iceOut = false; document.querySelectorAll('.icecube, .waiterglass, .wbottle, .pour, .pdrop').forEach(e => e.remove()); document.querySelectorAll('.waiter').forEach(e => e.remove());
   clearTimeout(S.newsT); S.newsT = 0;
 }
