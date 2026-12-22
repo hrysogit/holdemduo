@@ -296,7 +296,10 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:600}
 /* ===== The Tournament Trail ===== */
 .screen.story{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
-.stbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:3;padding:8px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.stbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:3;padding:8px 0;background:transparent;transition:background .25s,box-shadow .25s}
+/* scrolled: a frosted bar the full width of the screen, so the map slides underneath it */
+.stbar.stuck{background:rgba(6,16,11,.72);box-shadow:0 0 0 100vmax rgba(6,16,11,.72),0 10px 18px -8px rgba(0,0,0,.6);clip-path:inset(0 -100vmax -24px);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.stbar .back{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
 .bankp{display:grid;gap:1px;padding:7px 16px 8px 14px;border-radius:14px;background:linear-gradient(180deg,#3a2a08,#1c1404);border:1.5px solid #f2c14e;box-shadow:0 0 18px rgba(242,193,78,.35),inset 0 1px 0 rgba(255,240,200,.3)}
 .bankp small{font:800 10.5px/1 Barlow,sans-serif;letter-spacing:.2em;color:rgba(255,231,163,.8)}
 .bankp b{font:800 28px/1 'Barlow Condensed',Barlow,sans-serif;color:#ffe08a;text-shadow:0 0 12px rgba(242,193,78,.5);font-variant-numeric:tabular-nums}
@@ -7747,6 +7750,13 @@ function renderStory() {
   if (story().evPending) setTimeout(mapEvent, sv0DrawDelay());
   { const s0 = story(); if (s0.drawTo) setTimeout(() => { const s1 = story(); if (s1.drawTo) { s1.drawTo = ''; storySave(s1); } const el = g.querySelector('.loc.drawin'); if (el) el.scrollIntoView({block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth'}); }, 60); }
   setTimeout(bankRoll, 30);
+  setTimeout(() => {   // the top bar turns frosted once the map scrolls under it
+    const bar = g.querySelector('.stbar'); if (!bar) return;
+    let sc = bar.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    if (!sc || sc === document.body) return;
+    const upd = () => bar.classList.toggle('stuck', sc.scrollTop > 6);
+    upd(); sc.addEventListener('scroll', upd, {passive: true});
+  }, 0);
   g.dataset.mode = 'phone';
   const sv = story(), broke = sv.over || sv.bank < SIDE_MIN, short = !broke && sv.bank < trailMin();
   if (broke && (!sv.over || !sv.overAt)) { sv.over = true; sv.overAt = sv.overAt || Date.now(); storySave(sv); }
