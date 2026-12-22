@@ -349,7 +349,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .trst{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trst div{display:grid;gap:2px;padding:8px;border-radius:12px;background:rgba(0,0,0,.3)}
 .trst b{font:800 22px 'Barlow Condensed',Barlow,sans-serif;color:#ffe08a}.trst small{font:600 11px Barlow,sans-serif;color:rgba(255,255,255,.6)}
 .trkeep{font:600 12px Barlow,sans-serif;color:rgba(255,231,163,.8)}
-.locs.over .loc{filter:grayscale(.85) brightness(.55);pointer-events:none}
+.locs.ended .loc{filter:grayscale(.85) brightness(.55);pointer-events:none}
 /* leaving a trail table: are you sure? */
 .lvwarn{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lvIn .2s both}
 @keyframes lvIn{from{opacity:0}}
@@ -444,7 +444,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .sgi{display:grid;gap:2px;min-width:0}.sgi b{font:800 15px Barlow,sans-serif}.sgi small{font:500 11.5px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.6)}
 .sgo{font:800 12px/1 Barlow,sans-serif;padding:7px 10px;border-radius:99px;color:#0d2a17;background:linear-gradient(180deg,#7dffb0,#2bc26b);white-space:nowrap}
 .sideg.short .sgo{color:#ff8a8a;background:rgba(255,80,80,.12)}
-.sides.over .sideg{filter:grayscale(.85) brightness(.55);pointer-events:none}
+.sides.ended .sideg{filter:grayscale(.85) brightness(.55);pointer-events:none}
 .shortn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,170,60,.1);border:1px solid rgba(255,170,60,.4);font:600 13px/1.35 Barlow,sans-serif;color:#ffd9a3}
 .shortn svg{width:16px;height:19px;flex:none;color:#ffb347}
 .mapnote{padding:10px 12px;border-radius:12px;background:rgba(60,255,140,.12);border:1px solid rgba(60,255,140,.45);font:700 14px Barlow,sans-serif;color:#9dffc4;text-align:center;animation:locIn .4s both}
@@ -2301,6 +2301,11 @@ header nav{margin-left:auto}
 .curtain h2{margin:0;font:900 clamp(34px,10vw,56px)/1.05 'Barlow Condensed',Barlow,sans-serif;color:var(--gold,#f2c14e);text-shadow:0 0 24px rgba(242,193,78,.45)}
 .curtain p{margin:0 0 10px;color:rgba(255,255,255,.75)}
 .curtain .btn{width:100%;min-height:56px;font-size:17px}
+.curtain .fpass{width:110px;height:64px;margin-bottom:4px;overflow:visible}
+.curtain .fpass rect{fill:rgba(242,193,78,.12);stroke:var(--gold,#f2c14e);stroke-width:2.5}
+.curtain .fpass .fpr{transform-origin:60px 35px;transform-box:view-box;animation:fpShut 2.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes fpShut{0%,15%{transform:none}45%,70%{transform:scaleX(-1)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.curtain .fpass .fpr{animation:none}}
 .curtain .cnote{letter-spacing:.04em;text-transform:none;font-weight:600;margin-top:4px}
 /* ---- Rebuy / add-on prompts ---- */
 .over.ask .box p small{opacity:.7}
@@ -2684,7 +2689,26 @@ header .hinfo{display:flex!important;align-items:center;gap:0}
 .hb{display:flex;flex-direction:column;justify-content:center;line-height:1;padding:2px 12px 2px 0}
 .hb+.hb{padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
 .hb small{font:700 9.5px Barlow,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:3px}
-button.hb.hpk{border:0;background:none;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.hb.hpk{border:0;background:none;color:inherit;font:inherit;padding:2px 12px 2px 0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hb+button.hb.hpk{padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
+/* Landscape: the room shows through behind the top-left info, so it sits on a dark glass panel with brighter labels */
+#g[data-mode=side] .hinfo,#g[data-mode=split] .hinfo{padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#g[data-mode=side] .hb small,#g[data-mode=split] .hb small{color:rgba(255,255,255,.78);font-size:10.5px;white-space:nowrap}
+#g[data-mode=side] .hb b,#g[data-mode=split] .hb b{font-size:20px}
+#g[data-mode=side] .main>.hs{min-height:56px}
+#g header{padding-left:max(22px,env(safe-area-inset-left))}   /* clear of the screen's rounded corner, in every layout */
+/* Portrait too: the top-left info sits on the same dark glass panel, with brighter labels */
+#g[data-mode=stack] .hinfo,#g[data-mode=compact] .hinfo,#g[data-mode=quick] .hinfo,#g[data-mode=peek] .hinfo{padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#g[data-mode=stack] .hb small,#g[data-mode=compact] .hb small,#g[data-mode=quick] .hb small,#g[data-mode=peek] .hb small{color:rgba(255,255,255,.78);white-space:nowrap}
+#g[data-mode=compact] .hinfo,#g[data-mode=quick] .hinfo,#g[data-mode=peek] .hinfo{padding:5px 10px;min-width:0}   /* the narrow outer screen: a little tighter so nothing squeezes */
+#g[data-mode=compact] .hb,#g[data-mode=quick] .hb,#g[data-mode=peek] .hb{padding-right:9px}
+#g[data-mode=compact] .hb+.hb,#g[data-mode=quick] .hb+.hb,#g[data-mode=peek] .hb+.hb{padding-left:9px}
+#g[data-mode=compact] .hb,#g[data-mode=quick] .hb,#g[data-mode=peek] .hb{flex:none}
+#g[data-mode=compact] .hb b,#g[data-mode=quick] .hb b,#g[data-mode=peek] .hb b{font-size:17px;white-space:nowrap}
+#g[data-mode=compact] .hb b em,#g[data-mode=quick] .hb b em,#g[data-mode=peek] .hb b em{margin:0 2px}
+#g[data-mode=compact] .hb small,#g[data-mode=quick] .hb small,#g[data-mode=peek] .hb small{letter-spacing:.08em}
+#g[data-mode=compact] header,#g[data-mode=quick] header,#g[data-mode=peek] header{padding-left:max(16px,env(safe-area-inset-left))}
+#g[data-mode=side] .main.near .seat.hero>.st{position:absolute;left:calc(100% + 6px);bottom:2px;height:auto;justify-content:flex-start}   /* your bet beside your name, clear of the strip */
 button.hb.hpk:active{transform:scale(.95)}
 .hb .hcar{font-style:normal;font-size:.9em;opacity:.8;margin-left:1px}
 .hpick{position:fixed;z-index:85;width:min(340px,calc(100vw - 16px));max-height:min(60vh,440px);display:flex;flex-direction:column;border-radius:16px;background:rgba(14,16,22,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.6);transform-origin:16px 0;animation:hpIn .26s cubic-bezier(.2,1.2,.4,1) both;overflow:hidden}
@@ -4935,19 +4959,26 @@ function promptH() {
 }
 
 // ---------- Pass & play ----------
+// A little Duo closing like a book, then opening again (the curtain's fold-and-pass hint).
+const FOLDPASS = `<svg class="fpass" viewBox="0 0 120 70" aria-hidden="true"><rect class="fpl" x="22" y="8" width="38" height="54" rx="6"/><g class="fpr"><rect x="60" y="8" width="38" height="54" rx="6"/></g><path class="fpa" d="M60 66v-2" /></svg>`;
 function curtainH() {
   const q = S.players[S.curtain];
   if (!q) return '';
   const toCall = Math.max(0, Math.min(S.bet - q.rb, q.chips));
-  return `<div class="curtain"><div class="cbox"><div class="ccard"><span class="cs tl">♠</span><span class="cs br">♠</span><small>Pass the phone to</small><h2>${esc(q.name)}</h2></div>` +
+  // On the Duo: fold it shut and hand it over. The next player looks at their cards on the small outer screen,
+  // where nobody else can see them, then opens it up to play (on the big screen their cards stay face down).
+  const duo = isFoldable(), shut = duo && innerHeight > innerWidth && innerWidth < 440;
+  const lab = duo ? (shut ? 'Over to' : 'Fold the phone and pass it to') : 'Pass the phone to';
+  const note = !duo ? 'Everyone else, look away.' : shut ? 'Your cards show on this small screen only. Unfold to see the table.' : 'Fold it shut and hand it over. Your cards stay hidden.';
+  return `<div class="curtain${duo ? ' cduo' : ''}"><div class="cbox">${duo && !shut ? FOLDPASS : ''}<div class="ccard"><span class="cs tl">♠</span><span class="cs br">♠</span><small>${lab}</small><h2>${esc(q.name)}</h2></div>` +
     `<p>Hand #${S.hand} · ${STREETS[S.street] || ''}${toCall ? ` · ${money(toCall)} to call` : ''}</p>` +
-    `<button class="btn go" data-act="takephone">I’m ${esc(q.name)}: show my cards</button><small class="cnote">Everyone else, look away.</small></div></div>`;
+    `<button class="btn go" data-act="takephone">I’m ${esc(q.name)}: show my cards</button><small class="cnote">${note}</small></div></div>`;
 }
 function takePhone() {
   const i = S.curtain;
   if (i == null) return;
   S.players.forEach(q => { q.human = q.id === i; });
-  S.vw = i; S.curtain = null; S.seatXY = null; S.oddsCache = null;
+  S.vw = i; S.curtain = null; S.seatXY = null; S.oddsCache = null; S.peeked = false; S.peekShown = false;   // (each player swipes up to look at their own cards)
   flipSwap(proceed);
 }
 
@@ -6237,7 +6268,7 @@ function replayBarH() {
 function hidingMine() {
   if (S.replaying) return false;   // in a replay you see your cards
   const me = S.players[S.vw];
-  return !!(me && +settings().hideMine && !S.peeked && !S.reveal && !S.over && me.inHand && me.hole.length);
+  return !!(me && (+settings().hideMine || (S.mode === 'pass' && isFoldable())) && !S.peeked && !S.reveal && !S.over && me.inHand && me.hole.length);
 }
 // Your hand as a badge: its name, coloured by how strong it is, with a five-bar meter.
 // It pops whenever it changes (a new street, a better hand).
@@ -6839,7 +6870,7 @@ function renderSetup2() {
   else {
     const maxAi = 8 - u.pp;
     u.ppAi = Math.min(u.ppAi, maxAi);
-    fields = `<div class="fld"><span>Game type</span>${gameTypesH(u)}<small>Two to four people share the phone. Cards stay hidden and the screen blanks between turns, so pass it round and tap to see your cards.</small></div>` +
+    fields = `<div class="fld"><span>Game type</span>${gameTypesH(u)}<small>${isFoldable() ? 'Two to four people share the phone. Between turns, fold it shut and pass it on: you look at your cards on the small screen, then unfold to play.' : 'Two to four people share the phone. Cards stay hidden and the screen blanks between turns, so pass it round and tap to see your cards.'}</small></div>` +
       `<div class="fld"><span>People playing</span><div class="step"><button data-act="ppc" data-d="-1" aria-label="Fewer people"${u.pp <= 2 ? ' disabled' : ''}>−</button><b>${u.pp}</b><button data-act="ppc" data-d="1" aria-label="More people"${u.pp >= 4 ? ' disabled' : ''}>+</button></div></div>` +
       `<div class="ais">${Array.from({length: u.pp}, (_, i) => `<label class="ai"><span>Player ${i + 1}</span><input type="text" data-pp="${i}" maxlength="14" value="${esc(u.ppNames[i] || '')}" placeholder="Player ${i + 1}" autocomplete="off" autocapitalize="words"></label>`).join('')}</div>` +
       `<div class="fld"><span>Computer players</span><div class="step"><button data-act="ppa" data-d="-1" aria-label="Fewer computer players"${u.ppAi <= 0 ? ' disabled' : ''}>−</button><b>${u.ppAi}</b><button data-act="ppa" data-d="1" aria-label="More computer players"${u.ppAi >= maxAi ? ' disabled' : ''}>+</button></div><small>${u.pp + u.ppAi} at the table. Plays like a cash game.</small></div>` +
@@ -7070,7 +7101,7 @@ function renderStory() {
       `<span class="sgi"><b>${T.name}</b><small>${esc(T.tag)} · blinds ${money(T.bb / 2)}/${money(T.bb)} · sit with ${money(T.min)}–${money(T.max)}</small></span>` +
       `<span class="sgo">${can ? `Sit with ${money(sit)}` : `Need ${money(T.min)}`}</span></button>`; }).join('');
   // short of a buy-in: the side games come first, where you need them
-  const sidesH = `<div class="sides${broke ? ' over' : ''}"><div class="sidesh"><b>Side games</b><small>Cash tables to rebuild your bankroll. Leave whenever you like and your chips go back on it.</small></div>${sides}</div>`;
+  const sidesH = `<div class="sides${broke ? ' ended' : ''}"><div class="sidesh"><b>Side games</b><small>Cash tables to rebuild your bankroll. Leave whenever you like and your chips go back on it.</small></div>${sides}</div>`;
   const cards = LOCS.map((L, k) => {
     const pr = PRESETS.find(p => p.loc === L.id), t = THEMES[L.look.table], c = CHIPS[L.look.chipColor], bk = BACKS[L.look.back] || BACKS.blue, lk = PRESET_LOOK[L.name];
     const can = !broke && sv.bank >= L.buy, won = sv.run.includes(L.id), chained = !can && !broke && sv.chained[L.id];
@@ -7092,13 +7123,14 @@ function renderStory() {
   g.innerHTML = `<div class="phoneframe"><div class="pf-screen"><div class="screen story">` +
     `<div class="stbar"><div class="bankp" role="status" aria-label="Bankroll ${money(sv.bank)}"><small>BANKROLL</small><b>${money(sv.bank)}</b></div><button class="back" data-act="menu">Menu ›</button></div>` +
     (note ? `<div class="mapnote" role="status">${esc(note)}</div>` : '') +
+    (broke ? `<div class="trover" role="status"><b>The trail is over</b><span>${money(sv.bank)} isn’t enough for a buy-in or a side game, so you’ll need to start again.</span>` +
+      `<div class="trst"><div><b>${sv.run.length}</b><small>Locations won</small></div><div><b>${money(Math.max(sv.peak || 0, TRAIL_START))}</b><small>Best bankroll</small></div></div>` +
+      `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small><button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button></div>` : '') +
     `<h2 class="sth">The Tournament Trail</h2><p class="sts">Buy in, beat the table and take the prize. Every location you win joins your themed tables in Settings.</p>` +
     cabinetH(sv) +
     (short ? `<div class="shortn">${PADLOCK}<span>Not enough for a buy-in. Win some money at the side games below first.</span></div>` : '') +
-    (short ? sidesH : '') + `<div class="locs${broke ? ' over' : ''}">${cards}</div>` + (short ? '' : sidesH) +
-    (broke ? `<div class="trover" role="status"><b>The trail is over</b><span>${money(sv.bank)} isn’t enough for a buy-in or a side game.</span>` +
-      `<div class="trst"><div><b>${sv.run.length}</b><small>Locations won</small></div><div><b>${money(Math.max(sv.peak || 0, TRAIL_START))}</b><small>Best bankroll</small></div></div>` +
-      `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small><button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button></div>` : '') +
+    (short ? sidesH : '') + `<div class="locs${broke ? ' ended' : ''}">${cards}</div>` + (short ? '' : sidesH) +
+
     `</div></div></div>`;
 }
 
@@ -8527,7 +8559,7 @@ function renderNow() {
   // Fold to peek: folding the phone shows just your cards, big and private; unfolding brings the table back.
   const folded = H > W && W < 440 && isFoldable();
   if (!folded) { S.peekTable = false; S.peekShown = false; }
-  if (folded && +settings().foldPeek && !S.peekTable && !S.replaying) {
+  if (folded && (+settings().foldPeek || S.mode === 'pass') && !S.peekTable && !S.replaying) {
     g.dataset.mode = 'peek';
     g.classList.toggle('drama', false);
     g.innerHTML = peekH(W, H) + promptH() + overH();
@@ -8561,9 +8593,12 @@ function renderNow() {
   } else {
     const toCall = me ? Math.max(0, Math.min(S.bet - me.rb, me.chips)) : 0;
     const pw = Math.round(clamp(W * .28, 220, 320));
-    html = `<div class="main">${headerH()}<div class="tw" id="tw"></div></div>` +
+    // Tall enough (the Duo unfolded on its side): your chances and hand sit under the table, by your cards.
+    // On a short landscape phone they stay in the side panel so the table keeps its height.
+    const near = H >= 480;
+    html = `<div class="main${near ? ' near' : ''}">${headerH()}<div class="tw" id="tw"></div>${near ? hs : ''}</div>` +
       `<aside style="width:${pw}px"><div class="sum"${S.raiseOpen && H < 480 ? ' hidden' : ''}><small>Your stack</small><div class="big"><span class="chip"></span><span class="cv">${money(me ? chipsShown(me) : 0)}</span></div>` +
-      `<p class="isp">${infoStripH()}</p>` + (S.cur === S.vw && !S.over && toCall > 0 ? `<small>${fmt(toCall)} to call</small>` : '') +
+      (near ? '' : `<p class="isp">${infoStripH()}</p>`) + (S.cur === S.vw && !S.over && toCall > 0 ? `<small>${fmt(toCall)} to call</small>` : '') +
       `</div>${S.raiseOpen && H < 480 ? '' : oddsH() + tipH()}<div class="ctl">${controlsH(true)}</div></aside>`;
   }
   g.innerHTML = html + (promptH() || overH());
