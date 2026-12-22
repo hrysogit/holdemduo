@@ -1394,7 +1394,10 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .bdsw{display:block;width:30px;height:42px;border-radius:4px;border:2px solid #f4f4f4;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 /* Settings: the heading and Done stay pinned at the top as you scroll, with the tabs pinned just under them */
 .sheet .sh{z-index:3}
-.sheet .sh+.stabs{top:calc(-14px + var(--shh,60px));z-index:2}
+.sheet .sh~.stabs{top:calc(-14px + var(--shh,60px));z-index:2}
+/* Settings › Table: the little table preview stays pinned under the tabs while you scroll */
+@media (max-height:760px){.sheet .spv.pin{height:118px}}
+.sheet .spv.pin{position:sticky;top:calc(-14px + var(--shh,60px) + var(--sth,52px));z-index:1;box-shadow:0 10px 18px -6px rgba(0,0,0,.65)}
 /* set as my default */
 .sheet .setdef.saved{background:color-mix(in srgb,var(--acc) 35%,rgba(255,255,255,.08));border-color:var(--acc)}
 .sheet .restdef{display:block;margin:10px auto 0}
@@ -2766,7 +2769,7 @@ html[data-cur=chips] .ch .cv::first-letter,html[data-cur=chips] .sum .big .cv::f
 .trcool b{font:800 16px/1.1 Barlow,sans-serif;color:#fff}
 .trcool b em{font-style:normal;font-variant-numeric:tabular-nums;color:#ffe08a}
 .trcool small{font:500 12px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.6)}
-.trover .btn[disabled]{opacity:.45;filter:grayscale(.6);pointer-events:none}
+.trover .btn[disabled],.trover .btn[aria-disabled=true]{opacity:.45;filter:grayscale(.6)}
 /* Trail difficulty */
 .trdiff{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .trdiff span{display:grid;gap:2px;min-width:0}.trdiff span b{font:800 15px/1 Barlow,sans-serif;color:#fff}.trdiff span small{font:500 12px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.6)}
@@ -2825,6 +2828,29 @@ html[data-cur=chips] .ch .cv::first-letter,html[data-cur=chips] .sum .big .cv::f
 .xunl b:nth-of-type(1){animation-delay:1.1s}.xunl b:nth-of-type(2){animation-delay:1.45s}.xunl b:nth-of-type(3){animation-delay:1.8s}
 @keyframes stampIn{0%{transform:scale(2.6) rotate(-10deg);opacity:0;filter:blur(2px)}70%{transform:scale(.94) rotate(1deg);opacity:1;filter:none}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.topple,.seat.bustnow>.plate,.seat.bustnow .startag,.seat:not(.hero) .hole.folding .card,.loc.drawin::before,.loc.drawin .lstep,.bankp b,.mapev .evdice i.roll,.xunl b{animation:none!important}}
+/* Reduce Transparency: solid panels, no frosted glass */
+html.noglass *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.noglass #g .hinfo{background:#0c1410!important}
+html.noglass .stbar.stuck{background:#0b140f!important}
+html.noglass .morepop{background:#18231d!important}
+html.noglass .lknote{background:#20180a!important}
+/* One menu button (regular iPhones, upright) */
+header nav.one{gap:0}
+.morebtn{display:flex!important;align-items:center;justify-content:center;gap:4px}
+.morebtn i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.morepop{position:fixed;z-index:92;min-width:190px;display:grid;padding:6px;border-radius:16px;background:rgba(18,26,22,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transform-origin:top right;animation:moreIn .18s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes moreIn{from{transform:scale(.85);opacity:0}}
+.morepop button{display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:11px;background:none;color:#fff;font:600 16px Barlow,sans-serif;text-align:left;cursor:pointer}
+.morepop button:active{background:rgba(255,255,255,.1)}
+.morepop button+button{border-top:1px solid rgba(255,255,255,.07)}
+.morepop svg{width:20px;height:20px;flex:none;opacity:.9}
+/* Lock notes */
+.lknote{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px));z-index:97;translate:-50% 0;display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:11px 16px;border-radius:16px;background:rgba(30,22,6,.94);border:1px solid rgba(242,193,78,.6);box-shadow:0 12px 30px rgba(0,0,0,.55);color:#fff;font:600 14px/1.35 Barlow,sans-serif;animation:lkIn .3s cubic-bezier(.2,1.2,.4,1) both;pointer-events:none}
+.lknote svg{flex:none;width:14px;height:17px;color:#f2c14e}
+.lknote b{color:#ffe08a}
+.lknote.out{transition:opacity .3s,transform .3s;opacity:0;transform:translateY(10px)}
+@keyframes lkIn{from{transform:translateY(14px);opacity:0}}
+button.lkchip{cursor:pointer;font:inherit;font:800 12px/1 Barlow,sans-serif}
 /* Trail complete: the rewards */
 .xunl{display:grid;justify-items:center;gap:3px;margin:8px 0 4px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(242,193,78,.22),rgba(242,193,78,.06));border:1px solid rgba(242,193,78,.6);box-shadow:0 0 18px rgba(242,193,78,.25);animation:sprzIn .6s .5s cubic-bezier(.2,1.4,.4,1) both}
 .xunl small{font:800 10.5px Barlow,sans-serif;letter-spacing:.18em;color:var(--gold,#f2c14e)}
@@ -3688,6 +3714,10 @@ const setSetting = (k, v) => { const s = settings(); s[k] = v; store(KEY_SET, s)
 // Low Power Mode (the iPhone app tells the page): the room effects, lamp haze and card shimmer rest to save battery.
 const saving = () => !!window.__lowPower && !!+settings().saveBattery;
 document.documentElement.classList.toggle('lowpower', saving());
+// iOS "Reduce Transparency" (the iPhone app passes it on; browsers that support the media query use that)
+const noGlass = () => !!window.__noGlass || !!(window.matchMedia && matchMedia('(prefers-reduced-transparency: reduce)').matches);
+document.documentElement.classList.toggle('noglass', noGlass());
+window.addEventListener('glasschange', () => document.documentElement.classList.toggle('noglass', noGlass()));
 window.addEventListener('lowpowerchange', () => { document.documentElement.classList.toggle('lowpower', saving()); if (S.screen === 'game') render(); });
 // Card size: bigger cards everywhere on the table.
 const cardScale = () => ({large: 1.15, huge: 1.3})[settings().cardSize] || 1;
@@ -3760,11 +3790,13 @@ function unlock(id) {
 }
 function nextToast() {
   const t = document.getElementById('toast'), d = toastQ[0];
-  if (!t || !d) return;
+  if (t && d && document.querySelector('.ntf')) { setTimeout(nextToast, 600); return; }   // an Island pop-up is showing: wait for it
+  if (!t || !d) { if (!toastQ.length && newsQ.length && S.screen === 'game') setTimeout(() => { if (!toastQ.length && newsQ.length) showNews(newsQ.shift()); }, 350); return; }
+  { const n = document.getElementById('news'); if (n) { newsQ.unshift(n.dataset.h); n.remove(); } }   // a ribbon in the way steps aside, and comes back after
   t.innerHTML = `${TROPHY}<span><small>Achievement unlocked</small><b>${esc(d[1])}</b></span>`;
   t.className = 'on'; sfx('turn');
   setTimeout(() => {
-    const home = S.screen === 'game' && g.querySelector('nav [data-act="menu"]');
+    const home = S.screen === 'game' && (g.querySelector('nav [data-act="menu"]') || g.querySelector('nav .morebtn'));
     if (home && t.animate && !reduceMotion()) {   // the trophy flies into the Home button, where your stats are kept
       const a = t.getBoundingClientRect(), h = home.getBoundingClientRect();
       const dx = h.left + h.width / 2 - (a.left + a.width / 2), dy = h.top + h.height / 2 - (a.top + a.height / 2);
@@ -7116,6 +7148,8 @@ function hinfoH() {
 
 function headerH() {
   const flame = '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9.5z"/></svg>';
+  if (g.classList.contains('phone') && innerHeight > innerWidth)   // a regular iPhone, upright: the four buttons fold into one
+    return `<header>${hinfoH()}${raceBarH()}${S.streak >= 2 ? `<span class="stk" aria-label="${S.streak} wins in a row">${flame}${S.streak}</span>` : ''}<nav class="one"><button class="morebtn" data-act="more" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button></nav></header>`;
   return `<header>${hinfoH()}${raceBarH()}${S.streak >= 2 ? `<span class="stk" aria-label="${S.streak} wins in a row">${flame}${S.streak}</span>` : ''}<nav>` +
     `<button data-act="menu" aria-label="Main menu">${ICON.home}</button><button data-act="log" aria-label="Hand log">${ICON.log}</button><button data-act="rank" aria-label="Help: how to play and hand types">${ICON.rank}</button><button data-act="settings" aria-label="Settings">${ICON.gear}</button></nav></header>`;
 }
@@ -7696,6 +7730,15 @@ function bankRoll() {
   };
   el.textContent = money(from); requestAnimationFrame(step);
 }
+// Locked things explain themselves: a short note on how to open them up.
+function lockNote(text) {
+  document.querySelector('.lknote')?.remove();
+  const el = document.createElement('div');
+  el.className = 'lknote'; el.setAttribute('role', 'status');
+  el.innerHTML = `${PADLOCK}<span>${text}</span>`;
+  document.body.appendChild(el);
+  clearTimeout(lockNote.t); lockNote.t = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, 3000);
+}
 // Map events: little surprises on the way between trail tables.
 const EV_ICON = {dice: '🎲', tip: '🍸', find: '🪙', taxi: '🚕', fan: '📸', viper: '✉️'};
 function mapEvent() {
@@ -7792,7 +7835,7 @@ function renderStory() {
     (broke ? `<div class="trover" role="status"><b>The trail is over</b><span>${money(sv.bank)} isn’t enough for a buy-in or a side game, so you’ll need to start again.</span>` +
       `<div class="trst"><div><b>${sv.run.length}</b><small>Locations won</small></div><div><b>${money(Math.max(sv.peak || 0, TRAIL_START))}</b><small>Best bankroll</small></div></div>` +
       `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small>` + (trailWait(sv) > 0
-        ? `<div class="trcool"><span class="tcring" style="${coolRing(trailWait(sv))}"></span><span><b>Back on the trail in <em class="tct">${fmtWait(trailWait(sv))}</em></b><small>Busted players sit out for ${TRAIL_COOL / 60000} minutes. Side games and the trail open again after that.</small></span></div><button class="btn go" data-act="storyreset" disabled>Start a new trail with ${money(TRAIL_START)}</button>`
+        ? `<div class="trcool"><span class="tcring" style="${coolRing(trailWait(sv))}"></span><span><b>Back on the trail in <em class="tct">${fmtWait(trailWait(sv))}</em></b><small>Busted players sit out for ${TRAIL_COOL / 60000} minutes. Side games and the trail open again after that.</small></span></div><button class="btn go" data-act="storyreset" aria-disabled="true">Start a new trail with ${money(TRAIL_START)}</button>`
         : `<button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button>`) + `</div>` : '') +
     (() => { const fr = trailFresh(sv), d = trailDiff();
       return `<div class="trdiff${fr ? '' : ' set'}"><span><b>Difficulty</b><small>${fr ? ({easy: 'Softer players at every table.', normal: 'The trail as it was built.', hard: 'Tougher players, and every table pays 50% more.'})[d] : 'Set for this trail. Choose again when you start a new one.'}</small></span>` +
@@ -9105,11 +9148,17 @@ function podiumH() {
   return `<div class="podium" aria-label="Final places">${cells[1] || ''}${cells[0]}${cells[2] || ''}</div>`;
 }
 // 17 News ticker and 16 camera flashes after big moments.
+// The top of the screen has one slot: an achievement goes first, and a news ribbon waits (or replays) until it's gone.
+const newsQ = [];
 function news(html) {
   if (reduceMotion() || S.screen !== 'game') return;
+  if (toastQ.length || document.querySelector('.ntf')) { if (!newsQ.includes(html)) newsQ.push(html); newsQ.splice(0, newsQ.length - 2); return; }
+  showNews(html);
+}
+function showNews(html) {
   document.getElementById('news')?.remove();
   const el = document.createElement('div');
-  el.id = 'news';
+  el.id = 'news'; el.dataset.h = html;
   el.innerHTML = `<span>${html}</span>`;
   document.body.appendChild(el);
   // a steady, readable speed: about 65 pixels a second across the screen, never less than 10 seconds
@@ -9622,7 +9671,7 @@ function settingsPreviewH(st) {
   const bump = S.pvKey && S.pvKey !== key; S.pvKey = key;
   const back = `<i class="pvb" style="background:repeating-linear-gradient(45deg,${bk[0]} 0 3px,${bk[1]} 3px 6px)"></i>`;
   const board = [[14, 3], [13, 1], [10, 0]].map(([r, s]) => cardH({r, s}, true, 28, false)).join('');
-  return `<div class="spv${st.view === '3d' || st.view === 'fp' ? ' v3d' : ''}${st.style === 'sleek' ? ' sleek' : ''}${bump ? ' bump' : ''}" role="img" aria-label="Preview of your table" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--pb:${t.bg1};--pr:${t.rail || '#5b3519'}">` +
+  return `<div class="spv pin${st.view === '3d' || st.view === 'fp' ? ' v3d' : ''}${st.style === 'sleek' ? ' sleek' : ''}${bump ? ' bump' : ''}" role="img" aria-label="Preview of your table" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--pb:${t.bg1};--pr:${t.rail || '#5b3519'}">` +
     (+st.raceBar ? '<div class="pvrace"><i style="flex:3;background:#e5484d"></i><i style="flex:2;background:#2f7fd6"></i><i style="flex:4;background:#f2c14e"></i><i style="flex:2;background:#2bc26b"></i></div>' : '') +
     `<div class="pvtbl"><div class="pvfelt"><div class="pvopp l">${back}${back}</div><div class="pvopp r">${back}${back}</div>` +
     `<div class="pvpot"><span class="cstk">${betChipList(260, 4).map(chipH).join('')}</span></div><div class="pvboard">${board}</div></div></div>` +
@@ -9663,7 +9712,7 @@ function renderModal() {
     if (!same || tabNow !== S.carTab) modal.querySelectorAll('.car').forEach(c => { const on = c.querySelector('.on'); if (on) c.scrollLeft = Math.max(0, on.offsetLeft - c.offsetLeft - (c.clientWidth - on.offsetWidth) / 2); });
     S.carTab = tabNow;
   }
-  { const sh = modal.querySelector('.sheet .sh'); if (sh) modal.style.setProperty('--shh', sh.offsetHeight + 'px'); }
+  { const sh = modal.querySelector('.sheet .sh'); if (sh) modal.style.setProperty('--shh', sh.offsetHeight + 'px'); const tb = modal.querySelector('.sheet .stabs'); if (tb) modal.style.setProperty('--sth', tb.offsetHeight + 'px'); }
   // opening: the dim fades in and the sheet rises into place
   if (S.modal && !was && !reduceMotion()) {
     modal.classList.remove('opening'); void modal.offsetWidth; modal.classList.add('opening');
@@ -9694,7 +9743,7 @@ function renderModalNow() {
     const panes = {
       table: noPv => (noPv ? '' : settingsPreviewH(st)) +
         card('Themed tables', [`<div class="ttiles car">${PRESETS.map((pr, k) => [pr, k]).sort((a, b) => tileRank(a[0]) - tileRank(b[0])).map(([pr, k], n) => themeTileH(pr, k, st).replace(`--k:${k};`, `--k:${n};`)).join('')}</div><p class="note qtip">Swipe sideways for more. During a game, hold the settings cog to switch themed tables.</p>`]) +
-        card('Table designer', !extrasUnlocked() ? [item('palette', 'Table designer', `<span class="lkchip">${PADLOCK}Locked</span>`, 'Win every table on the Tournament Trail to design your own table: felt, rail and chip colours.')] : [
+        card('Table designer', !extrasUnlocked() ? [item('palette', 'Table designer', `<button class="lkchip" data-act="locknote" data-t="Win every table on the Tournament Trail to unlock the Table designer.">${PADLOCK}Locked</button>`, 'Win every table on the Tournament Trail to design your own table: felt, rail and chip colours.')] : [
           `<p class="dznote">${st.table === 'custom' ? '<b class="dzon">In use</b> ' : ''}Pick a colour and it’s used straight away. Your themed tables are still above.</p>`,
           ...[['cFelt', 'Felt', FELT_SW, '#11683c', 'palette'], ['cRail', 'Rail', RAIL_SW, '#5b3519', 'view'], ['cChip', 'Chips', CHIP_SW, '#e3b02e', 'chip']].map(([k, nm, sw, d, ic]) => {
             const cur = okHex(st[k], d);
@@ -9725,8 +9774,8 @@ function renderModalNow() {
           item('neon', 'Neon sign', tg('neon', st.neon, 'Neon sign'), 'The glowing HOLD’EM sign on the wall behind the table.'),
           item('glass', 'Whisky', tg('whisky', st.whisky, 'Whisky'), 'A glass on the rail by your seat. Tap it to take a sip; tap the empty glass to top it up.'),
           item('glass', 'Spill on tilt', tg('spill', st.spill, 'Spill on tilt'), 'Tip your phone hard to the left or right and the whisky goes over. Needs motion access.')] : [
-          item('neon', 'Neon sign', `<span class="lkchip">${PADLOCK}Locked</span>`, 'Win every table on the Tournament Trail to unlock the HOLD’EM sign.'),
-          item('glass', 'Whisky', `<span class="lkchip">${PADLOCK}Locked</span>`, 'Win every table on the Tournament Trail to unlock a glass of whisky by your seat.')]),
+          item('neon', 'Neon sign', `<button class="lkchip" data-act="locknote" data-t="Win every table on the Tournament Trail to unlock the neon sign.">${PADLOCK}Locked</button>`, 'Win every table on the Tournament Trail to unlock the HOLD’EM sign.'),
+          item('glass', 'Whisky', `<button class="lkchip" data-act="locknote" data-t="Win every table on the Tournament Trail to unlock the whisky.">${PADLOCK}Locked</button>`, 'Win every table on the Tournament Trail to unlock a glass of whisky by your seat.')]),
           item('spark', 'Themed table animations', tg('roomFx', st.roomFx, 'Themed table animations'), roomOf(st) ? 'Snow, fireflies, lanterns and the like in the room around a themed table.' : 'Pick a themed table above to see these.')]),
       sound: () => card('Sound', [
           item('sound', 'Sound effects', tg('sound', st.sound, 'Sound effects')) +
@@ -9885,7 +9934,7 @@ function sectionReset(b) {
 }
 
 // What's new: shown once after an update (not on a first-ever launch).
-const WN_VER = '2026-12-22d';
+const WN_VER = '2026-12-22e';
 const WN_LIST = [
   ['Pause', 'Home now pauses the hand: Resume, Settings or Leave. The game also pauses itself when you switch apps.'],
   ['Settings search', 'A search box at the top of Settings, and a Reset button for each section.'],
@@ -9905,7 +9954,9 @@ const WN_LIST = [
   ['Map events', 'Little surprises between trail tables: dice in the alley, a waiter’s tip-off, a lucky find.'],
   ['Table designer', 'Win every table on the Tournament Trail to unlock it: pick your own felt, rail and chip colours.'],
   ['New card fronts', 'Art Deco, Neon Outline and Seventies.'],
-  ['Shake to deal', 'Between hands, shake the phone to shuffle and deal the next one.']
+  ['Shake to deal', 'Between hands, shake the phone to shuffle and deal the next one.'],
+  ['Tidier on iPhone', 'One menu button on regular iPhones, and anything locked now tells you how to unlock it.'],
+  ['Calmer alerts', 'News, achievements and pop-ups take turns. In Settings › Table the preview stays pinned while you scroll.']
 ];
 function whatsNew() {
   const K = 'holdemduo.whatsnew';
@@ -9950,6 +10001,7 @@ const RULES_H = [
 
 // ---------- Events ----------
 document.addEventListener('click', e => {
+  { const mp = document.querySelector('.morepop'); if (mp && (!e.target.closest('.morepop, .morebtn') || e.target.closest('.morepop [data-act]'))) mp.remove(); }   // the drop-down closes on any tap
   if (e.target === modal) { S.modal = null; renderModal(); return; }
   const b = e.target.closest('[data-act]');
   if (!b) return;
@@ -9973,13 +10025,13 @@ document.addEventListener('click', e => {
       break;
     }
     case 'storymap': openStory(); break;
-    case 'spingo': spinOpen(); break;
+    case 'spingo': { const sv = story(); if (sv.over || sv.bank < SPIN_BUY) { sfx('lock'); lockNote(`Spin &amp; Go needs ${money(SPIN_BUY)} to play.`); break; } spinOpen(); break; }
     case 'pcflip': b.classList.toggle('flipped'); sfx('flip'); break;
     case 'trdiff': { const sv = story(); if (!trailFresh(sv)) break; sv.diff = b.dataset.v; storySave(sv); sfx('chip'); render(); break; }
-    case 'storyreset': { const sv = story(); if (trailWait(sv) > 0) break; sv.played = false; sv.overAt = 0; sv.bank = TRAIL_START; sv.chained = {}; sv.run = []; sv.over = false; sv.peak = TRAIL_START; sv.runStart = Date.now(); sv.runDone = false; storySave(sv); sfx('chip', 3); if (S.screen === 'story') render(); else openStory(); break; }
+    case 'storyreset': { const sv = story(); if (trailWait(sv) > 0) { sfx('lock'); lockNote(`Busted players sit out for a while. Back on the trail in <b>${fmtWait(trailWait(sv))}</b>.`); break; } sv.played = false; sv.overAt = 0; sv.bank = TRAIL_START; sv.chained = {}; sv.run = []; sv.over = false; sv.peak = TRAIL_START; sv.runStart = Date.now(); sv.runDone = false; storySave(sv); sfx('chip', 3); if (S.screen === 'story') render(); else openStory(); break; }
     case 'storycont': unfoldThen(openStory); break;
     case 'sidego': { const T = SIDES.find(t => t.id === b.dataset.id); if (!T) break; const sv = story();
-      if (sv.bank >= T.min) sideEnter(T, b); else { sfx('lock'); if (b.animate && !reduceMotion()) b.animate([{translate: '0 0'}, {translate: '-6px 0'}, {translate: '6px 0'}, {translate: '0 0'}], {duration: 320}); } break; }
+      if (sv.bank >= T.min) sideEnter(T, b); else { sfx('lock'); lockNote(`The ${esc(T.name)} needs at least ${money(T.min)} to sit down.`); if (b.animate && !reduceMotion()) b.animate([{translate: '0 0'}, {translate: '-6px 0'}, {translate: '6px 0'}, {translate: '0 0'}], {duration: 320}); } break; }
     case 'sidecash': { sideCashOut(); const SR = S.storyRes; openStory(); if (SR) S.mapNote = `Cashed out ${money(SR.cash)} from the ${SR.L.name}`; render(); break; }
     case 'locgo': {
       const L = LOCS.find(l => l.id === b.dataset.id); if (!L) break;
@@ -9988,11 +10040,26 @@ document.addEventListener('click', e => {
       // not enough for the buy-in: chains wrap round it and a padlock snaps shut, until you can afford it
       sfx('lock');
       if (navigator.vibrate) try { navigator.vibrate([25, 30, 60]); } catch (er) {}
+      lockNote(`You need <b>${money(L.buy - sv.bank)}</b> more for the ${esc(L.name)} buy-in. ${sv.bank >= SIDE_MIN ? 'Win some at the side games.' : ''}`);
       if (!sv.chained[L.id]) { sv.chained[L.id] = 1; storySave(sv); S.chainNew = L.id; render(); }
       else if (b.animate && !reduceMotion()) { b.animate([{translate: '0 0'}, {translate: '-7px 0'}, {translate: '7px 0'}, {translate: '-4px 0'}, {translate: '0 0'}], {duration: 380}); const pl = b.querySelector('.plk'); if (pl) pl.animate([{rotate: '0deg'}, {rotate: '-14deg'}, {rotate: '12deg'}, {rotate: '0deg'}], {duration: 420}); }
       break;
     }
-    case 'presetlocked': { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); sfx('lock'); break; }
+    case 'presetlocked': { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); sfx('lock');
+      { const pr = PRESETS[+b.dataset.i], L = pr && LOCS.find(l => l.id === pr.loc); lockNote(L ? `Win the ${L.name} on the Tournament Trail to unlock this table.` : 'Win it on the Tournament Trail to unlock this table.'); }
+      break; }
+    case 'more': {   // the one menu button: Home, Hand log, Help and Settings in a small drop-down
+      const old = document.querySelector('.morepop');
+      if (old) { old.remove(); b.setAttribute('aria-expanded', 'false'); break; }
+      const r = b.getBoundingClientRect(), el = document.createElement('div');
+      el.className = 'morepop'; el.setAttribute('role', 'menu');
+      el.style.top = Math.round(r.bottom + 6) + 'px'; el.style.right = Math.round(innerWidth - r.right) + 'px';
+      el.innerHTML = [['menu', ICON.home, 'Home'], ['log', ICON.log, 'Hand log'], ['rank', ICON.rank, 'How to play'], ['settings', ICON.gear, 'Settings']]
+        .map(([a, ic, t]) => `<button role="menuitem" data-act="${a}">${ic}<span>${t}</span></button>`).join('');
+      document.body.appendChild(el); b.setAttribute('aria-expanded', 'true'); sfx('tick');
+      break;
+    }
+    case 'locknote': sfx('lock'); lockNote(esc(b.dataset.t || 'Locked.')); break;
     case 'rpback': rpStep(-1); break;
     case 'rpfwd': rpStep(1); break;
     case 'handpick': handPick(); break;
@@ -10072,7 +10139,7 @@ document.addEventListener('click', e => {
     case 'cnt': S.setup.count = clamp(S.setup.count + Number(b.dataset.d), 2, 8); render(); break;
     case 'nm': S.setup.mode = b.dataset.v === 'custom' ? 'custom' : 'random'; render(); break;
     case 'start': if (TILT.ask && !TILT.granted && !TILT.denied && !localStorage.getItem('holdemduo.tiltasked')) { try { localStorage.setItem('holdemduo.tiltasked', '1'); } catch (er) {} tiltAsk(); } startFromSetup(); break;
-    case 'setc': if (trailLocked() && ['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign', 'view', 'betChips'].includes(b.dataset.k)) break; { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; const go = () => { setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') render(); }; if (['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign'].includes(b.dataset.k)) fadeApply(go); else go(); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; break; }
+    case 'setc': if (trailLocked() && ['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign', 'view', 'betChips'].includes(b.dataset.k)) { sfx('lock'); lockNote('The table’s look is set for this trail table. Change it when you’re back on the map.'); break; } { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; const go = () => { setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') render(); }; if (['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign'].includes(b.dataset.k)) fadeApply(go); else go(); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; break; }
     case 'log': case 'rank': case 'settings':
       if (act === 'settings' && S.screen === 'game' && !S.modal && !reduceMotion()) {
         S.modal = act; renderModal();
