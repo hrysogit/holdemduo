@@ -292,6 +292,125 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .setup .btn.go.start,.screen .btn.go.start{background:linear-gradient(180deg,var(--acc),var(--acc2));--edge:color-mix(in srgb,var(--acc2) 70%,#000)}
 .setup input:focus,.setup select:focus,.row2 select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 .seg button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:600}
+/* ===== The Tournament Trail ===== */
+.screen.story{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.stbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:3;padding:8px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.bankp{display:grid;gap:1px;padding:7px 16px 8px 14px;border-radius:14px;background:linear-gradient(180deg,#3a2a08,#1c1404);border:1.5px solid #f2c14e;box-shadow:0 0 18px rgba(242,193,78,.35),inset 0 1px 0 rgba(255,240,200,.3)}
+.bankp small{font:800 10.5px/1 Barlow,sans-serif;letter-spacing:.2em;color:rgba(255,231,163,.8)}
+.bankp b{font:800 28px/1 'Barlow Condensed',Barlow,sans-serif;color:#ffe08a;text-shadow:0 0 12px rgba(242,193,78,.5);font-variant-numeric:tabular-nums}
+.sth{margin:2px 2px 0;font:800 30px/1.05 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.02em;background:linear-gradient(100deg,#fff,#ffe7a3 45%,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sts{margin:0 2px;font:500 14px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.7)}
+.locs{position:relative;display:grid;gap:14px;padding-left:22px}
+.locs::before{content:'';position:absolute;left:9px;top:20px;bottom:20px;width:3px;border-radius:2px;background:repeating-linear-gradient(180deg,rgba(242,193,78,.7) 0 8px,transparent 8px 14px)}
+.loc{position:relative;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;width:100%;padding:8px 12px 8px 8px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:#fff;text-align:left;cursor:pointer;animation:locIn .5s calc(.05s + var(--k) * 90ms) cubic-bezier(.2,1,.3,1) both;transition:transform .12s}
+.loc:active{transform:scale(.98)}
+@keyframes locIn{from{opacity:0;transform:translateX(-14px)}}
+.loc.open{border-color:rgba(242,193,78,.55);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(242,193,78,.2)}
+.loc .tsc{height:88px;margin:0;border-radius:12px}
+.loc .lstep{position:absolute;left:-23px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Barlow,sans-serif;color:#1a1206;background:#f2c14e;box-shadow:0 0 0 3px var(--bg),0 0 12px rgba(242,193,78,.6)}
+.loc.short .lstep{background:#6b6b6b;color:#ddd;box-shadow:0 0 0 3px var(--bg)}
+.loc .lin{display:grid;gap:4px;min-width:0}
+.loc .lnm{font:800 20px/1.05 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.02em}
+.loc .hst{display:inline-block;margin-left:8px;vertical-align:3px;padding:2px 6px;border-radius:5px;font:900 9.5px/1.1 Barlow,sans-serif;font-style:normal;letter-spacing:.14em;color:#1a0a02;background:linear-gradient(180deg,#ffd36b,#e08a1c);box-shadow:0 0 10px rgba(255,170,60,.45)}
+.loc .ltg{font:600 12px/1.25 Barlow,sans-serif;color:rgba(255,255,255,.6)}
+.loc .lmon{display:flex;flex-wrap:wrap;gap:6px}
+.loc .lmon em{font:800 10px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.12em;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.65)}
+.loc .lmon em b{font-size:13.5px;letter-spacing:.02em;color:#fff;margin-left:2px}
+.loc .lmon .lp b{color:#7dffb0}
+.loc .lgo{justify-self:start;font:800 13px/1 Barlow,sans-serif;letter-spacing:.06em;padding:6px 12px;border-radius:99px;color:#1a1206;background:linear-gradient(180deg,#ffe08a,#f2c14e);box-shadow:0 3px 10px rgba(242,193,78,.4)}
+.loc .lneed{font:800 12.5px/1 Barlow,sans-serif;color:#ff8a8a}
+.loc.short .tsc{filter:grayscale(.45) brightness(.7)}
+.loc .lwon{position:absolute;right:10px;top:8px;font:900 11px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.14em;padding:4px 8px;border-radius:6px;color:#0d2a17;background:#5ee08f;rotate:6deg;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+/* not enough for the buy-in: chains across it and a padlock, until you can afford it */
+.loc .lchain{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;display:none}
+.loc.chained .lchain{display:block}
+.loc.chained{border-color:rgba(255,120,120,.35)}
+.loc.chained .lin,.loc.chained .tsc{filter:grayscale(.8) brightness(.5)}
+.loc .lchain .chn{position:absolute;left:-10%;right:-10%;top:50%;height:12px;margin-top:-6px;background:radial-gradient(ellipse 6px 4px at 50% 50%,transparent 60%,#c9cdd3 64%,#8a9098 85%,transparent 90%) 0 0/16px 12px,radial-gradient(ellipse 6px 2px at 50% 50%,#c9cdd3 50%,transparent 60%) 8px 0/16px 12px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.loc .lchain .chn.a{rotate:14deg}.loc .lchain .chn.b{rotate:-14deg}
+.loc .lchain .plk{position:absolute;left:50%;top:50%;width:38px;height:44px;translate:-50% -46%;color:#e9c46a;filter:drop-shadow(0 4px 6px rgba(0,0,0,.7))}
+.loc .lchain .plk svg{width:100%;height:100%}
+.loc.slam{animation:locShake .5s .25s both}
+.loc.slam .lchain .chn.a{animation:chainIn .32s cubic-bezier(.2,1.4,.4,1) both}.loc.slam .lchain .chn.b{animation:chainIn .32s .08s cubic-bezier(.2,1.4,.4,1) both}
+.loc.slam .lchain .plk{animation:plkDrop .5s .18s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes chainIn{from{transform:scaleX(0);opacity:0}}
+@keyframes plkDrop{0%{transform:translateY(-70px) scale(1.4);opacity:0}60%{transform:translateY(4px) scale(1);opacity:1}100%{transform:none}}
+@keyframes locShake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.loc.unchain .lchain .chn.a{animation:chainOff .7s .3s ease-in both}.loc.unchain .lchain .chn.b{animation:chainOff2 .7s .35s ease-in both}
+.loc.unchain .lchain .plk{animation:plkOpen .8s .1s ease-in both}
+.loc.unchain .lin,.loc.unchain .tsc{animation:unDim .6s .6s both}
+@keyframes chainOff{to{transform:translate(-40px,60px) rotate(-20deg);opacity:0}}
+@keyframes chainOff2{to{transform:translate(40px,60px) rotate(20deg);opacity:0}}
+@keyframes plkOpen{30%{transform:translateY(-8px) scale(1.1)}100%{transform:translateY(80px) rotate(40deg);opacity:0}}
+@keyframes unDim{to{filter:none}}
+.trover{display:grid;gap:10px;padding:16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,80,80,.14),rgba(255,80,80,.05));border:1px solid rgba(255,120,120,.45);text-align:center;animation:locIn .5s both}
+.trover>b{font:800 26px/1 'Barlow Condensed',Barlow,sans-serif;color:#ff8a8a;letter-spacing:.02em}
+.trover>span{font:500 14px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.75)}
+.trst{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trst div{display:grid;gap:2px;padding:8px;border-radius:12px;background:rgba(0,0,0,.3)}
+.trst b{font:800 22px 'Barlow Condensed',Barlow,sans-serif;color:#ffe08a}.trst small{font:600 11px Barlow,sans-serif;color:rgba(255,255,255,.6)}
+.trkeep{font:600 12px Barlow,sans-serif;color:rgba(255,231,163,.8)}
+.locs.over .loc{filter:grayscale(.85) brightness(.55);pointer-events:none}
+/* leaving a trail table: are you sure? */
+.lvwarn{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lvIn .2s both}
+@keyframes lvIn{from{opacity:0}}
+.lvbox{width:min(360px,100%);display:grid;gap:10px;padding:20px 18px 16px;border-radius:20px;background:linear-gradient(180deg,#2a1414,#160a0a);border:1px solid rgba(255,120,120,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;animation:lvBox .3s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes lvBox{from{transform:scale(.9) translateY(10px)}}
+.lvic{font-size:30px;color:#ffb347}
+.lvbox h3{margin:0;font:800 22px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#fff}
+.lvbox p{margin:0;font:500 14.5px/1.4 Barlow,sans-serif;color:rgba(255,255,255,.8)}.lvbox p b{color:#ff8a8a}
+.lvbtns{display:grid;gap:8px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.lvwarn,.lvbox{animation:none}}
+.btn.ctrail small{margin-left:8px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.3);color:#ffe08a;font-weight:800}
+.hb.bankh b{color:#ffe08a;text-shadow:0 0 10px rgba(242,193,78,.45)}
+.hb.bankh{padding-right:12px;margin-right:2px;border-right:1px solid rgba(255,255,255,.15)}
+.sres{display:grid;justify-items:center;gap:4px;margin:6px 0 10px}
+.sres .sover{margin:6px 0 0;font:800 14px Barlow,sans-serif;color:#ff8a8a}
+.sres .spz{font:900 40px/1 'Barlow Condensed',Barlow,sans-serif;color:#7dffb0;text-shadow:0 0 16px rgba(60,255,140,.5)}
+.sres .slost{font:900 34px/1 'Barlow Condensed',Barlow,sans-serif;color:#ff8a8a}
+.sres small{font:600 13px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.75);text-align:center}
+.sres .sunl{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.5);font:600 13px/1.3 Barlow,sans-serif;color:#ffe7a3;text-align:left}
+.sres .sunl svg{width:18px;height:22px;flex:none;color:#f2c14e}
+.stnote{display:block;margin-top:6px;color:#ffe7a3!important}
+@media (prefers-reduced-motion:reduce){.loc,.loc *{animation:none!important}}
+.setup .fixd .fixv{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18)}
+.setup .fixd .fixv b{font:700 16px Barlow,sans-serif;color:#fff}
+.setup .fixd .fixv i{width:14px;height:17px;color:rgba(242,193,78,.75)}.setup .fixd .fixv i svg{width:100%;height:100%}
+/* at a trail table: the table's look can't be changed */
+.spane.trlock .scard:not([data-c="Cards"]),.spane.trlock .stprev,.spane.trlock .scap{pointer-events:none;filter:grayscale(.7) brightness(.6)}
+.spane.trlock .scard[data-c="Cards"]{filter:none;pointer-events:auto}
+.trlockb{display:flex;align-items:center;gap:12px;margin:10px 4px 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(242,193,78,.16),rgba(242,193,78,.05));border:1px solid rgba(242,193,78,.5)}
+.trlockb>svg{width:22px;height:26px;flex:none;color:#f2c14e}
+.trlockb span{display:grid;gap:3px}.trlockb b{font:800 15px Barlow,sans-serif;color:#ffe7a3}.trlockb small{font:500 12.5px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.75)}
+/* the secret: the island on the home screen's phone, and its notification */
+.duo-screen .ntf{position:absolute;z-index:4;left:6%;right:6%;top:calc(var(--h)*.03);display:flex;align-items:center;gap:calc(var(--h)*.016);padding:calc(var(--h)*.016) calc(var(--h)*.02);border-radius:calc(var(--h)*.035);
+  background:rgba(28,28,32,.86);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-align:left;pointer-events:none;
+  animation:ntfIn 3.2s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes ntfIn{0%{transform:translateY(-150%) scale(.94);opacity:0}12%{transform:none;opacity:1}86%{transform:none;opacity:1}100%{transform:translateY(-150%) scale(.96);opacity:0}}
+.ntf .nap{flex:none;width:calc(var(--h)*.06);height:calc(var(--h)*.06);border-radius:calc(var(--h)*.015);display:grid;place-items:center;font-size:calc(var(--h)*.036);line-height:1;color:#fff;background:linear-gradient(160deg,#2bb468,#11683c);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.ntf .ntx{display:grid;gap:1px;min-width:0;flex:1}
+.ntf small{font:700 calc(var(--h)*.019)/1 Barlow,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.55)}.ntf small i{font-style:normal;font-weight:500;letter-spacing:0;margin-left:3px}
+.ntf b{font:800 calc(var(--h)*.03)/1.1 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf em{font:500 calc(var(--h)*.021)/1.2 Barlow,sans-serif;font-style:normal;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf .nlk{flex:none;width:calc(var(--h)*.03);height:calc(var(--h)*.036);color:#ff8a8a}.ntf.on .nlk{color:#7dffb0}.ntf .nlk svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.duo-screen .ntf{animation:none}}
+.duoisl{position:absolute;z-index:3;top:calc(var(--h)*.032 - 10px);right:calc(var(--h)*.036 - 10px);width:calc(var(--h)*.046 + 20px);height:calc(var(--h)*.046 + 20px);padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.duoisl:active{background:radial-gradient(circle,rgba(255,255,255,.18),transparent 60%)}
+.islpill{position:fixed;z-index:120;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:99px;background:#050505;color:#fff;white-space:nowrap;overflow:hidden;translate:-50% -50%;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);font:700 13.5px Barlow,sans-serif;pointer-events:none;
+  animation:islGrow 2.4s cubic-bezier(.3,1.3,.5,1) both}
+.islpill i{width:14px;height:17px;flex:none;color:#ff8a8a}.islpill.on i{color:#7dffb0}.islpill i svg{width:100%;height:100%}
+.islpill span{animation:islTxt 2.4s both}
+@keyframes islGrow{0%{max-width:14px;height:14px;padding:0}14%{max-width:260px;height:34px;padding:0 14px 0 10px}84%{max-width:260px;height:34px;padding:0 14px 0 10px;opacity:1}100%{max-width:14px;height:14px;padding:0;opacity:0}}
+@keyframes islTxt{0%,10%{opacity:0}20%,80%{opacity:1}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.islpill,.islpill span{animation:none}}
+.lkchip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.45);color:#ffe7a3;font:800 12px/1 Barlow,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.lkchip svg{width:11px;height:13px;color:#f2c14e}
+.setup .setgo{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;border-radius:12px;border:1px solid rgba(242,193,78,.45);background:linear-gradient(180deg,rgba(242,193,78,.16),rgba(242,193,78,.05));color:#ffe7a3;text-align:left;cursor:pointer;transition:transform .1s,background-color .2s}
+.setup .setgo:active{transform:scale(.98)}
+.setup .setgo>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.setup .setgo>span{display:grid;gap:2px;flex:1;min-width:0}
+.setup .setgo b{font:800 16px/1.1 Barlow,sans-serif;color:#fff}
+.setup .setgo span small{font:600 12.5px/1.2 Barlow,sans-serif;color:rgba(255,231,163,.75)}
+.setup .setgo>i{font-style:normal;font-size:24px;line-height:1;color:var(--gold)}
 .seg button.on{background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 8px color-mix(in srgb,var(--acc) 40%,transparent)}
 .sheet h3{margin:18px 0 8px;font-size:15px;color:var(--dim);font-weight:600}
 .note{color:var(--dim);font-size:13px;margin:8px 0 0}
@@ -503,7 +622,7 @@ header .lv{color:var(--gold);font-size:12px}
 @keyframes chGain{0%{color:inherit;text-shadow:none}12%{color:#ffe08a;text-shadow:0 0 12px rgba(242,193,78,.9);transform:scale(1.12)}60%{color:#ffe08a;text-shadow:0 0 8px rgba(242,193,78,.5);transform:scale(1)}100%{color:inherit;text-shadow:none}}
 .ch{display:inline-flex;align-items:center;transform-origin:left center}
 /* Money on the nameplates: condensed bold figures in a warm white, with a smaller gold dollar sign */
-.ch .cv{display:inline-block;font:600 1.02em/1.1 Barlow,sans-serif;letter-spacing:.015em;color:#fff3d6;text-shadow:0 1px 1px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.ch .cv{display:inline-block;white-space:nowrap;font:600 1.02em/1.1 Barlow,sans-serif;letter-spacing:.015em;color:#fff3d6;text-shadow:0 1px 1px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
 .ch .cv::first-letter{font-size:.86em;font-weight:700;color:var(--gold);margin-right:.08em}
 .ch.gain .cv{color:inherit}
 .sum .big .cv::first-letter{font-size:.8em;color:var(--gold);margin-right:.04em}
@@ -813,6 +932,7 @@ button.neon:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:
 /* the burn card: flicked off the table, it catches fire in the air and burns away to nothing */
 @property --bp{syntax:'<number>';inherits:true;initial-value:0}
 .burnfly{position:fixed;z-index:56;pointer-events:none;margin:0}
+.burnfly .card{padding:0;min-height:0}   /* (the button class .back would otherwise pad a small card out to 30px) */
 .burnfly .card{position:relative;--bp:0;animation:burnAway 1.05s .15s cubic-bezier(.55,0,.85,.55) forwards;
   -webkit-mask:radial-gradient(circle at 82% 88%,transparent calc(var(--bp) * 150%),#000 calc(var(--bp) * 150% + 6%));mask:radial-gradient(circle at 82% 88%,transparent calc(var(--bp) * 150%),#000 calc(var(--bp) * 150% + 6%))}
 .burnfly .card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 82% 88%,transparent calc(var(--bp) * 150%),#fff3b0 calc(var(--bp) * 150% + .5%),#ff8a1a calc(var(--bp) * 150% + 3%),#6a1a04 calc(var(--bp) * 150% + 7%),rgba(20,8,2,.85) calc(var(--bp) * 150% + 12%),transparent calc(var(--bp) * 150% + 26%))}
@@ -987,6 +1107,96 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .amb .chand .bulb{position:absolute;top:var(--by);left:var(--bx);width:6px;height:6px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px 2px rgba(255,230,160,.8),0 0 18px 4px rgba(255,210,120,.35);animation:twinkle var(--fd) var(--fdl) ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.75;scale:1}50%{opacity:1;scale:1.35}}
 .amb .chand .gl{position:absolute;left:50%;top:30px;width:200px;height:120px;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,225,160,.18),transparent);pointer-events:none}
+/* Dinner Table */
+.amb .pend{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;animation:pendSw 5s var(--fdl,0s) ease-in-out infinite alternate}
+@keyframes pendSw{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.amb .pend .cord{position:absolute;left:-1px;top:0;width:2px;height:min(8vh,54px);background:#2a1a10}
+.amb .pend .shade{position:absolute;left:-30px;top:min(8vh,54px);width:60px;height:26px;border-radius:30px 30px 4px 4px;background:linear-gradient(#d08f3a,#7a4a14);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 4px 18px rgba(255,190,110,.6)}
+.amb .pend .cone{position:absolute;left:-40vmin;top:calc(min(8vh,54px) + 22px);width:80vmin;height:60vh;background:radial-gradient(50% 80% at 50% 0%,rgba(255,214,150,.2),transparent 75%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);pointer-events:none}
+.amb .wclock{position:absolute;right:5%;top:4%;width:min(11vmin,64px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f4ecd8 0 62%,#e2d6b8 63%);border:4px solid #6b4224;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.amb .wclock i{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:2px;background:#2a1a10}
+.amb .wclock .hh{width:3px;height:26%;margin-left:-1.5px}.amb .wclock .mh{width:2px;height:38%;margin-left:-1px}
+.amb .wclock .sec{width:1px;height:40%;margin-left:-.5px;background:#b3262d;animation:clkSec 60s var(--fdl,0s) steps(60) infinite}
+@keyframes clkSec{to{rotate:360deg}}
+/* Garage */
+.amb .rdoor{position:absolute;left:8%;right:8%;top:0;height:min(22vh,150px);background:repeating-linear-gradient(180deg,#3a3d42 0 9px,#2a2c30 9px 11px);opacity:.55;border-radius:0 0 4px 4px;box-shadow:inset 0 -14px 20px rgba(0,0,0,.45)}
+.amb .ftube{position:absolute;left:50%;top:2%;width:min(36vw,220px);height:7px;translate:-50% 0;border-radius:4px;background:#eef6ff;box-shadow:0 0 16px 5px rgba(200,230,255,.55),0 0 60px 20px rgba(200,230,255,.15);animation:ftube 7s var(--fdl,0s) infinite}
+@keyframes ftube{0%,70%,73%,76%,79%,100%{opacity:1}71.5%,74.5%,77.5%{opacity:.15}}
+.amb .dust{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,250,230,.7);animation:dust var(--fd) var(--fdl) ease-in-out infinite alternate}
+@keyframes dust{to{transform:translate(var(--fx),var(--fy))}}
+/* Bar */
+.amb .shelf{position:absolute;left:6%;right:6%;top:2%;height:54px;display:flex;align-items:flex-end;justify-content:space-around;border-bottom:5px solid #5a2e14;box-shadow:0 8px 16px rgba(0,0,0,.4)}
+.amb .btl{position:relative;width:12px;height:var(--bh);border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#000),var(--c) 45%,color-mix(in srgb,var(--c) 70%,#fff) 55%,color-mix(in srgb,var(--c) 60%,#000));opacity:.85}
+.amb .btl::before{content:'';position:absolute;left:3.5px;top:-11px;width:5px;height:12px;border-radius:2px 2px 0 0;background:inherit}
+.amb .btl::after{content:'';position:absolute;left:2px;top:4px;width:2px;height:55%;border-radius:2px;background:rgba(255,255,255,.7);opacity:0;animation:btlGlint 4.5s var(--fdl,0s) ease-in-out infinite}
+@keyframes btlGlint{0%,80%,100%{opacity:0}88%{opacity:.9}}
+.amb .edb{position:absolute;top:0;width:12px;height:calc(var(--len) + 16px);margin-left:-6px}
+.amb .edb::before{content:'';position:absolute;left:5.5px;top:0;width:1px;height:var(--len);background:#1a0f08}
+.amb .edb::after{content:'';position:absolute;left:0;top:var(--len);width:12px;height:16px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 40%,#fff2c0,#ffb347 60%,#c06a14);box-shadow:0 0 14px 5px rgba(255,170,70,.45);animation:edb 2.6s var(--fdl,0s) ease-in-out infinite}
+@keyframes edb{50%{box-shadow:0 0 10px 3px rgba(255,170,70,.3);filter:brightness(.88)}}
+/* Club */
+.amb .beam{position:absolute;top:-4%;width:min(14vmin,80px);height:85vh;margin-left:min(-7vmin,-40px);transform-origin:50% 0;background:linear-gradient(color-mix(in srgb,var(--c) 55%,transparent),transparent 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(3px);opacity:.55;animation:beam var(--fd) var(--fdl) ease-in-out infinite alternate}
+@keyframes beam{from{rotate:-32deg}to{rotate:32deg}}
+.amb .bok{position:absolute;width:var(--bs);height:var(--bs);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%);opacity:.35;animation:bok var(--bp) var(--fdl) ease-in-out infinite}
+@keyframes bok{50%{opacity:.8;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.amb .pend,.amb .wclock .sec,.amb .ftube,.amb .dust,.amb .btl::after,.amb .edb::after,.amb .beam,.amb .bok{animation:none!important}}
+/* Christmas */
+.amb .xlights{position:absolute;left:-2%;right:-2%;top:0;height:30px}
+.amb .xlights svg{position:absolute;inset:0;width:100%;height:24px}
+.amb .xb{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:45% 45% 50% 50%;background:radial-gradient(circle at 40% 35%,#fff 0 12%,var(--c) 40%);box-shadow:0 0 8px 2px var(--c);animation:xTwk 1.6s var(--fdl,0s) ease-in-out infinite}
+.amb .xb::before{content:'';position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#2b2b2b}
+@keyframes xTwk{0%,100%{opacity:1;filter:brightness(1.15)}45%{opacity:.35;filter:brightness(.7)}}
+.amb .xtree{position:absolute;right:3%;top:3%;height:min(17vh,120px);aspect-ratio:60/90;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.amb .xtree svg{width:100%;height:100%;overflow:visible}
+.amb .xbb{animation:xTwk 1.8s var(--fdl,0s) ease-in-out infinite;filter:drop-shadow(0 0 2px currentColor)}
+.amb .xstar{transform-origin:30px 7px;animation:xStar 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffe27a)}
+@keyframes xStar{50%{transform:scale(1.18) rotate(8deg);filter:drop-shadow(0 0 9px #fff3b0)}}
+/* New Year's Eve */
+.amb .cnf{position:absolute;top:-4%;width:5px;height:9px;border-radius:1px;background:var(--c);opacity:.85;box-shadow:0 0 4px color-mix(in srgb,var(--c) 70%,transparent);animation:cnfFall var(--fd) var(--fdl) linear infinite}
+@keyframes cnfFall{to{transform:translate(var(--fx),110vh) rotate(var(--rt)) rotateY(540deg)}}
+.amb .nfw{position:absolute;width:min(22vmin,140px);aspect-ratio:1;margin:calc(min(22vmin,140px) / -2) 0 0 calc(min(22vmin,140px) / -2);border-radius:50%;background:repeating-conic-gradient(var(--c) 0 3deg,transparent 3deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 34%,#000 47%,transparent 50%);mask:radial-gradient(circle,transparent 30%,#000 34%,#000 47%,transparent 50%);filter:drop-shadow(0 0 6px var(--c));opacity:0;animation:nfw var(--fd) var(--fdl) ease-out infinite}
+@keyframes nfw{0%,62%{transform:scale(.05);opacity:0}64%{opacity:1}80%{opacity:.85}92%,100%{transform:scale(1);opacity:0}}
+/* Halloween */
+.amb .moon{position:absolute;right:6%;top:3%;width:min(17vmin,110px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 30% 38%,rgba(120,100,40,.18) 0 9%,transparent 11%),radial-gradient(circle at 62% 62%,rgba(120,100,40,.16) 0 7%,transparent 9%),radial-gradient(circle at 70% 30%,rgba(120,100,40,.12) 0 5%,transparent 7%),radial-gradient(circle at 40% 38%,#fffbe6,#f1e3a6 68%,#d6bd72);
+  box-shadow:0 0 40px 12px rgba(255,236,170,.28),0 0 90px 30px rgba(255,170,60,.12)}
+.amb .moon .cld{position:absolute;height:24%;width:120%;left:-120%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,18,40,.85),transparent);animation:cld 24s var(--fdl,0s) linear infinite}
+.amb .moon .cld.a{top:30%}.amb .moon .cld.b{top:62%;animation-duration:31s}
+@keyframes cld{to{left:120%}}
+.amb .bat{position:absolute;left:-12%;width:var(--bs);height:calc(var(--bs) * .42);animation:batFly var(--fd) var(--fdl) linear infinite}
+.amb .bat b,.batf b{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath fill='%23120818' d='M0 5Q4 0 8 4Q10 1 12 4Q14 1 16 4Q20 0 24 5Q20 4 18 7Q15 5 12 9Q9 5 6 7Q4 4 0 5z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:batFlap .18s ease-in-out infinite alternate}
+@keyframes batFly{0%{transform:translate(0,0)}25%{transform:translate(32vw,3vh)}50%{transform:translate(62vw,-2vh)}75%{transform:translate(92vw,4vh)}100%{transform:translate(126vw,0)}}
+@keyframes batFlap{to{transform:scaleY(.35)}}
+.amb .fog{position:absolute;left:-50%;width:200%;height:26%;bottom:0;background:radial-gradient(50% 60% at 30% 70%,rgba(190,170,220,.16),transparent 70%),radial-gradient(40% 50% at 75% 60%,rgba(190,170,220,.12),transparent 70%);filter:blur(6px);animation:fog 28s var(--fdl,0s) ease-in-out infinite alternate}
+.amb .fog.b{bottom:8%;animation-duration:36s;opacity:.8}
+@keyframes fog{to{transform:translateX(25%)}}
+/* their win moments */
+.sleigh{position:fixed;left:0;z-index:58;pointer-events:none;width:min(46vw,260px);aspect-ratio:150/30;animation:sleigh 4.2s cubic-bezier(.4,.1,.6,.9) both;filter:drop-shadow(0 0 6px rgba(255,230,150,.35))}
+.sleigh.rtl{animation-name:sleighR}.sleigh.rtl svg{transform:scaleX(-1)}
+.sleigh svg{width:100%;height:100%}
+.sleigh i{position:absolute;right:calc(100% - 8px - var(--k) * 6px);top:70%;width:4px;height:4px;border-radius:50%;background:#ffe27a;box-shadow:0 0 6px 2px #ffb347;opacity:0;animation:sparkT .9s calc(var(--k) * 90ms) ease-out infinite}
+.sleigh.rtl i{right:auto;left:calc(100% - 8px - var(--k) * 6px)}
+@keyframes sleigh{from{transform:translate(-110%,6vh) rotate(-4deg)}50%{transform:translate(45vw,-1vh) rotate(-2deg)}to{transform:translate(110vw,-4vh) rotate(-6deg)}}
+@keyframes sleighR{from{transform:translate(110vw,6vh) rotate(4deg)}50%{transform:translate(45vw,-1vh) rotate(2deg)}to{transform:translate(-110%,-4vh) rotate(6deg)}}
+@keyframes sparkT{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-14px,18px) scale(.3)}}
+.batf{position:fixed;z-index:58;pointer-events:none;width:var(--bs);height:calc(var(--bs) * .42);margin:calc(var(--bs) * -.21) 0 0 calc(var(--bs) / -2);animation:batOut 2s var(--dl) cubic-bezier(.3,.6,.4,1) both}
+@keyframes batOut{0%{transform:translate(0,0) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.amb .xb,.amb .xbb,.amb .xstar,.amb .cnf,.amb .nfw,.amb .bat,.amb .bat b,.amb .fog,.amb .moon .cld{animation:none!important}.amb .cnf,.amb .nfw,.amb .bat{display:none}.sleigh,.batf{display:none}}
+/* 30 a spilled drink */
+.glass.spilling{animation:glassSpill 1.7s var(--spd,0s) cubic-bezier(.3,.7,.3,1) both!important;pointer-events:none!important}
+@keyframes glassSpill{0%{rotate:0deg}22%{rotate:calc(var(--sdir) * 86deg)}62%{rotate:calc(var(--sdir) * 80deg)}86%{rotate:calc(var(--sdir) * -6deg)}100%{rotate:0deg}}
+.spillfx{position:fixed;z-index:9;width:0;height:0;pointer-events:none}
+.spillfx .pud{position:absolute;left:var(--px);top:-6px;width:var(--pw);height:calc(var(--pw) * .34);translate:-50% 0;transform-origin:50% 30%;animation:pudIn .7s .35s cubic-bezier(.2,.9,.3,1) both;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.spillfx .pud svg{width:100%;height:100%;display:block}
+@keyframes pudIn{from{transform:scale(.05,.2);opacity:0}to{transform:none;opacity:1}}
+.spillfx.dry .pud{transition:opacity 1.2s;opacity:.0}
+.spillfx .sd{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd08a,#c0701c 70%);opacity:0;animation:sDrop .55s var(--dl) cubic-bezier(.3,.6,.5,1) both}
+@keyframes sDrop{0%{opacity:1;transform:translate(0,0) scale(1)}55%{opacity:1;transform:translate(calc(var(--dx) * .6),calc(var(--dy) - 22px))}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 8px)) scale(.5)}}
+.spillfx .si{position:absolute;left:-5px;top:-10px;width:10px;height:9px;border-radius:2px;background:rgba(235,248,255,.75);border:1px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);opacity:0;animation:sIce 2.6s var(--dl) cubic-bezier(.2,.8,.3,1) both}
+@keyframes sIce{0%{opacity:1;transform:none}40%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}80%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(.85)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(.5)}}
+.spillfx .stxt{position:absolute;left:var(--dx);top:-28px;translate:-50% 0;font:900 15px/1 'Barlow Condensed',Barlow,sans-serif;font-style:normal;letter-spacing:.08em;color:#ffd08a;text-shadow:0 2px 4px rgba(0,0,0,.7);white-space:nowrap;animation:sTxt 1.6s .3s ease-out both}
+@keyframes sTxt{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 .amb .lant{position:absolute;top:0;left:var(--lx);width:22px;height:60px;transform-origin:50% 0;animation:lanternSwing var(--fd) var(--fdl) ease-in-out infinite alternate}
 .amb .lant::before{content:'';position:absolute;left:50%;top:0;width:1px;height:22px;background:rgba(255,220,160,.6)}
 .amb .lant i{position:absolute;left:0;top:22px;width:22px;height:28px;border-radius:45%;background:radial-gradient(circle at 50% 45%,#ffb067,#e0352b 55%,#8e1414);box-shadow:0 0 14px 3px rgba(255,90,50,.45);border-top:3px solid #d9a42c;border-bottom:3px solid #d9a42c}
@@ -1095,7 +1305,7 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .fdsw .card{box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .sw.fronts button{padding:8px 2px}
 /* card back designs: the chosen pattern drawn over every face-down card, the deck, the burn pile and the preview */
-:root:not([data-bk=stripes]) :is(.card.back,.deck,.sdeck,.sdeck .cut,.sdeck .burn i,.sdeck .rif){background:var(--bkimg) center/100% 100% no-repeat,var(--b1)}
+:root:not([data-bk=stripes]) :is(.card.back,.deck,.sdeck,.sdeck .cut,.sdeck .burn i,.sdeck .rif,.sdeck .slv){background:var(--bkimg) center/100% 100% no-repeat,var(--b1)}
 :root:not([data-bk=stripes]) .pvb{background:var(--bkimg) center/100% 100% no-repeat,var(--b1)!important}
 :root:not([data-bk=stripes]) #cwipe>i:not(.logo){background:var(--bkimg) center/100% 100% no-repeat,var(--b1)}   /* the Settings flip card wears your card back design */
 .bdsw{display:block;width:30px;height:42px;border-radius:4px;border:2px solid #f4f4f4;box-shadow:0 1px 3px rgba(0,0,0,.4)}
@@ -1172,6 +1382,32 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .tsc[data-d=snow] .tdeco:not(.b){inset:-20px 0 0;background:radial-gradient(circle,#fff 0 1.4px,transparent 2px) 0 0/19px 15px,radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.5px) 7px 5px/13px 11px;animation:tSnow 3.5s linear infinite}
 .tsc[data-d=snow] .tdeco.b{inset:0;box-shadow:inset 0 0 18px rgba(220,240,255,.55)}
 @keyframes tSnow{to{background-position:0 15px,7px 16px}}
+.tsc[data-d=xmas] .tdeco:not(.b){left:-6%;right:-6%;top:5px;height:14px;background:radial-gradient(circle,#ff4d4d 0 2.6px,transparent 3.2px) 0 3px/26px 14px,radial-gradient(circle,#5dff8a 0 2.6px,transparent 3.2px) 9px 7px/26px 14px,radial-gradient(circle,#ffd84d 0 2.6px,transparent 3.2px) 18px 4px/26px 14px;filter:drop-shadow(0 0 3px rgba(255,230,150,.9));animation:tTwk 1.4s steps(2) infinite}
+@keyframes tTwk{50%{filter:drop-shadow(0 0 5px #fff3c0) brightness(1.5)}}
+.tsc[data-d=xmas] .tdeco.b{left:5%;bottom:10px;width:32px;height:50px;background:radial-gradient(circle,#ff4d4d 0 2px,transparent 2.6px) 6px 30px/13px 11px,radial-gradient(circle,#ffd84d 0 2px,transparent 2.6px) 12px 22px/11px 12px,linear-gradient(#ffe27a 0 9%,#1e7a40 9%,#0e4a26);
+  clip-path:polygon(50% 0,58% 10%,64% 26%,57% 26%,77% 52%,68% 52%,94% 84%,58% 84%,58% 100%,42% 100%,42% 84%,6% 84%,32% 52%,23% 52%,43% 26%,36% 26%,42% 10%)}
+.tsc[data-d=nye] .tdeco{width:46px;height:46px;border-radius:50%;background:repeating-conic-gradient(var(--fc) 0 5deg,transparent 5deg 24deg);-webkit-mask:radial-gradient(circle,transparent 22%,#000 26%,#000 46%,transparent 50%);mask:radial-gradient(circle,transparent 22%,#000 26%,#000 46%,transparent 50%);animation:tFw 2.2s ease-out infinite}
+.tsc[data-d=nye] .tdeco:not(.b){left:14%;top:4px;--fc:#ffd36b}.tsc[data-d=nye] .tdeco.b{right:12%;top:12px;width:36px;height:36px;--fc:#ff6fb5;animation-delay:-1.1s}
+@keyframes tFw{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.tsc[data-d=spooky] .tdeco:not(.b){right:12%;top:6px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 40%,rgba(0,0,0,.08) 0 4px,transparent 5px),radial-gradient(circle at 62% 64%,rgba(0,0,0,.08) 0 3px,transparent 4px),radial-gradient(circle at 40% 35%,#fffbe6,#f1e3a6 70%,#d8c27a);box-shadow:0 0 18px rgba(255,240,180,.6)}
+.tsc[data-d=spooky] .tdeco.b{left:12%;top:14px;width:22px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath fill='%23120818' d='M0 5Q4 0 8 4Q10 1 12 4Q14 1 16 4Q20 0 24 5Q20 4 18 7Q15 5 12 9Q9 5 6 7Q4 4 0 5z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:tBat 2.6s ease-in-out infinite alternate}
+@keyframes tBat{0%{transform:translate(0,0) scaleY(1)}25%{transform:translate(10px,-4px) scaleY(.5)}50%{transform:translate(20px,2px) scaleY(1)}75%{transform:translate(30px,-3px) scaleY(.5)}100%{transform:translate(40px,0) scaleY(1)}}
+.tsc[data-d=dinner] .tdeco:not(.b){left:50%;top:0;width:24px;height:12px;translate:-50% 0;border-radius:12px 12px 2px 2px;background:linear-gradient(#c98a3a,#7a4a14);box-shadow:0 6px 16px rgba(255,200,120,.55);animation:tTwinkle 3.4s ease-in-out infinite;transform-origin:50% -10px}
+.tsc[data-d=dinner] .tdeco.b{left:50%;top:10px;width:70%;height:70%;translate:-50% 0;background:radial-gradient(50% 70% at 50% 0%,rgba(255,214,150,.32),transparent 75%)}
+.tsc[data-d=garage] .tdeco:not(.b){left:50%;top:6px;width:52px;height:5px;translate:-50% 0;border-radius:3px;background:#eef6ff;box-shadow:0 0 12px 3px rgba(200,230,255,.65);animation:tTube 3s infinite}
+.tsc[data-d=garage] .tdeco.b{inset:0 0 40%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px)}
+@keyframes tTube{0%,60%,64%,68%,100%{opacity:1}62%,66%{opacity:.25}}
+.tsc[data-d=bar] .tdeco:not(.b){left:6%;right:6%;top:6px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 26'%3E%3Cg%3E%3Cpath d='M4 26V12l2-4V2h3v6l2 4v14z' fill='%2333a06a'/%3E%3Cpath d='M16 26V10l3-3V1h3v6l3 3v16z' fill='%23c98a2a'/%3E%3Cpath d='M30 26V13l2-3V4h2v6l2 3v13z' fill='%238c2a2a'/%3E%3Cpath d='M42 26V11l3-3V2h3v6l3 3v15z' fill='%23d9d1b0'/%3E%3Cpath d='M56 26V12l2-4V1h3v7l2 4v14z' fill='%233a7ad0'/%3E%3Cpath d='M68 26V10l3-3V2h3v5l3 3v16z' fill='%23c98a2a'/%3E%3Cpath d='M81 26V13l2-3V4h2v6l2 3v13z' fill='%2333a06a'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.85}
+.tsc[data-d=bar] .tdeco.b{left:4%;right:4%;top:33px;height:3px;background:#5a2e14;box-shadow:0 0 10px rgba(255,180,90,.5)}
+.tsc[data-d=club] .tdeco{top:-10px;width:16px;height:90px;transform-origin:50% 0;background:linear-gradient(rgba(214,92,255,.75),transparent);filter:blur(2px);animation:tBeam 3s ease-in-out infinite alternate}
+.tsc[data-d=club] .tdeco:not(.b){left:25%}.tsc[data-d=club] .tdeco.b{right:25%;background:linear-gradient(rgba(90,220,255,.75),transparent);animation-delay:-1.5s}
+@keyframes tBeam{from{rotate:-28deg}to{rotate:28deg}}
+.ttile.locked .tsc{filter:grayscale(.7) brightness(.55)}
+.ttile.locked .tnm{color:rgba(255,255,255,.7)}
+.ttile.locked .tlock{position:absolute;left:50%;top:42px;translate:-50% -50%;width:30px;height:34px;color:#f2c14e;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.ttile.locked .tlock svg{width:100%;height:100%}
+.ttile.locked.nope{animation:lockNope .45s}
+@keyframes lockNope{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.tsc .tdeco,.modal.fresh .ttile{animation:none!important}}
 /* ===== Settings, livelier: a gold title with a turning suit, icon tabs with a sliding lit pill, cards that arrive in turn ===== */
 .shset h2{display:flex;align-items:center;gap:10px}
@@ -1204,6 +1440,16 @@ header [data-act=settings].holding{animation:cogHold .5s linear both}
 .sitem:nth-child(5n+1) .sicw{--ic:#f2c14e}.sitem:nth-child(5n+2) .sicw{--ic:#4fd1c5}.sitem:nth-child(5n+3) .sicw{--ic:#a78bfa}.sitem:nth-child(5n+4) .sicw{--ic:#ff8a7a}.sitem:nth-child(5n+5) .sicw{--ic:#60a5fa}
 .sicw{background:linear-gradient(160deg,color-mix(in srgb,var(--ic,var(--acc)) 38%,transparent),color-mix(in srgb,var(--ic,var(--acc)) 16%,transparent));color:color-mix(in srgb,var(--ic,var(--acc)) 70%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic,var(--acc)) 30%,transparent)}
 .ttiles+.qtip{text-align:center;margin:8px 14px 12px}
+/* Long rows of choices scroll sideways (swipe), each snapping into place, with the edges fading to show there's more */
+.car{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 30px),transparent);mask:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 30px),transparent)}
+.car::-webkit-scrollbar{display:none}
+.car>*{flex:0 0 auto;scroll-snap-align:start}
+.ttiles.car{gap:10px;padding:12px 14px 6px}
+.ttiles.car>.ttile{width:clamp(148px,42%,200px)}
+.sw.swr.car{gap:8px;padding:2px 14px 6px;margin:0 -14px}
+.sw.swr.car>button{width:86px}
+.sw.swr.car.fronts>button{width:92px}
 @media (prefers-reduced-motion:reduce){.shtt,.shsuit b,.stabi.mv,.modal.fresh .scard,.spane .scard{animation:none!important}.shsuit b:first-child{opacity:1;transform:none}}
 
 
@@ -1546,6 +1792,24 @@ nav button.bump{animation:navBump .5s cubic-bezier(.3,1.6,.5,1)}
 .rp.slim .q.allin.on{color:#fff;background:linear-gradient(180deg,#ff8a3d,#e0321e);animation:allinBlaze .6s ease-in-out infinite alternate}
 @keyframes allinGlow{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #7a130e,0 0 10px rgba(255,90,50,.4)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #7a130e,0 0 22px rgba(255,110,50,.85)}}
 @keyframes allinBlaze{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #7a130e,0 0 0 2px #ffd36b,0 0 18px rgba(255,120,40,.9)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #7a130e,0 0 0 2px #fff1b8,0 0 34px rgba(255,150,40,1)}}
+/* Fold or all in: the All-in button is on fire. Flames lick up through it and above it, embers drift off,
+   the heat throbs and every couple of seconds it shudders. */
+.ctl .btns .btn.call.shove{overflow:visible;color:#fff8e6;background:linear-gradient(180deg,#ffc24a 0%,#ff6a1c 38%,#d3220f 72%,#7a0c06 100%) 0 0/100% 220%;
+  box-shadow:0 0 0 2px rgba(255,190,80,.95),0 0 22px 4px rgba(255,100,20,.8),0 0 64px 14px rgba(255,60,0,.38),inset 0 1px 0 rgba(255,245,210,.7),inset 0 -3px 0 rgba(80,8,0,.65);
+  text-shadow:0 0 8px #ffe09a,0 0 20px #ff7a12,0 2px 0 rgba(70,6,0,.75);animation:shoveHeat .9s ease-in-out infinite alternate,shoveShake 2.4s .8s infinite}
+.ctl .btns.turn .btn.call.shove{animation:btnIn .45s calc(var(--bd,0ms) + var(--k,0) * 70ms) cubic-bezier(.3,1.5,.5,1) both,shoveHeat .9s ease-in-out infinite alternate,shoveShake 2.4s .8s infinite}
+@keyframes shoveHeat{to{background-position:0 100%;box-shadow:0 0 0 2px #ffe08a,0 0 30px 8px rgba(255,120,30,.95),0 0 90px 22px rgba(255,60,0,.5),inset 0 1px 0 rgba(255,245,210,.8),inset 0 -3px 0 rgba(80,8,0,.65)}}
+@keyframes shoveShake{0%,84%,100%{translate:0 0;rotate:0deg}86%{translate:-2px 0;rotate:-.8deg}88%{translate:2px -1px;rotate:.8deg}90%{translate:-2px 1px;rotate:-.5deg}92%{translate:1px 0;rotate:.3deg}}
+.ctl .btns .btn.call.shove .bi{animation:shoveIcon .5s ease-in-out infinite alternate}
+@keyframes shoveIcon{to{transform:scale(1.25) translateY(-1px);filter:drop-shadow(0 0 6px #ffb347)}}
+.ctl .btn .flm{position:absolute;left:2%;right:2%;bottom:30%;height:130%;z-index:-1;pointer-events:none}
+.ctl .btn .flm i{position:absolute;bottom:0;left:var(--x);width:var(--s);height:calc(var(--s)*2);margin-left:calc(var(--s)/-2);border-radius:50% 50% 45% 45%/68% 68% 32% 32%;
+  background:radial-gradient(ellipse at 50% 88%,#fff8d0 0 10%,#ffd23a 24%,#ff8414 46%,rgba(225,45,0,.8) 62%,transparent 72%);transform-origin:50% 100%;mix-blend-mode:screen;
+  animation:flmLick var(--d) var(--dl) ease-in-out infinite alternate}
+@keyframes flmLick{0%{transform:scale(.7,.65) skewX(-7deg);opacity:.8}45%{transform:scale(1.05,1.15) translateY(-8%) skewX(6deg);opacity:1}100%{transform:scale(.85,1.45) translateY(-16%) skewX(-4deg);opacity:.7}}
+.ctl .btn .flm b{position:absolute;bottom:25%;left:var(--x);width:3px;height:3px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 6px 2px #ff7a12;opacity:0;animation:flmEmb var(--d) var(--dl) linear infinite}
+@keyframes flmEmb{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-78px) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.ctl .btns .btn.call.shove,.ctl .btns .btn.call.shove .bi{animation:none!important}.ctl .btn .flm{display:none}}
 .ctl .btn.go.allin{background:linear-gradient(180deg,#ff6a3d,#b8221b);--edge:#6e110c;animation:allinBtn .7s ease-in-out infinite alternate}
 @keyframes allinBtn{from{filter:brightness(1)}to{filter:brightness(1.18) drop-shadow(0 0 12px rgba(255,110,40,.8))}}
 @media (prefers-reduced-motion:reduce){.rp.slim .q.allin,.ctl .btn.go.allin,.stage{animation:none!important}}
@@ -2174,6 +2438,7 @@ header nav{margin-left:auto}
 .ctl .btns.endb .xrow .btn.rab.show{border-color:rgba(242,193,78,.55);animation:showNudge 2.4s 1.2s ease-in-out infinite}
 @keyframes showNudge{0%,70%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.32)}35%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 3px rgba(242,193,78,.25),0 4px 12px rgba(0,0,0,.32)}}
 .ctl .btns.endb .btn.deal{flex:none;width:100%;min-height:56px}
+.ctl .btns:not(.turn) .btn.deal{animation:none}   /* ("deal" is also the dealt-card class: don't flip the button in on every redraw) */
 #g[data-mode=quick] .ctl .btns.endb .btn.deal{min-height:60px}
 #g[data-mode=quick] .ctl .btns.endb .xrow .btn.rab{height:42px;min-height:42px;padding:0 10px;letter-spacing:.08em;font-size:13.5px}
 #g[data-mode=side] .ctl .btns.endb .xrow{flex-wrap:nowrap;gap:6px}
@@ -2204,14 +2469,40 @@ header nav{margin-left:auto}
 @media (max-width:440px){.towers{right:auto;left:calc(100% + 24px)}}
 #g[data-mode=stack] .seat.hero .towers{right:calc(100% + 14px);left:auto}
 /* ---- Riffle shuffle ---- */
-.sdeck.shuffling{animation:deckArrive .01s var(--rd,0s) both,deckLift .78s var(--rd,0s) ease-in-out}   /* (hidden until the gathered pile lands on it) */
+/* While shuffling the deck is drawn as its two halves: they split apart, riffle back together a few cards at a time
+   (the cards fall alternately from each side), square up with a tap, and then the deck is cut: the top half slides
+   off to the side, the bottom half goes on top of it, and the deck slides home. All of it flat on the felt. */
+.sdeck.shuffling{animation:deckArrive .01s var(--rd,0s) both;background:none!important;border-color:transparent!important;box-shadow:none!important}   /* (hidden until the gathered pile lands on it) */
 @keyframes deckArrive{from{opacity:0}to{opacity:1}}
-.sdeck .rif{position:absolute;inset:-3%;border-radius:inherit;background:repeating-linear-gradient(45deg,var(--b1,#2a47a6) 0 3px,var(--b2,#1c3282) 3px 6px);border:inherit;box-shadow:1px 1px 0 #d9d9d9,2px 2px 0 #bdbdbd}
-.sdeck .rif.a{animation:rifA .78s var(--rd,0s) cubic-bezier(.4,0,.3,1)}
-.sdeck .rif.b{animation:rifB .78s var(--rd,0s) cubic-bezier(.4,0,.3,1)}
-@keyframes rifA{0%{transform:none}25%{transform:translate(-38%,-8%) rotate(-12deg)}55%{transform:translate(-16%,-3%) rotate(-5deg) skewX(8deg)}80%,100%{transform:none}}
-@keyframes rifB{0%{transform:none}25%{transform:translate(38%,-8%) rotate(12deg)}55%{transform:translate(16%,-3%) rotate(5deg) skewX(-8deg)}80%,100%{transform:none}}
-@keyframes deckLift{40%{transform:translateY(-4px) scale(1.08)}}
+.sdeck .rif{position:absolute;inset:calc(var(--w)*-.04);border-radius:calc(var(--w)*.08);background:repeating-linear-gradient(45deg,var(--b1,#2a47a6) 0 3px,var(--b2,#1c3282) 3px 6px);border:calc(var(--w)*.04) solid #f4f4f4;box-shadow:1px 1px 0 #d9d9d9,2px 2px 0 #bdbdbd,2px 3px 5px rgba(0,0,0,.4)}
+.sdeck .rif.a{z-index:1;animation:rifA 1.2s var(--rd,0s) linear both}
+.sdeck .rif.b{z-index:2;animation:rifB 1.2s var(--rd,0s) linear both}
+@keyframes rifA{
+  0%{transform:none;z-index:1;animation-timing-function:cubic-bezier(.3,0,.25,1)}
+  16%{transform:translate(-52%,-4%) rotate(-5deg);animation-timing-function:ease-in-out}
+  46%{transform:translate(-30%,-2%) rotate(-3deg) scale(.94);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  56%{transform:translate(0,0) rotate(0) scale(1);animation-timing-function:ease-out}
+  59%{transform:translate(0,1.5%)}
+  62%,77%{transform:none;z-index:1;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  80%{transform:translate(10%,-9%);z-index:3;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  88%,91%{transform:translate(92%,-2%);z-index:3;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  100%{transform:none;z-index:3}}
+@keyframes rifB{
+  0%{transform:none;z-index:2;animation-timing-function:cubic-bezier(.3,0,.25,1)}
+  16%{transform:translate(52%,-4%) rotate(5deg);animation-timing-function:ease-in-out}
+  46%{transform:translate(30%,-2%) rotate(3deg) scale(.94);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  56%{transform:translate(0,-2%) rotate(0) scale(1);animation-timing-function:ease-out}
+  59%{transform:translate(0,0)}
+  64%{transform:translate(0,-2%);z-index:2;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  68%{transform:translate(0,-10%);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  76%,91%{transform:translate(92%,0);z-index:2;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  100%{transform:none;z-index:2}}
+/* the riffle: cards drop alternately off the left and right halves onto the growing pile in the middle */
+.sdeck .slv{position:absolute;inset:calc(var(--w)*-.04);z-index:4;border-radius:calc(var(--w)*.08);background:repeating-linear-gradient(45deg,var(--b1,#2a47a6) 0 3px,var(--b2,#1c3282) 3px 6px);border:calc(var(--w)*.04) solid #f4f4f4;opacity:0;
+  animation:slv .17s calc(var(--rd,0s) + 210ms + var(--k) * 44ms) cubic-bezier(.5,0,.75,.4) forwards}
+.sdeck .slv.l{--sx:-46%;--sr:-5deg}.sdeck .slv.r{--sx:46%;--sr:5deg}
+@keyframes slv{0%{opacity:1;transform:translate(var(--sx),-12%) rotate(var(--sr)) scale(.94)}88%{opacity:1;transform:translate(0,-1%) rotate(0) scale(.98)}100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){.sdeck .rif,.sdeck .slv{animation:none!important}.sdeck .slv{display:none}}
 /* ---- Muck ---- */
 .potbox{position:relative}
 .muck{position:absolute;left:calc(100% + 18px);top:50%;width:0;height:0}
@@ -2292,6 +2583,28 @@ header nav{margin-left:auto}
 .dmini.bb{background:#f2c14e;color:#3a2600;width:auto;padding:0 4px;border-radius:99px}
 /* Your position chips sit on the felt to the left of your cards, clear of every line of text below the table. */
 .seat.hero .toks{position:absolute;right:calc(50% + var(--w)*.95 + 10px);top:calc(var(--w)*.35);flex-direction:column;align-items:flex-end;gap:5px;margin:0}
+/* The status line under each nameplate keeps one height: a bet going out, a pile of chips or an end-of-hand tag
+   spills over it instead of growing it, so the seat (and its cards) never shifts. */
+.pos .seat>.st{flex:none;height:calc(1.35em + 6px);min-height:0;overflow:visible;display:flex;justify-content:center;align-items:center;gap:5px}
+.pos .seat>.st>.stp{max-width:none;flex:none}
+.pos.outR .seat>.st{justify-content:flex-end}.pos.outL .seat>.st{justify-content:flex-start}   /* players at the sides: the line grows in towards the table, not off the screen */
+.pos .seat>.st>.stp .stt{overflow:visible}
+/* a computer player's dealer button and blinds, as plain chips beside their bet */
+.st .itoks{display:inline-flex;align-items:center;gap:3px;flex:none}
+.st .itoks .tok{animation:none;padding:0;gap:0;height:auto;background:transparent;box-shadow:none}
+.st .itoks .tok .tl{display:none}
+.st .itoks .tok::before{animation:none;width:calc(var(--f)*1.35);height:calc(var(--f)*1.35);font-size:1.2em}
+.st .itoks .tok.sb::before,.st .itoks .tok.bb::before{font-size:1.02em}
+/* what they've put into the pot this hand */
+.stp .pin{flex:none;font:700 .7em/1 Barlow,sans-serif;letter-spacing:.08em;color:rgba(255,231,163,.8);padding-left:7px;border-left:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.stp .stt:empty+.pin{border-left:0;padding-left:0}
+.stp .pin b{font-weight:800;letter-spacing:.02em;color:#ffe08a;font-size:1.2em}
+.stp.dim .pin{opacity:.75}
+.pos .seat .stp .cstk{height:1.05em;justify-content:flex-start}
+/* The dealer button and the blinds sit on the felt in front of each player (the table layout says where: --tx/--ty) */
+.pos .seat>.toks{position:absolute;left:50%;top:50%;right:auto;bottom:auto;margin:0;z-index:2;flex-direction:row;align-items:center;justify-content:center;gap:4px;
+  transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px));pointer-events:none}
+.pos .seat>.toks .tok{box-shadow:0 3px 5px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.18)}
 /* Lift opponents' nameplates so their style badge doesn't clip their cards. */
 .seat:has(.pers) .plate{margin-top:.6em}
 /* ---- Hand and blinds: quiet labels, clean numbers ---- */
@@ -2299,6 +2612,25 @@ header .hinfo{display:flex!important;align-items:center;gap:0}
 .hb{display:flex;flex-direction:column;justify-content:center;line-height:1;padding:2px 12px 2px 0}
 .hb+.hb{padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
 .hb small{font:700 9.5px Barlow,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:3px}
+button.hb.hpk{border:0;background:none;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.hb.hpk:active{transform:scale(.95)}
+.hb .hcar{font-style:normal;font-size:.9em;opacity:.8;margin-left:1px}
+.hpick{position:fixed;z-index:85;width:min(340px,calc(100vw - 16px));max-height:min(60vh,440px);display:flex;flex-direction:column;border-radius:16px;background:rgba(14,16,22,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.6);transform-origin:16px 0;animation:hpIn .26s cubic-bezier(.2,1.2,.4,1) both;overflow:hidden}
+@keyframes hpIn{from{opacity:0;transform:translateY(-6px) scale(.94)}}
+.hpick h4{margin:0;padding:11px 14px 9px;display:grid;gap:2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.hpick h4 span{font:800 15px/1.1 Barlow,sans-serif;color:#fff}
+.hpick h4 small{font:600 11.5px Barlow,sans-serif;color:rgba(255,255,255,.55)}
+.hpl{overflow-y:auto;padding:6px;display:grid;gap:4px;overscroll-behavior:contain}
+.hpl button{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:9px;min-height:44px;padding:6px 10px;border:0;border-radius:11px;background:rgba(255,255,255,.05);color:#fff;text-align:left;animation:hpRow .3s calc(var(--ri) * 22ms) ease-out both}
+.hpl button:active{background:rgba(242,193,78,.18)}
+@keyframes hpRow{from{opacity:0;transform:translateX(-6px)}}
+.hpl b{font:800 14px 'Barlow Condensed',Barlow,sans-serif;color:var(--gold);min-width:2.4em}
+.hpl .hpc{font:700 13px Barlow,sans-serif;white-space:nowrap}
+.hpl .hph{font:500 12px/1.2 Barlow,sans-serif;color:rgba(255,255,255,.65);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hpl em{font:800 13px Barlow,sans-serif;font-style:normal;color:rgba(255,255,255,.5)}.hpl em.up{color:#5ee08f}.hpl em.dn{color:#ff8a8a}
+.hpe{margin:0;padding:14px;font:600 13px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.65)}
+.rpbtns .rpst{min-width:44px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.hpick,.hpl button{animation:none}}
 .hb b{font:700 18px 'Barlow Condensed',Barlow,sans-serif;color:#fff;display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
 .hb b em{font-style:normal;color:rgba(255,255,255,.35);margin:0 1px}
 .hb .bd{width:6px;height:6px;border-radius:50%;display:inline-block;opacity:.85}
@@ -2443,9 +2775,9 @@ function equity(hole, board, opp, iters) {
 
 // ---------- Settings, stats, storage ----------
 const KEY_SET = 'holdemduo.settings', KEY_STATS = 'holdemduo.stats', KEY_TABLE = 'holdemduo.table.v1';
-const DEF = {grade: 1, whisky: 0, neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
+const DEF = {spill: 1, sheen: 0, grade: 1, gradePop: 0, whisky: 0, neon: 1, room: '', roomFx: 1, frontDesign: 'classic', backDesign: 'stripes', raceBar: 0, haze: 1, boardWarn: 0, opp: 4, chips: 2000, bb: 20, every: 10, speed: 0.8, skill: 1, name: 'You', nameMode: 'random', aiNames: [], table: 'green', chipColor: 'black', sound: 1, hideMine: 1, style: 'vibrant', music: 0, musicVol: 60, odds: 1, timer: 0, back: 'red', deck: 'standard', tutorial: 0, mode: 'cash', levelMins: 3, betChips: 'value', peek2: 1, view: '3d', replay: 1, allowUndo: 0, allowSkip: 0, talk: 0, drama: 1, rabbit: 1, voice: 0, voiceName: '', quick: 'auto', fourColor: 0, preActs: 0, hand: 'right', rebuy: 0, review: 0, foldPeek: 0, pp: 2, ppNames: [], ppAi: 2, casino: 0, casinoVol: 50, betQ: ['50', '100']};
 // Casino chip values and colours: [value, body, edge spots]
-const DENOMS = [[5000, '#8a1538', '#f3d27a'], [1000, '#f08a1c', '#ffffff'], [500, '#7b3fc4', '#ffffff'], [100, '#222222', '#e6e6e6'], [25, '#1e8f4e', '#ffffff'], [5, '#c8262e', '#ffffff'], [1, '#f2f2f2', '#2b6fd6']];
+const DENOMS = [[1000000, '#121214', '#f2c14e'], [250000, '#0f6e6a', '#f3d27a'], [100000, '#d4a017', '#1a1206'], [25000, '#2f5fc4', '#f3d27a'], [5000, '#8a1538', '#f3d27a'], [1000, '#f08a1c', '#ffffff'], [500, '#7b3fc4', '#ffffff'], [100, '#222222', '#e6e6e6'], [25, '#1e8f4e', '#ffffff'], [5, '#c8262e', '#ffffff'], [1, '#f2f2f2', '#2b6fd6']];
 const DEAL_STAGGER = 85, DEAL_FLY = 360;
 const THEMES = {
   green: {name: 'Green', hi: '#16804a', felt: '#11683c', edge: '#0a3d22', bg1: '#0e2a1a', bg: '#07140d', acc: '#2f9e5b', acc2: '#1d7340'},
@@ -2461,17 +2793,26 @@ const THEMES = {
   crimson: {name: 'Crimson', hi: '#c0262e', felt: '#9b141c', edge: '#4f070b', bg1: '#2e0a0a', bg: '#120404', rail: '#a37a2a', acc: '#e0b23c', acc2: '#a17a1c'},
   aurora: {name: 'Aurora', hi: '#1fbf9a', felt: '#11826c', edge: '#063a35', bg1: '#161638', bg: '#06061a', rail: '#1a2240', acc: '#3fd6b0', acc2: '#1f8f7a'},
   ice: {name: 'Ice', hi: '#86bcd8', felt: '#4f86a6', edge: '#1f4660', bg1: '#13233a', bg: '#060c16', rail: '#c9d3dd', acc: '#6fb8e6', acc2: '#3a7fae'},
-  olive: {name: 'Olive', hi: '#5c7a3a', felt: '#435c28', edge: '#1f2d12', bg1: '#1c1a10', bg: '#0a0906', rail: '#4a2212', acc: '#c08a3e', acc2: '#8a5f22'}
+  olive: {name: 'Olive', hi: '#5c7a3a', felt: '#435c28', edge: '#1f2d12', bg1: '#1c1a10', bg: '#0a0906', rail: '#4a2212', acc: '#c08a3e', acc2: '#8a5f22'},
+  xmas: {name: 'Holly', hi: '#1f8a4c', felt: '#146b3a', edge: '#0a3a1f', bg1: '#2a0d10', bg: '#0d0405', rail: '#9e1b24', acc: '#e8433f', acc2: '#a51d23'},
+  nye: {name: 'Midnight', hi: '#2c3658', felt: '#1a2038', edge: '#0a0d1a', bg1: '#141026', bg: '#05040a', rail: '#b8923a', acc: '#e9c46a', acc2: '#b08a2e'},
+  dinner: {name: 'Tablecloth', hi: '#8e3434', felt: '#6e2323', edge: '#3a1010', bg1: '#2a1a10', bg: '#0f0905', rail: '#6b4224', acc: '#e0a458', acc2: '#a8722e'},
+  garage: {name: 'Workshop', hi: '#557552', felt: '#3a5238', edge: '#1c271b', bg1: '#1d1e21', bg: '#0a0a0b', rail: '#2b2b2b', acc: '#f2b134', acc2: '#b37f12'},
+  bar: {name: 'Pub Green', hi: '#2e7a5c', felt: '#1f5e45', edge: '#0c2e21', bg1: '#2a170c', bg: '#0e0804', rail: '#5a2e14', acc: '#e0a050', acc2: '#a86a24'},
+  club: {name: 'Velvet', hi: '#45246b', felt: '#2a1446', edge: '#120822', bg1: '#0e0818', bg: '#040208', rail: '#c9a54a', acc: '#d65cff', acc2: '#8a2ab8'},
+  spooky: {name: 'Pumpkin', hi: '#5a2d7a', felt: '#3f1d58', edge: '#1d0b2b', bg1: '#1c0f06', bg: '#070403', rail: '#d9631c', acc: '#ff7a1a', acc2: '#b8500e'}
 };
 const CHIPS = {
   gold: {name: 'Gold', c: '#e3b02e', e: '#fff3c4'}, red: {name: 'Red', c: '#c8262e', e: '#ffffff'},
   blue: {name: 'Blue', c: '#2559c9', e: '#ffffff'}, green: {name: 'Green', c: '#1e8f4e', e: '#ffffff'},
   black: {name: 'Black', c: '#222222', e: '#d9d9d9'}, purple: {name: 'Purple', c: '#7b3fc4', e: '#ffffff'},
   highroller: {name: 'High Roller', c: '#141414', e: '#f3e3b5'},
-  sunset: {name: 'Sunset', c: '#ff4f8b', e: '#ffd36b'}, ivory: {name: 'Ivory', c: '#efe6d2', e: '#b08a3a'}, silver: {name: 'Silver', c: '#c9d1d9', e: '#4f6070'}
+  sunset: {name: 'Sunset', c: '#ff4f8b', e: '#ffd36b'}, ivory: {name: 'Ivory', c: '#efe6d2', e: '#b08a3a'}, silver: {name: 'Silver', c: '#c9d1d9', e: '#4f6070'},
+  candy: {name: 'Candy Cane', c: '#d42a2a', e: '#ffffff'}, champagne: {name: 'Champagne', c: '#e9d29a', e: '#7a5a1c'}, pumpkin: {name: 'Pumpkin', c: '#ff7a1a', e: '#1a0d05'}
 };
 const BACKS = {blue: ['#2a47a6', '#1c3282', 'Blue'], red: ['#b3262d', '#86191f', 'Red'], black: ['#2e2e2e', '#141414', 'Black'], green: ['#1f7a45', '#135230', 'Green'], purple: ['#6a3cb0', '#4b2884', 'Purple'],
-  sunset: ['#ff4f8b', '#ff8a3d', 'Sunset'], navy: ['#24356e', '#121c42', 'Navy'], gold: ['#c99a2e', '#8a6514', 'Gold'], teal: ['#159a94', '#0b5f5b', 'Teal'], burgundy: ['#7a1f3a', '#4d1124', 'Burgundy'], ice: ['#9ccbe4', '#5b93b5', 'Ice']};
+  sunset: ['#ff4f8b', '#ff8a3d', 'Sunset'], navy: ['#24356e', '#121c42', 'Navy'], gold: ['#c99a2e', '#8a6514', 'Gold'], teal: ['#159a94', '#0b5f5b', 'Teal'], burgundy: ['#7a1f3a', '#4d1124', 'Burgundy'], ice: ['#9ccbe4', '#5b93b5', 'Ice'],
+  holly: ['#b3202a', '#146b3a', 'Holly'], midnight: ['#1a2140', '#b8923a', 'Midnight'], pumpkin: ['#ff7a1a', '#2a1208', 'Pumpkin']};
 // How each themed table looks on its tile in Settings: the room behind it, what's in the room, and a one-line tag.
 const PRESET_LOOK = {
   'Casino': {sky: ['#3a1216', '#0d0405'], d: 'lamp', tag: 'Red felt, gold chips'},
@@ -2483,31 +2824,94 @@ const PRESET_LOOK = {
   'Macau': {sky: ['#5a0e14', '#16030a'], d: 'lantern', tag: 'Red lanterns swaying'},
   'Northern Lights': {sky: ['#073a3a', '#020a14'], d: 'aurora', tag: 'Aurora over the felt'},
   'Riverboat': {sky: ['#30261a', '#0a0805'], d: 'rain', tag: 'Rain on the river'},
-  'Ice Palace': {sky: ['#4a7fa3', '#0c1c2b'], d: 'snow', tag: 'Frost and falling snow'}
+  'Ice Palace': {sky: ['#4a7fa3', '#0c1c2b'], d: 'snow', tag: 'Frost and falling snow'},
+  'Christmas': {sky: ['#1a2a4a', '#060a16'], d: 'xmas', tag: 'Snow, fairy lights, a tree'},
+  'New Year’s Eve': {sky: ['#1b1640', '#05030f'], d: 'nye', tag: 'Fireworks at midnight'},
+  'Halloween': {sky: ['#2a1240', '#0a0408'], d: 'spooky', tag: 'Bats, fog, a full moon'},
+  'Dinner Table': {sky: ['#4a2e1a', '#120a05'], d: 'dinner', tag: 'Family poker night'},
+  'Garage': {sky: ['#2c2f33', '#0b0c0d'], d: 'garage', tag: 'Folding table, flickering tube'},
+  'Bar': {sky: ['#3a2010', '#0f0804'], d: 'bar', tag: 'Bottles, bulbs and regulars'},
+  'Club': {sky: ['#2a0f45', '#06020c'], d: 'club', tag: 'Spotlights and high rollers'}
 };
+// ===== Tournament mode is a story: start with $250 and buy your way up from the dinner table to the club =====
+// Win a location and its prize goes on your bankroll, and its table joins the themed tables in Settings.
+const LOCS = [
+  {id: 'dinner', name: 'Dinner Table', buy: 100, prize: 250, opp: 4, chips: 1000, bb: 20, skill: 0, tag: 'Family poker night', look: {table: 'dinner', chipColor: 'red', back: 'blue', room: 'dinner'}},
+  {id: 'garage', name: 'Garage', buy: 250, prize: 1000, opp: 4, chips: 1500, bb: 20, skill: 1, tag: 'The mates’ weekly game', look: {table: 'garage', chipColor: 'blue', back: 'black', room: 'garage'}},
+  {id: 'bar', name: 'Bar', buy: 1000, prize: 5000, opp: 4, chips: 2000, bb: 30, skill: 1, tag: 'The regulars don’t like losing', look: {table: 'bar', chipColor: 'red', back: 'burgundy', room: 'bar'}},
+  {id: 'club', name: 'Club', buy: 5000, prize: 15000, opp: 4, chips: 25000, bb: 250, high: 1, skill: 2, tag: 'High rollers only', look: {table: 'club', chipColor: 'highroller', back: 'black', room: 'club'}},
+  {id: 'casino', name: 'Casino', buy: 15000, prize: 40000, opp: 4, chips: 50000, bb: 500, high: 1, skill: 2, tag: 'The big casino floor', look: {table: 'red', chipColor: 'gold', back: 'black', room: ''}},
+  {id: 'neon', name: 'Neon Night', buy: 40000, prize: 100000, opp: 4, chips: 100000, bb: 1000, high: 1, skill: 2, tag: 'An after-hours card room', look: {table: 'neon', chipColor: 'purple', back: 'purple', room: 'neon'}},
+  {id: 'highroller', name: 'High Roller', buy: 100000, prize: 250000, opp: 4, chips: 250000, bb: 2500, high: 1, skill: 2, tag: 'A private high-stakes room', look: {table: 'onyx', chipColor: 'highroller', back: 'black', room: ''}},
+  {id: 'vice', name: 'Vice City', buy: 250000, prize: 600000, opp: 4, chips: 500000, bb: 5000, high: 1, skill: 2, tag: 'Poker by the beach at sunset', look: {table: 'vice', chipColor: 'sunset', back: 'sunset', room: 'vice'}},
+  {id: 'monte', name: 'Monte Carlo', buy: 600000, prize: 1500000, opp: 4, chips: 1000000, bb: 10000, high: 1, skill: 2, tag: 'The grand salon', look: {table: 'royal', chipColor: 'ivory', back: 'navy', room: 'royal'}},
+  {id: 'macau', name: 'Macau', buy: 1500000, prize: 4000000, opp: 4, chips: 2500000, bb: 25000, high: 1, skill: 2, tag: 'The final table', look: {table: 'crimson', chipColor: 'gold', back: 'gold', room: 'crimson'}}
+];
+const KEY_STORY = 'holdemduo.story';
+const TRAIL_START = 100;
+// beaten: tables you've unlocked for good. run: locations won on this trail. over: the trail has ended (not enough for any buy-in).
+const story = () => {
+  const v = load(KEY_STORY, {bank: TRAIL_START, beaten: [], chained: {}, wins: 0});
+  if (!Array.isArray(v.beaten)) v.beaten = [];
+  if (!Array.isArray(v.run)) v.run = v.beaten.slice();
+  if (!v.chained || typeof v.chained !== 'object') v.chained = {};
+  if (!v.v2) { v.v2 = 1; if (v.bank === 250 && !v.beaten.length) v.bank = TRAIL_START; }   // (the trail used to start with $250)
+  return v;
+};
+// At a trail table: the table's look is the location's, so it can't be changed; tournaments are dry (no neon sign, no whisky)
+const trailLocked = () => S.screen === 'game' && !!S.storyLoc && !S.storyDone && !S.outcome;
+const noBar = () => S.screen === 'game' && S.mode === 'tournament';
+// The neon sign and the whisky are a reward: locked until you've won every table on the Tournament Trail (or the secret is on)
+const extrasUnlocked = () => allOpen() || LOCS.every(l => story().beaten.includes(l.id));
+const barOff = () => noBar() || !extrasUnlocked();
+const trailMin = () => Math.min(...LOCS.map(l => l.buy));
+const lastPlayed = () => { try { return localStorage.getItem('holdemduo.last') || ''; } catch (e) { return ''; } };
+const setLastPlayed = v => { try { localStorage.setItem('holdemduo.last', v); } catch (e) {} };
+const storySave = v => store(KEY_STORY, v);
+// the island secret lasts until the app is closed: every launch starts with everything locked
+let ALL_OPEN = false;
+try { localStorage.removeItem('holdemduo.allopen'); } catch (e) {}
+const allOpen = () => ALL_OPEN;
+const locUnlocked = id => allOpen() || story().beaten.includes(id);
+// Settings › Themed tables: Classic Club first, then the rest you can use, then the locked ones
+const tileRank = pr => pr.name === 'Classic Club' ? -1 : pr.loc && !locUnlocked(pr.loc) ? 1 : 0;
+const PADLOCK = '<svg viewBox="0 0 24 28"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="16" rx="3.5" fill="currentColor"/><circle cx="12" cy="18" r="2.4" fill="#1a1206"/><rect x="11" y="18.5" width="2" height="4.5" rx="1" fill="#1a1206"/></svg>';
 // A themed table's tile: a little scene of its room and table (felt, rail, cards in its back colour, a chip), its name and tag.
 function themeTileH(pr, k, st) {
   const t = THEMES[pr.table], c = CHIPS[pr.chipColor], bk = BACKS[pr.back] || BACKS.blue, lk = PRESET_LOOK[pr.name] || {sky: ['#1a1d22', '#07080a'], d: 'lamp', tag: ''};
+  if (pr.loc && !locUnlocked(pr.loc))   // a Tournament table you haven't won yet: shown, but locked
+    return `<button class="ttile locked" data-act="presetlocked" data-i="${k}" aria-label="${pr.name}: locked. Win it in Tournament mode." style="--k:${k};--s1:${lk.sky[0]};--s2:${lk.sky[1]};--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--b1:${bk[0]};--b2:${bk[1]};--chip:${c.c};--chip2:${c.e}">` +
+      `<span class="tsc" data-d="${lk.d}" aria-hidden="true"><i class="tdeco"></i><i class="tdeco b"></i><span class="ttbl"><i class="tcd"></i><i class="tcd"></i><i class="tch"></i></span></span>` +
+      `<b class="tnm">${pr.name}</b><small class="ttg">Locked · win it in Tournament mode</small><span class="tlock" aria-hidden="true">${PADLOCK}</span></button>`;
   const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
   return `<button class="ttile${cur ? ' on' : ''}" data-act="preset" data-i="${k}" aria-pressed="${cur}" style="--k:${k};--s1:${lk.sky[0]};--s2:${lk.sky[1]};--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--b1:${bk[0]};--b2:${bk[1]};--chip:${c.c};--chip2:${c.e}">` +
     `<span class="tsc" data-d="${lk.d}" aria-hidden="true"><i class="tdeco"></i><i class="tdeco b"></i><span class="ttbl"><i class="tcd"></i><i class="tcd"></i><i class="tch${pr.chipColor === 'highroller' ? ' hr' : ''}"></i></span></span>` +
     `<b class="tnm">${pr.name}</b><small class="ttg">${lk.tag}</small>${cur ? '<i class="tok" aria-hidden="true"></i>' : ''}</button>`;
 }
 const PRESETS = [
-  {name: 'Casino', table: 'red', chipColor: 'gold', style: 'vibrant', back: 'black'},
+  // the festive ones first
+  {name: 'Christmas', table: 'xmas', chipColor: 'candy', style: 'vibrant', back: 'holly', room: 'xmas'},
+  {name: 'New Year’s Eve', table: 'nye', chipColor: 'champagne', style: 'vibrant', back: 'midnight', room: 'nye'},
+  {name: 'Halloween', table: 'spooky', chipColor: 'pumpkin', style: 'vibrant', back: 'pumpkin', room: 'spooky'},
+  // won in Tournament mode (locked until then)
+  {name: 'Dinner Table', table: 'dinner', chipColor: 'red', style: 'vibrant', back: 'blue', room: 'dinner', loc: 'dinner'},
+  {name: 'Garage', table: 'garage', chipColor: 'blue', style: 'vibrant', back: 'black', room: 'garage', loc: 'garage'},
+  {name: 'Bar', table: 'bar', chipColor: 'red', style: 'vibrant', back: 'burgundy', room: 'bar', loc: 'bar'},
+  {name: 'Club', table: 'club', chipColor: 'highroller', style: 'vibrant', back: 'black', room: 'club', loc: 'club'},
+  {name: 'Casino', table: 'red', chipColor: 'gold', style: 'vibrant', back: 'black', loc: 'casino'},
   {name: 'Classic Club', table: 'green', chipColor: 'black', style: 'vibrant', back: 'red'},
-  {name: 'Neon Night', table: 'neon', chipColor: 'purple', style: 'vibrant', back: 'purple', room: 'neon'},
-  {name: 'High Roller', table: 'onyx', chipColor: 'highroller', style: 'vibrant', back: 'black'},
-  {name: 'Vice City', table: 'vice', chipColor: 'sunset', style: 'vibrant', back: 'sunset', room: 'vice'},
-  {name: 'Monte Carlo', table: 'royal', chipColor: 'ivory', style: 'vibrant', back: 'navy', room: 'royal'},
-  {name: 'Macau', table: 'crimson', chipColor: 'gold', style: 'vibrant', back: 'gold', room: 'crimson'},
+  {name: 'Neon Night', table: 'neon', chipColor: 'purple', style: 'vibrant', back: 'purple', room: 'neon', loc: 'neon'},
+  {name: 'High Roller', table: 'onyx', chipColor: 'highroller', style: 'vibrant', back: 'black', loc: 'highroller'},
+  {name: 'Vice City', table: 'vice', chipColor: 'sunset', style: 'vibrant', back: 'sunset', room: 'vice', loc: 'vice'},
+  {name: 'Monte Carlo', table: 'royal', chipColor: 'ivory', style: 'vibrant', back: 'navy', room: 'royal', loc: 'monte'},
+  {name: 'Macau', table: 'crimson', chipColor: 'gold', style: 'vibrant', back: 'gold', room: 'crimson', loc: 'macau'},
   {name: 'Northern Lights', table: 'aurora', chipColor: 'blue', style: 'vibrant', back: 'teal', room: 'aurora'},
   {name: 'Riverboat', table: 'olive', chipColor: 'red', style: 'vibrant', back: 'burgundy', room: 'olive'},
   {name: 'Ice Palace', table: 'ice', chipColor: 'silver', style: 'vibrant', back: 'ice', room: 'ice'}
 ];
 // The themed room (snow, lanterns, a chandelier…) comes from the themed table you picked, not from the felt colour,
 // so you can keep Macau's lanterns on a blue felt. Saved settings from before keep the room their table had.
-const ROOMS = ['neon', 'vice', 'royal', 'crimson', 'aurora', 'olive', 'ice'];
+const ROOMS = ['neon', 'vice', 'royal', 'crimson', 'aurora', 'olive', 'ice', 'xmas', 'nye', 'spooky', 'dinner', 'garage', 'bar', 'club'];
 const roomOf = st => ROOMS.includes(st.room) ? st.room : '';
 (() => {   // once: a save from before rooms keeps the room its themed table had
   try { const raw = JSON.parse(localStorage.getItem('holdemduo.settings') || 'null');
@@ -2763,6 +3167,17 @@ function sfx(kind, n) {
     else if (kind === 'fold') hiss(t, 0.25, 0.14, 900);
     else if (kind === 'deal') for (let k = 0; k < n; k++) hiss(t + k * 0.06, 0.05, 0.13, 2500);
     else if (kind === 'turn') tone(880, t, 0.14, 'sine', 0.1);
+    else if (kind === 'bells') {   // sleigh bells: bright jingles shaken in time, fading as it passes
+      for (let k = 0; k < 14; k++) { const s0 = t + k * 0.13 + (k % 2) * 0.04, v = 0.07 * (1 - k / 18); tone(2637 + (k % 3) * 220, s0, 0.16, 'triangle', v); tone(3520 + (k % 2) * 300, s0 + 0.01, 0.09, 'sine', v * .6); hiss(s0, 0.04, v * .8, 6000); }
+    }
+    else if (kind === 'lock') { snapNoise(t, 0.05, 0.5, 1800); tone(180, t, 0.18, 'square', 0.06); tone(95, t + 0.02, 0.25, 'sine', 0.3); for (let k = 0; k < 5; k++) snapNoise(t + 0.08 + k * 0.035, 0.02, 0.16, 3200 + k * 400); }
+    else if (kind === 'unlock') { snapNoise(t, 0.04, 0.35, 2600); tone(660, t + 0.05, 0.12, 'triangle', 0.1); tone(990, t + 0.15, 0.2, 'triangle', 0.1); for (let k = 0; k < 6; k++) snapNoise(t + 0.25 + k * 0.05, 0.02, 0.12, 2400 + k * 500); }
+    else if (kind === 'spill') {   // a clink as the glass goes over, the splash, and a few drips
+      glassRing(1750, t, 0.35, 0.07); snapNoise(t + 0.02, 0.03, 0.3, 2400);
+      hiss(t + 0.22, 0.45, 0.22, 600); hiss(t + 0.3, 0.3, 0.12, 1800);
+      for (let k = 0; k < 6; k++) { const s0 = t + 0.7 + k * 0.11 + Math.random() * 0.05; tone(900 + Math.random() * 500, s0, 0.06, 'sine', 0.05); }
+    }
+    else if (kind === 'flutter') { for (let k = 0; k < 22; k++) snapNoise(t + k * 0.045 + Math.random() * 0.02, 0.025, 0.12 * (1 - k / 26), 900 + Math.random() * 700); tone(160, t, 0.5, 'sine', 0.05); }
     else if (kind === 'fanfare') {
       // brassy chords climbing to a big finish, a crowd cheer and a cascade of chips
       const chord = (t0, fs, len, v) => fs.forEach(f => { tone(f, t0, len, 'sawtooth', 0.035 * v); tone(f, t0, len, 'triangle', 0.09 * v); tone(f * 2, t0, len * 0.6, 'sine', 0.025 * v); });
@@ -3012,11 +3427,15 @@ function betChipList(amount, max) {
   if (settings().betChips === 'mine') return Array(clamp(Math.ceil(amount / Math.max(1, S.bb)), 1, max)).fill(null);
   return chipsFor(amount, max);
 }
+const denomLbl = v => v >= 1e6 ? v / 1e6 + 'M' : v >= 1000 ? v / 1000 + 'K' : String(v);
 const chipH = c => c ? `<span class="chip den" style="--chip:${c[0]};--chip2:${c[1]}"></span>` : '<span class="chip"></span>';
 const cleanName = v => String(v == null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, 14);
 const winVerb = p => p.name === 'You' ? 'win' : 'wins';
 // Money: what you have and what you win show with a dollar sign.
-const money = v => '$' + fmt(v);
+const money = v => { const a = Math.abs(v), sg = v < 0 ? '-' : '';   // big amounts read short: $250K, $1.5M
+  if (a >= 1e6) return sg + '$' + +(a / 1e6).toFixed(a % 1e6 ? (a >= 1e7 ? 1 : 2) : 0) + 'M';
+  if (a >= 1e5) return sg + '$' + +(a / 1e3).toFixed(a % 1e3 ? 1 : 0) + 'K';
+  return sg + '$' + fmt(a); };
 // The pot in the middle: empty once a finished hand has been paid out.
 const shownPot = () => S.over && S.paid ? 0 : pot();
 
@@ -3066,6 +3485,9 @@ function newGame() {
   const custom = st.nameMode === 'custom' && Array.isArray(st.aiNames) ? st.aiNames.map(cleanName) : [];
   const taken = new Set([me.toLowerCase(), ...custom.filter(Boolean).map(n => n.toLowerCase())]);
   const pool = shuffle(['Ava', 'Ben', 'Chloe', 'Dev', 'Elena', 'Finn', 'Grace', 'Hugo', 'Isla', 'Jack', 'Kira', 'Leo', 'Maya', 'Noah']).filter(n => !taken.has(n.toLowerCase()));
+  const L = st.mode === 'tournament' && S.storyLoc ? S.storyLoc : null;   // a location on the tournament trail
+  if (!L) S.storyLoc = null;
+  S.storyDone = false; S.storyRes = null; S.outcomeSeen = false;
   const pass = st.mode === 'pass';
   if (pass) {   // Pass & play: two to four people share the phone, plus any computer players
     const np = clamp(+st.pp || 2, 2, 4), names = Array.isArray(st.ppNames) ? st.ppNames : [];
@@ -3079,20 +3501,23 @@ function newGame() {
       pool.splice(pool.indexOf(nm), 1); taken.add(nm.toLowerCase());
       S.players.push(makePlayer(S.players.length, nm, false, styles[Math.floor(Math.random() * styles.length)], +st.chips));
     }
-  } else S.players = [makePlayer(0, me, true, 'solid', +st.chips)];
-  for (let i = 0; i < (pass ? 0 : clamp(+st.opp, 1, 7)); i++) {
-    const nm = custom[i] || pool.shift() || `Player ${i + 2}`;
-    S.players.push(makePlayer(i + 1, nm, false, styles[Math.floor(Math.random() * styles.length)], +st.chips));
+  } else S.players = [makePlayer(0, me, true, 'solid', L ? L.chips : +st.chips)];
+  for (let i = 0; i < (pass ? 0 : L ? L.opp : clamp(+st.opp, 1, 7)); i++) {
+    const nm = (L ? '' : custom[i]) || pool.shift() || `Player ${i + 2}`;   // (the trail's opponents are always random)
+    S.players.push(makePlayer(i + 1, nm, false, styles[Math.floor(Math.random() * styles.length)], L ? L.chips : +st.chips));
   }
   S.screen = 'game'; S.cold = 0; S.coldAt = 0; S.meltAt = 0; S.bestSeen = null; S.profitMark = 0; S.sudShown = false; S.loAt = 0; S.streak = 0; S.huDone = false; S.f3Done = false; S.coolAt = 0; S.bigPot = 0; S.bestCat = null; S.arriveAt = performance.now();
-  S.mode = st.mode === 'tournament' ? 'tournament' : st.mode === 'pass' ? 'pass' : 'cash'; S.level = 1; S.short = !!+st.shortDeck; SHORT = S.short;
+  S.mode = st.mode === 'tournament' ? 'tournament' : st.mode === 'pass' ? 'pass' : 'cash'; S.level = 1; S.short = L ? false : !!+st.shortDeck;   // (always a full deck on the trail)
+  setLastPlayed(L ? 'trail' : 'game'); SHORT = S.short;
   S.vw = 0; S.curtain = null; S.rebuyAsk = []; S.rebuys = 0; S.addonTook = 0; S.addonDone = false; S.addonAsk = false; S.ppWin = null; S.peekTable = false; S.levelLeft = clamp(+st.levelMins, 1, 30) * 60000;
-  S.placings = []; S.undo = null; S.tutorial = !!+st.tutorial; S.startChips = +st.chips; S.place = 0; S.hist = null;
+  if (S.mode === 'tournament') { soberUp(true); S.whiskyNew = false; S.whiskyGone = false; S.waiterOn = false; document.querySelectorAll('.glass, .waiterglass, .icecube, .wbottle, .pour, .pdrop, .drink').forEach(e => e.remove()); }   // a tournament starts sober, with no glass
+  S.placings = []; S.undo = null; S.tutorial = !!+st.tutorial; S.startChips = L ? L.chips : +st.chips; S.place = 0; S.hist = null;
   if (S.mode === 'tournament') { const sx = stats(); sx.tPlayed++; store(KEY_STATS, sx); }
-  S.bb = +st.bb; S.sb = Math.max(1, Math.floor(S.bb / 2)); S.minR = S.bb;
+  S.bb = L ? L.bb : +st.bb; S.sb = Math.max(1, Math.floor(S.bb / 2)); S.minR = S.bb;
   S.hand = 0; S.dealer = Math.floor(Math.random() * S.players.length);
   Object.assign(S, {outcome: null, result: null, board: [], cur: null, bet: 0, reveal: false, over: true, log: []});
-  addLog(`New ${S.mode === 'tournament' ? 'tournament' : S.mode === 'pass' ? 'pass & play game' : 'game'}: ${S.players.length} players, ${fmt(st.chips)} chips each`);
+  if (L && L.high) setTimeout(() => { if (S.screen === 'game' && S.storyLoc === L) news(`<em>HIGH STAKES</em>${fmt(L.chips)} chips each · blinds ${money(S.sb)}/${money(S.bb)}`); }, 1800);
+  addLog(`New ${L ? L.name + ' tournament' : S.mode === 'tournament' ? 'tournament' : S.mode === 'pass' ? 'pass & play game' : 'game'}: ${S.players.length} players, ${fmt(S.startChips)} chips each`);
   startHand();
 }
 
@@ -3117,7 +3542,7 @@ function startHand() {
     addLog(`Blinds up: ${S.sb}/${S.bb}`);
   }
   // Tournament add-on, offered once at the first break (when the blinds first go up).
-  if (levelUp && S.mode === 'tournament' && +st.rebuy && !S.addonDone && S.level === 2) {
+  if (levelUp && S.mode === 'tournament' && +st.rebuy && !S.storyLoc && !S.addonDone && S.level === 2) {
     S.addonDone = true;
     if (S.players[S.vw] && S.players[S.vw].chips > 0) { S.addonAsk = true; render(); return; }
   }
@@ -3141,7 +3566,7 @@ function startHand() {
   S.tokAt = performance.now();   // the position chips have moved: full names for a moment, then chips
   if (active === 2) { S.sbSeat = S.dealer; S.bbSeat = nextIdx(S.dealer, inH); }
   else { S.sbSeat = nextIdx(S.dealer, inH); S.bbSeat = nextIdx(S.sbSeat, inH); }
-  cleanPuke();   // (the mess is wiped up with the cards)
+  cleanPuke(); cleanSpill();   // (the mess is wiped up with the cards)
   const swept = sweepTable();   // last hand's cards meet in the middle, then the pile is passed to the new dealer
   Object.assign(S, {chk: new Set(), agg: {}, paid: false, shown: null, betLvl: null, rr: null, bluff: null, board: [], result: null, reveal: false, over: false, street: 0, deck: shuffle(fullDeck()), acted: new Set(), muck: 0, cur: null, tell: null,
     liveEq: null, prevEq: null, drama: false, rabbit: null, rabbitTxt: '', replay: null, anim: null, burn: 0, aggr: null, flips: null, prem: null});
@@ -3159,8 +3584,8 @@ function startHand() {
   if (S.hand === 1 && !S.sudShown) { S.sudShown = true; setTimeout(shuffleUpBanner, 250); }
   render();
   if (swept) swept.pass();
-  setTimeout(() => { if (S.shuffling) sfx('riffle'); }, wait);
-  setTimeout(() => { if (S.shuffling) sfx('snap'); }, wait + 1000);   // the cut
+  setTimeout(() => { if (S.shuffling) sfx('riffle'); }, wait + 200);
+  setTimeout(() => { if (S.shuffling) sfx('snap'); }, wait + 1050);   // the cut: the bottom half lands on the top half
   S.timer = setTimeout(go, wait + 1240 + (levelUp ? 700 : 0));   // deal once the deck has been shuffled
 }
 
@@ -3555,6 +3980,19 @@ function endRound() {
   S.dealWait = reduceMotion() ? 0 : (S.street === 0 ? 3 : 1) * dealGap() + DEAL_FLY + 300 + BURN_LEAD;
   if (S.street === 0) S.board.push(S.deck.pop(), S.deck.pop(), S.deck.pop()); else S.board.push(S.deck.pop());
   S.street++;
+  { // your chance and hand name only count a card once it has landed and turned over, so they can't give the river away
+    const from = S.anim.from, n = S.board.length - from;
+    if (!reduceMotion() && n > 0) {
+      const last = (n - 1) * dealGap() + DEAL_FLY + 80 + BURN_LEAD + (S.drama && S.board.length === 5 ? 3800 : 520);
+      S.revealN = from; S.revealHand = S.hand; S.revealAt = performance.now() + last;
+      const hand = S.hand, at = S.revealAt;
+      setTimeout(() => {
+        if (S.hand !== hand || S.revealAt !== at || S.screen !== 'game' || S.replaying) return;
+        if (S.eqNext && S.board.length < 5) { S.prevEq = S.liveEq; S.liveEq = S.eqNext; S.eqNext = null; }   // all in: the flop's or turn's chances, now it's face up (the river has its own reveal)
+        render();
+      }, last + 30);
+    } else S.revealAt = 0;
+  }
   addLog(`${STREETS[S.street]}: ${S.board.map(cardTxt).join(' ')}`);
   speak(CALL.street(S.street));
   S.pre = null;
@@ -3564,7 +4002,7 @@ function endRound() {
     S.reveal = true;
     if (S.drama) heavyLand(2);   // each new all-in street lands with a thud and a jolt of the table
     const rv = S.drama && S.street === 3 && !reduceMotion();
-    setLiveEq(rv); render();
+    setLiveEq(rv || (!!S.revealAt && S.revealHand === S.hand && performance.now() < S.revealAt)); render();   // (the new chances wait for the cards to turn over)
     if (rv) riverReveal();
     const wait = S.dealWait; S.dealWait = 0;
     S.timer = setTimeout(endRound, (S.drama ? (S.street === 3 ? (rv ? 3000 : 2600) : 700) : delay() + 500) + wait);
@@ -3702,13 +4140,19 @@ function tiltStart() {
   addEventListener('deviceorientation', e => {
     if (e.beta == null) return;
     if (TILT.b0 == null) { TILT.b0 = e.beta; TILT.g0 = e.gamma; }
+    { // left/right tilt as you hold it (in landscape that's the phone's beta), for spilling your drink
+      const ang = (screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0;
+      spillCheck(ang === 90 ? e.beta : (ang === 270 || ang === -90) ? -e.beta : e.gamma);
+    }
     TILT.b = e.beta - TILT.b0; TILT.gm = e.gamma - TILT.g0;
     if (!TILT.raf) TILT.raf = requestAnimationFrame(() => {
       TILT.raf = 0;
       parallax();
-      // 19 the light on your face-up cards follows the tilt
+      // 19 the light on your face-up cards follows the tilt (Card shimmer, a setting: off unless you turn it on)
       const de = document.documentElement;
-      if (!reduceMotion()) { de.setAttribute('data-sheen', ''); de.style.setProperty('--shx', clamp(TILT.gm, -30, 30).toFixed(1)); de.style.setProperty('--shy', clamp(TILT.b, -30, 30).toFixed(1)); }
+      if (TILT.sheen == null || performance.now() - (TILT.sheenAt || 0) > 1000) { TILT.sheen = !!+settings().sheen; TILT.sheenAt = performance.now(); }
+      if (!TILT.sheen) de.removeAttribute('data-sheen');
+      else if (!reduceMotion()) { de.setAttribute('data-sheen', ''); de.style.setProperty('--shx', clamp(TILT.gm, -30, 30).toFixed(1)); de.style.setProperty('--shy', clamp(TILT.b, -30, 30).toFixed(1)); }
       const el = g.querySelector('.pkcards');
       if (!el) return;
       const rx = clamp(-TILT.b * 0.6, -18, 18), ry = clamp(TILT.gm * 0.8, -22, 22);
@@ -3716,6 +4160,58 @@ function tiltStart() {
       el.style.setProperty('--gx', (50 + ry * 2.2).toFixed(0) + '%'); el.style.setProperty('--gy', (40 - rx * 2.2).toFixed(0) + '%');
     });
   });
+}
+// 30 tip the phone hard to the left or right and your whisky goes over: the glass tips, the drink splashes out
+// across the felt in that direction, the ice skids off, and the empty glass rights itself (tap it to top up).
+// A quick, big tilt does it; slowly changing how you hold the phone doesn't (the resting angle follows you).
+const SPILL = {base: null, over: 0, at: 0};
+function spillCheck(lr) {
+  if (lr == null || !isFinite(lr)) return;
+  const now = performance.now();
+  if (SPILL.base == null) SPILL.base = lr;
+  SPILL.base += (lr - SPILL.base) * 0.006;
+  const d = lr - SPILL.base;
+  if (Math.abs(d) < 30) { SPILL.over = 0; return; }
+  if (!SPILL.over) SPILL.over = now;
+  if (now - SPILL.over < 160 || now - SPILL.at < 4000 || !canSpill()) return;
+  SPILL.at = now; SPILL.over = 0;
+  spillFx(Math.sign(d));
+}
+function canSpill() {
+  const st = settings();
+  return S.screen === 'game' && !barOff() && +st.whisky && +st.spill && !reduceMotion() && !S.modal && !S.replaying && (S.sipLv ?? 1) > 0.05 &&
+    !S.whiskyNew && !S.whiskyGone && !S.waiterOn && !S.dropAt && !!g.querySelector('.tw > .glass') && !document.querySelector('.drink, .pour, .wbottle, .spillfx.go');
+}
+function spillFx(dir) {
+  const gl = g.querySelector('.tw > .glass'); if (!gl || !gl.animate) return;
+  const r = gl.getBoundingClientRect(), lv = S.sipLv ?? 1, w = r.width, h = r.height;
+  sfx('spill');
+  if (navigator.vibrate) try { navigator.vibrate([18, 30, 60]); } catch (e) {}
+  // the glass tips over on its bottom corner, empties while it hangs there, and rights itself
+  // (kept in S, so a redraw part-way through carries on the tip instead of standing the glass back up)
+  const now = performance.now();
+  S.spill = {at: now, dir}; S.drainFrom = lv; S.drainAt = now + 300; S.sipLv = 0; S.fullAt = 0;
+  glassRefresh();
+  setTimeout(glassRefresh, 1780);
+  // the splash: drops fly off the rim, and a puddle spreads where they land, sized by how full it was
+  const fx = document.createElement('div'); fx.className = 'spillfx go';
+  const rimX = dir > 0 ? r.right : r.left, rimY = r.bottom - w * .1;
+  fx.style.left = rimX + 'px'; fx.style.top = rimY + 'px';
+  const pw = Math.round(w * (1.6 + lv * 2.6));
+  let px = dir * Math.round(pw * .42);   // the puddle stays on screen, even when the glass is near the edge
+  px = clamp(rimX + px, pw / 2 + 6, innerWidth - pw / 2 - 6) - rimX;
+  let drops = '';
+  for (let k = 0; k < 16; k++) {
+    const dx = dir * Math.round(w * (0.4 + Math.random() * 2.4)), dy = Math.round((Math.random() - .7) * h * .9), s0 = (3 + Math.random() * 4).toFixed(1);
+    drops += `<i class="sd" style="--dx:${dx}px;--dy:${dy}px;--s:${s0}px;--dl:${Math.round(260 + k * 22)}ms"></i>`;
+  }
+  const ice = Array.from({length: 2}, (_, k) => `<b class="si" style="--dx:${dir * Math.round(w * (1.4 + k * 1.1 + Math.random()))}px;--dy:${Math.round((Math.random() - .5) * h * .5)}px;--rt:${dir * (160 + k * 140)}deg;--dl:${360 + k * 120}ms"></b>`).join('');
+  fx.innerHTML = `<span class="pud" style="--pw:${pw}px;--px:${Math.round(px)}px"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="spg" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#e9a24a" stop-opacity=".95"/><stop offset=".7" stop-color="#b0631a" stop-opacity=".85"/><stop offset="1" stop-color="#7a3d0c" stop-opacity=".7"/></radialGradient></defs>` +
+    `<path d="M6 22 C2 12 16 4 30 8 C40 2 58 3 66 9 C80 5 98 12 95 22 C99 31 84 38 70 34 C60 40 42 39 33 34 C20 39 3 33 6 22 Z" fill="url(#spg)"/><ellipse cx="38" cy="15" rx="14" ry="3.2" fill="#fff" opacity=".35"/><circle cx="88" cy="30" r="3" fill="#b0631a" opacity=".8"/><circle cx="12" cy="9" r="2.2" fill="#b0631a" opacity=".75"/></svg></span>${drops}${ice}<em class="stxt" style="--dx:${dir * -10}px">Spilled!</em>`;
+  document.body.appendChild(fx);
+  setTimeout(() => fx.classList.remove('go'), 1800);
+  setTimeout(() => { if (fx.isConnected) fx.classList.add('dry'); }, 9000);
+  setTimeout(() => fx.remove(), 10200);
 }
 function tiltAsk() {
   if (!TILT.ask) { tiltStart(); return; }
@@ -4131,7 +4627,7 @@ function complete(potSize) {
       if (S.result.winners && S.result.winners.has(S.vw) && de.classList.contains('drunk') && !de.classList.contains('sober') && !S.replaying) { const hand = S.hand; setTimeout(() => { if (S.hand === hand && S.screen === 'game') throwUp(); }, 1300); } }
     // the hand grade: a quick verdict on how you played it, win or lose (a helper, on by default)
     S.grade = +settings().grade && S.mode !== 'pass' && !S.replaying && S.dec && S.dec.length ? gradeHand(S.dec, d) : null;
-    S.gradeAt = performance.now() + 1500; S.gradeShut = false; S.gradeStay = false;
+    S.gradeAt = performance.now() + 1500; S.gradeShut = !+settings().gradePop; S.gradeStay = false;   // (pops up by itself only if you've asked it to)
     const allIn = S.players.some(q => q.allIn && q.tot > 0 && !q.folded) && Object.keys(S.result.names || {}).length > 1;
     S.history.unshift({hand: S.hand, frames: REC.frames, fx: REC.fx, cards: me && me.hole.length === 2 ? me.hole.map(cardTxt).join(' ') : '', delta: d, head: S.result.headline.split('\n')[0], won: S.result.humanWon,
       pot: potSize || 0, allIn, bad: !!S.result.badBeat, badMine: !!(S.result.badBeat && S.result.badBeat.id === S.vw), review: S.review, who: me ? me.name : ''});
@@ -4255,6 +4751,7 @@ function checkOver() {
     if (S.mode === 'tournament') {
       S.place = S.outcome === 'won' ? 1 : S.players.filter(p => p.chips > 0).length + 1;
       if (S.outcome === 'won') { const sx = stats(); sx.tWon++; store(KEY_STATS, sx); unlock('champion'); }
+      if (S.storyLoc && !S.storyDone) storyFinish(S.outcome === 'won');
     }
   }
 }
@@ -4277,7 +4774,7 @@ function answerRebuy(yes) {
     if (id === S.vw) S.rainNext = true;
   } else if (S.mode === 'pass') addLog(`${q.name} is out`);
   S.rebuyAsk.shift();
-  if (!yes && S.mode !== 'pass') { S.rebuyAsk = []; S.outcome = 'lost'; try { localStorage.removeItem(KEY_TABLE); } catch (e) {} }
+  if (!yes && S.mode !== 'pass') { S.rebuyAsk = []; S.outcome = 'lost'; S.outcomeSeen = true; try { localStorage.removeItem(KEY_TABLE); } catch (e) {} }
   else checkOver();
   if (!S.outcome) save();
   render();
@@ -4396,6 +4893,19 @@ function gradeH() {
     `<span class="gbadge" aria-hidden="true">${g.grade}</span><div class="gtx"><b>${esc(g.title)}</b><p>${esc(g.text)}</p>${g.luck ? `<small>${esc(g.luck)}</small>` : ''}</div>` +
     `<button class="gx" data-act="gradeshut" aria-label="Close the hand grade">✕</button></div>`;
 }
+// Opening or closing the grade touches only the grade: the rest of the end-of-hand screen isn't redrawn,
+// so the Deal button, your hand's name and the winner's tile don't play their entrances again.
+function gradePatch() {
+  const ctl = g.querySelector('.ctl'), old = ctl && ctl.querySelector('.gradep'), html = gradeH();
+  if (old) {
+    if (reduceMotion() || !old.animate) old.remove();
+    else { old.classList.remove('stay'); old.style.animation = 'none'; old.style.pointerEvents = 'none';
+      old.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(10px) scale(.96)'}], {duration: 220, easing: 'ease-in', fill: 'forwards'}).finished.then(() => old.remove()); }
+  }
+  if (html && ctl) ctl.insertAdjacentHTML('afterbegin', html);
+  const b = g.querySelector('.gbtn'), showing = !!html;
+  if (b) b.setAttribute('aria-pressed', String(showing));
+}
 // beside Replay and Odds: the grade's letter, to bring the verdict back after it has tucked itself away
 function gradeBtnH() {
   const g = S.grade;
@@ -4507,7 +5017,7 @@ function renderTrainer() {
 
 function save() {
   store(KEY_TABLE, {seats: S.players.map(p => ({name: p.name, human: S.mode === 'pass' ? p.id === 0 : p.human, person: p.person, style: p.style, chips: p.chips})), rebuys: S.rebuys || 0, addonDone: !!S.addonDone, sb: S.sb, bb: S.bb, hand: S.hand, dealer: S.dealer,
-    mode: S.mode, level: S.level, levelLeft: S.levelLeft, startChips: S.startChips, hist: Array.isArray(S.hist) ? S.hist.slice(-400) : null, streak: S.streak, bigPot: S.bigPot || 0, bestCat: S.bestCat || null, short: !!S.short});
+    mode: S.mode, level: S.level, levelLeft: S.levelLeft, startChips: S.startChips, hist: Array.isArray(S.hist) ? S.hist.slice(-400) : null, streak: S.streak, bigPot: S.bigPot || 0, bestCat: S.bestCat || null, short: !!S.short, storyLoc: S.storyLoc ? S.storyLoc.id : null});
 }
 
 function restore() {
@@ -4520,6 +5030,7 @@ function restore() {
   S.dealer = clamp(+t.dealer || 0, 0, S.players.length - 1);
   S.over = true; S.result = null;
   S.mode = t.mode === 'tournament' ? 'tournament' : t.mode === 'pass' ? 'pass' : 'cash'; S.level = +t.level || 1; S.levelLeft = +t.levelLeft || 0;
+  S.storyLoc = S.mode === 'tournament' ? LOCS.find(l => l.id === t.storyLoc) || null : null; S.storyDone = false; S.storyRes = null;
   S.startChips = +t.startChips || 2000; S.hist = Array.isArray(t.hist) ? t.hist : null; S.streak = +t.streak || 0; S.bigPot = +t.bigPot || 0; S.bestCat = t.bestCat || null; S.tutorial = !!+settings().tutorial; S.short = !!t.short; SHORT = S.short;
   addLog(`Welcome back — table restored after hand #${S.hand}`);
   return true;
@@ -4527,7 +5038,7 @@ function restore() {
 
 // ---------- AI ----------
 function decide(i) {
-  const p = S.players[i], st = settings(), skill = clamp(+st.skill, 0, 2);
+  const p = S.players[i], st = settings(), skill = S.storyLoc && S.mode === 'tournament' ? S.storyLoc.skill : clamp(+st.skill, 0, 2);   // (each location on the trail is tougher)
   const opp = S.players.filter((q, j) => j !== i && live(q)).length;
   const noise = [.14, .06, 0][skill];
   const eq = clamp(equity(p.hole, S.board, opp, [150, 300, 600][skill]) + (Math.random() * 2 - 1) * noise, 0, 1);
@@ -4662,7 +5173,7 @@ function waiterFx() {
 // slams onto the rail, and then a stream pours in from above to fill it.
 function glassDrop() {
   S.whiskyNew = false;
-  if (S.screen !== 'game' || !+settings().whisky) return;
+  if (S.screen !== 'game' || !+settings().whisky || barOff()) return;
   S.sipLv = 0; S.fullAt = 0;
   if (reduceMotion()) { S.sipLv = 1; glassRefresh(); return; }
   S.iceOut = true; S.iceLanded = 0;   // it arrives empty, without its ice
@@ -4692,7 +5203,8 @@ function burnFly() {
   sfx('flip');
   if (reduceMotion()) return;
   const d = deck.getBoundingClientRect(), tw = (g.querySelector('.felt') || g.querySelector('.tw') || g).getBoundingClientRect();
-  const w = parseFloat(getComputedStyle(deck).getPropertyValue('--w')) || d.width || 32;
+  // the same size as a card on the dealer's deck (a card is 1.4 times as tall as it is wide)
+  const w = d.width ? Math.min(d.width, d.height / 1.4 || d.width) : (parseFloat(getComputedStyle(deck).getPropertyValue('--w')) || 32);
   // start from the deck (kept on screen), and fly up and away from the middle of the table,
   // so the whole burn plays out on screen before the card is gone
   const sx = clamp(d.left + d.width / 2, w, innerWidth - w), sy = clamp(d.top + d.height / 2, w, innerHeight - w);
@@ -4766,6 +5278,7 @@ function throwUp() {
   document.body.appendChild(el);
   S.pukeHand = S.hand;
 }
+function cleanSpill() { document.querySelectorAll('.spillfx').forEach(e => e.remove()); }
 function cleanPuke() {
   document.querySelectorAll('.puke').forEach(e => { if (e.animate && !reduceMotion()) e.animate([{opacity: 1}, {opacity: 0, transform: 'translate(-50%,-50%) scale(.8)'}], {duration: 380, fill: 'forwards'}).onfinish = () => e.remove(); else e.remove(); });
 }
@@ -5101,14 +5614,43 @@ function roomWinFx(amount) {
   if (r === 'crimson') setTimeout(lanternsRise, 900);
   if (r === 'royal' && amount >= 20 * S.bb) setTimeout(champagne, 1000);   // 19
   if (r === 'aurora') setTimeout(() => { S.flareAt = performance.now(); if (S.screen === 'game') render(); }, 700);   // 20 the aurora flares
+  if (r === 'xmas') setTimeout(sleighRide, 800);   // a sleigh flies across the sky
+  if (r === 'nye') { setTimeout(viceFireworks, 900); if (amount >= 20 * S.bb) setTimeout(champagne, 1600); }   // fireworks for every win, and champagne for a big one
+  if (r === 'spooky') setTimeout(batSwarm, 700);   // a swarm of bats bursts off the table
+}
+// Christmas: a sleigh and reindeer race across the sky, trailing gold sparkles, with sleigh bells
+function sleighRide() {
+  const el = document.createElement('div'), y = 8 + Math.random() * 10, ltr = Math.random() < .6;
+  el.className = 'sleigh' + (ltr ? '' : ' rtl'); el.style.top = y + 'vh';
+  const deer = k => `<g transform="translate(${k * 26},0)"><path d="M6 14 Q10 9 18 10 L21 6 L23 7 L21 11 Q24 13 22 16 L20 16 L20 22 L18 22 L17 17 L11 17 L10 22 L8 22 L8 17 Q5 17 6 14 Z"/><path d="M21 6 L19 1 M21 6 L24 2 M20 4 L17 3" stroke="#1a0f08" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`;
+  el.innerHTML = `<svg viewBox="0 0 150 30" aria-hidden="true"><g fill="#1a0f08">${deer(3)}${deer(2)}${deer(1)}<path d="M2 12 Q0 22 8 24 L28 24 Q34 24 32 18 L26 18 Q22 10 14 12 Z"/><path d="M0 26 Q12 29 34 26" stroke="#1a0f08" stroke-width="1.6" fill="none"/></g><path d="M30 17 L106 14" stroke="#1a0f08" stroke-width=".8"/></svg>` +
+    Array.from({length: 18}, (_, k) => `<i style="--k:${k}"></i>`).join('');
+  document.body.appendChild(el);
+  sfx('bells');
+  setTimeout(() => el.remove(), 4300);
+}
+// Halloween: bats burst up off the felt and scatter
+function batSwarm() {
+  const felt = g.querySelector('.felt') || g.querySelector('.mid') || g, r = felt.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+  sfx('flutter');
+  for (let k = 0; k < 14; k++) {
+    const b = document.createElement('i'), a = -Math.PI / 2 + (Math.random() - .5) * 2.4, dist = 260 + Math.random() * 260;
+    b.className = 'batf';
+    b.style.cssText = `left:${cx}px;top:${cy}px;--bs:${Math.round(16 + Math.random() * 18)}px;--tx:${Math.round(Math.cos(a) * dist)}px;--ty:${Math.round(Math.sin(a) * dist)}px;--dl:${Math.round(k * 45)}ms`;
+    b.innerHTML = '<b></b>';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 2200 + k * 45);
+  }
 }
 // Quick theme switch: hold the settings cog during a game.
 let qtsHold = null, qtsSkipClick = false;
 function qtsOpen() {
+  if (trailLocked()) return;   // (the trail's tables can't be switched)
   qtsClose(true);
   const st = settings(), el = document.createElement('div');
   el.className = 'qts'; el.id = 'qts'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Themed tables');
-  el.innerHTML = `<h4>Themed tables</h4><div class="qg">${PRESETS.map((pr, k) => { const t = THEMES[pr.table]; const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
+  el.innerHTML = `<h4>Themed tables</h4><div class="qg">${PRESETS.map((pr, k) => { if (pr.loc && !locUnlocked(pr.loc)) return ''; const t = THEMES[pr.table]; const cur = pr.room ? roomOf(st) === pr.room : !roomOf(st) && st.table === pr.table && st.chipColor === pr.chipColor && st.back === pr.back;
     return `<button data-act="preset" data-i="${k}" data-qts="1" class="${cur ? 'on' : ''}" style="--qi:${k}" aria-pressed="${cur}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${pr.name}</button>`; }).join('')}</div>`;
   document.body.appendChild(el);
   sfx('snap'); if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
@@ -5165,6 +5707,44 @@ function ambH() {
   else if (t === 'crimson') h = [8, 26, 74, 92].map((x, k) => `<span class="lant" style="--lx:${x}%;--fd:${(2.6 + rnd(k) * 1.2).toFixed(2)}s;--fdl:${d(3, k)}"><i></i></span>`).join('');
   else if (t === 'vice') h = `<img class="palm" alt="" src="${PALM_URL}" style="left:-3vmin;top:4vh;height:30vmin;--fd:4.5s;--fdl:${d(4.5, 1)}"><img class="palm" alt="" src="${PALM_URL}" style="right:-5vmin;top:9vh;height:22vmin;scale:-1 1;--fd:5.2s;--fdl:${d(5.2, 2)}">` +
     `<i class="boat" style="--fd:46s;--fdl:${d(46, 3)}"></i><i class="boat" style="--fd:70s;--fdl:${d(70, 5)}"></i>`;
+  else if (t === 'xmas') {   // Christmas: snow, a string of fairy lights along the top, and a little tree in the corner
+    const flakes = Array.from({length: 22}, (_, k) => { const p = 9 + rnd(k + 1) * 7; return `<i class="flake" style="left:${(rnd(k) * 100).toFixed(1)}%;--fs:${(2 + rnd(k + 7) * 3).toFixed(1)}px;--fd:${p.toFixed(1)}s;--fdl:${d(p, k)};--fx:${Math.round((rnd(k + 3) - .5) * 60)}px"></i>`; }).join('');
+    const cols = ['#ff4d4d', '#5dff8a', '#ffd84d', '#5db8ff'];
+    const bulbs = Array.from({length: 18}, (_, k) => { const u = k / 17, sw = (u * 2) % 1; return `<i class="xb" style="left:${(u * 100).toFixed(1)}%;top:${(2 + Math.sin(Math.PI * sw) * 18).toFixed(1)}px;--c:${cols[k % 4]};--fdl:${d(1.6, k + 3)}"></i>`; }).join('');
+    h = flakes + `<div class="xlights"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 2 Q25 42 50 2 Q75 42 100 2" fill="none" stroke="#1d2a1d" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>${bulbs}</div>` +
+      `<span class="xtree"><svg viewBox="0 0 60 90"><path d="M30 6 L44 30 L38 30 L52 54 L44 54 L58 78 L2 78 L16 54 L8 54 L22 30 L16 30 Z" fill="url(#xtg)"/><defs><linearGradient id="xtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9a52"/><stop offset="1" stop-color="#0d4a26"/></linearGradient></defs><rect x="25" y="78" width="10" height="10" fill="#5a3216"/>` +
+      [[30, 22, '#ffd84d'], [24, 38, '#ff4d4d'], [37, 44, '#5db8ff'], [20, 60, '#ffd84d'], [33, 64, '#ff4d4d'], [45, 70, '#5dff8a'], [14, 72, '#5db8ff']].map(([x, y, c], k) => `<circle class="xbb" cx="${x}" cy="${y}" r="2.6" fill="${c}" style="--fdl:${d(1.8, k + 11)}"/>`).join('') +
+      `<path class="xstar" d="M30 0 L32.2 5 L37.5 5.3 L33.4 8.6 L34.8 13.8 L30 10.9 L25.2 13.8 L26.6 8.6 L22.5 5.3 L27.8 5 Z" fill="#ffe27a"/></svg></span>`;
+  }
+  else if (t === 'nye') {   // New Year's Eve: gold and silver confetti drifting down, and far-off fireworks now and then
+    const cc = ['#ffd36b', '#e9e9f2', '#ff6fb5', '#6fd3ff', '#f2c14e'];
+    h = Array.from({length: 26}, (_, k) => { const p = 9 + rnd(k + 2) * 8; return `<i class="cnf" style="left:${(rnd(k + 5) * 100).toFixed(1)}%;--c:${cc[k % 5]};--fd:${p.toFixed(1)}s;--fdl:${d(p, k)};--fx:${Math.round((rnd(k + 8) - .5) * 70)}px;--rt:${Math.round(360 + rnd(k) * 720)}deg"></i>`; }).join('') +
+      [[14, 10, '#ffd36b', 6.5], [78, 6, '#ff6fb5', 7.7], [48, 16, '#6fd3ff', 8.9], [90, 20, '#f2c14e', 9.6]].map(([x, y, c, p], k) => `<i class="nfw" style="left:${x}%;top:${y}%;--c:${c};--fd:${p}s;--fdl:${d(p, k + 20)}"></i>`).join('');
+  }
+  else if (t === 'spooky') {   // Halloween: a full moon with clouds sliding past, bats flitting over the table, and fog
+    h = `<span class="moon"><i class="cld a" style="--fdl:${d(24, 3)}"></i><i class="cld b" style="--fdl:${d(31, 4)}"></i></span>` +
+      [[8, 14, 9], [22, 6, 12], [3, 22, 10.5], [15, 11, 14]].map(([y, s, p], k) => `<i class="bat" style="top:${y}%;--bs:${s + 10}px;--fd:${p}s;--fdl:${d(p, k + 30)}"><b></b></i>`).join('') +
+      `<i class="fog a" style="--fdl:${d(28, 5)}"></i><i class="fog b" style="--fdl:${d(36, 6)}"></i>`;
+  }
+  else if (t === 'dinner') {   // a lamp hanging over the table, swaying a little, and the kitchen clock ticking on
+    const now = new Date(), mA = (now.getMinutes() + now.getSeconds() / 60) * 6, hA = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+    h = `<span class="pend" style="--fdl:${d(5, 1)}"><i class="cord"></i><i class="shade"></i><i class="cone"></i></span>` +
+      `<span class="wclock"><i class="hh" style="rotate:${hA.toFixed(1)}deg"></i><i class="mh" style="rotate:${mA.toFixed(1)}deg"></i><i class="sec" style="--fdl:-${now.getSeconds()}s"></i></span>`;
+  }
+  else if (t === 'garage') {   // the roller door, a fluorescent tube that flickers, and dust in the light
+    h = `<i class="rdoor"></i><i class="ftube" style="--fdl:${d(7, 2)}"></i>` +
+      Array.from({length: 14}, (_, k) => { const p = 7 + rnd(k + 4) * 6; return `<i class="dust" style="left:${(30 + rnd(k) * 40).toFixed(1)}%;top:${(4 + rnd(k + 6) * 26).toFixed(1)}%;--fd:${p.toFixed(1)}s;--fdl:${d(p, k)};--fx:${Math.round((rnd(k + 2) - .5) * 50)}px;--fy:${Math.round((rnd(k + 9) - .5) * 30)}px"></i>`; }).join('');
+  }
+  else if (t === 'bar') {   // a back-bar shelf of bottles catching the light, and warm bulbs hanging over it all
+    const cols = ['#33a06a', '#c98a2a', '#8c2a2a', '#d9d1b0', '#3a7ad0', '#c98a2a', '#5a8a2a', '#a05a2a', '#33a06a', '#d9d1b0'];
+    h = `<span class="shelf">${cols.map((c, k) => `<i class="btl" style="--c:${c};--bh:${(26 + rnd(k + 3) * 14).toFixed(0)}px;--fdl:${d(4.5, k)}"></i>`).join('')}</span>` +
+      [12, 30, 50, 70, 88].map((x, k) => `<i class="edb" style="left:${x}%;--len:${(18 + rnd(k + 1) * 26).toFixed(0)}px;--fdl:${d(2.6, k + 5)}"></i>`).join('');
+  }
+  else if (t === 'club') {   // spotlights sweeping from the ceiling, and soft lights pulsing to the beat
+    const bp = +settings().music ? 0.5 : 1;
+    h = [['#d65cff', 8, 0], ['#5ad8ff', 30, 1], ['#ff5a9e', 70, 2], ['#ffd36b', 92, 3]].map(([c, x, k]) => `<i class="beam" style="left:${x}%;--c:${c};--fd:${(4 + k * .7).toFixed(1)}s;--fdl:${d(4 + k * .7, k)}"></i>`).join('') +
+      Array.from({length: 12}, (_, k) => `<i class="bok" style="left:${(rnd(k + 1) * 100).toFixed(1)}%;top:${(rnd(k + 5) * 40).toFixed(1)}%;--c:${['#d65cff', '#5ad8ff', '#ff5a9e', '#ffd36b'][k % 4]};--bs:${(10 + rnd(k) * 22).toFixed(0)}px;--bp:${bp * (k % 2 ? 2 : 1)}s;--fdl:${d(bp, k)}"></i>`).join('');
+  }
   else if (t === 'neon') { const bp = +settings().music ? '0.5s' : '3s'; h = `<i class="tube t" style="--bp:${bp};--fdl:${d(parseFloat(bp), 1)}"></i><i class="tube b" style="--bp:${bp};--fdl:-${Math.round((clk + 250) % (parseFloat(bp) * 1000))}ms"></i>`; }
   if (still) return t === 'vice' ? `<div class="amb amb-vice still" aria-hidden="true">${h.replace(/<i class="boat"[^>]*><\/i>/g, '')}</div>` : '';   // animations off: Vice keeps its palms, standing still
   return h ? `<div class="amb amb-${t}" aria-hidden="true">${h}</div>` : '';
@@ -5336,13 +5916,15 @@ function avatarH(p) {
   return `<span class="av" style="--h:${p.person ? 42 : h}" aria-hidden="true">${esc(ini.toUpperCase())}</span>`;
 }
 
+// The board as you can see it: a card still flying in or turning over doesn't count yet.
+const seenBoard = () => (S.revealAt && S.revealHand === S.hand && !S.over && performance.now() < S.revealAt) ? S.board.slice(0, S.revealN) : S.board;
 function humanOdds() {
   const me = S.players[S.vw];
   if (!me || !me.inHand || me.folded || me.hole.length < 2 || S.over) return null;
   const opp = S.players.filter((p, i) => i !== S.vw && live(p)).length;
   if (!opp) return null;
-  const key = S.hand + '|' + S.board.length + '|' + opp;
-  if (!S.oddsCache || S.oddsCache.key !== key) S.oddsCache = {key, v: equity(me.hole, S.board, opp, 700)};
+  const bd = seenBoard(), key = S.hand + '|' + bd.length + '|' + opp;
+  if (!S.oddsCache || S.oddsCache.key !== key) S.oddsCache = {key, v: equity(me.hole, bd, opp, 700)};
   return S.oddsCache.v;
 }
 
@@ -5397,7 +5979,7 @@ function recFrame() {
 }
 function recFx(kind, ...args) { if (recLive()) REC.fx.push({t: performance.now() - REC.t0, kind, args}); }
 // A past hand can be replayed any time (the live hand pauses and carries on afterwards); the last hand only once it's over.
-const canReplay = src => (S.over || (src && src !== REC)) && !S.replaying && !S.outcome && !S.shuffling && (src || REC).frames.length > 2;
+const canReplay = src => (S.over || (src && src !== REC)) && !S.replaying && (!S.outcome || !S.outcomeSeen) && !S.shuffling && (src || REC).frames.length > 2;
 
 function startReplay(src) {
   src = src || REC;
@@ -5414,7 +5996,7 @@ function startReplay(src) {
 function stepReplay(prevT) {
   const rp = S.rp;
   if (!rp) return;
-  if (rp.i >= rp.tl.length) { rp.timer = setTimeout(endReplay, 1800 / rp.speed); return; }
+  if (rp.i >= rp.tl.length) { rp.timer = setTimeout(() => { if (S.rp !== rp) return; if (rp.paused) { rp.resume = endReplay; return; } endReplay(); }, 1800 / rp.speed); return; }
   const it = rp.tl[rp.i];
   const gap = Math.min(Math.max(0, it.t - prevT), 1600) / rp.speed;   // long thinking pauses are trimmed
   rp.timer = setTimeout(() => {
@@ -5422,14 +6004,8 @@ function stepReplay(prevT) {
     if (rp.paused) { rp.resume = () => stepReplay(prevT); return; }
     rp.i++;
     rp.at = it.t;
-    if (it.f) {
-      Object.assign(S, structuredClone(it.f.st));
-      for (const k in S.talk) S.talk[k].t = Date.now() - (S.talk[k].age || 0);
-      if (S.result && S.result.at) { if (rp.resKey !== S.result.headline) { rp.resKey = S.result.headline; rp.resAt = performance.now(); } S.result.at = rp.resAt; }
-      S.anim = it.f.anim ? structuredClone(it.f.anim) : null;
-      S.turnDur = 0;
-      render();
-    } else playFx(it.e);
+    if (it.f) { rp.cur = rp.i - 1; rpApply(it, true); }
+    else playFx(it.e);
     stepReplay(it.t);
   }, gap);
 }
@@ -5473,11 +6049,58 @@ function endReplay() {
   // the hand you were playing picks up where it left off
   if (!S.over && S.screen === 'game') { if (S.cur == null) S.timer = setTimeout(endRound, delay()); else proceed(); }
 }
+// Tap the hand number: a list of the hands so far drops down; pick one to watch its replay.
+function handPick() {
+  const old = document.querySelector('.hpick');
+  if (old) { old.remove(); return; }
+  const bt = g.querySelector('.hpk'); if (!bt) return;
+  const r = bt.getBoundingClientRect(), el = document.createElement('div');
+  el.className = 'hpick'; el.setAttribute('role', 'menu');
+  el.style.left = Math.max(8, r.left) + 'px'; el.style.top = (r.bottom + 8) + 'px';
+  const rows = S.history.map((h, k) => {
+    const d = h.delta || 0, dl = d > 0 ? `<em class="up">+${money(d)}</em>` : d < 0 ? `<em class="dn">−${money(-d)}</em>` : '<em>—</em>';
+    return `<button role="menuitem" data-act="hpkrow" data-i="${k}" style="--ri:${Math.min(k, 12)}"><b>#${h.hand}</b><span class="hpc">${esc(h.cards || '—')}</span><span class="hph">${esc(h.head || '')}</span>${dl}</button>`;
+  }).join('');
+  el.innerHTML = `<h4><span>Replay a hand</span><small>${S.history.length ? 'Step through it, back and forward' : ''}</small></h4>` + (rows ? `<div class="hpl">${rows}</div>` : '<p class="hpe">Finished hands show up here. Play one out first.</p>');
+  document.body.appendChild(el);
+}
+document.addEventListener('pointerdown', e => {   // tap anywhere else to close the list
+  const hp = document.querySelector('.hpick');
+  if (hp && !hp.contains(e.target) && !e.target.closest('.hpk')) hp.remove();
+}, true);
+// The replay, a step at a time: each step is one thing happening (a bet, a fold, a card), not every redraw.
+const rpSig = st => [st.street, (st.board || []).length, !!st.over, st.cur, (st.players || []).map(p => [p.last, p.rb, p.folded, p.chips].join(',')).join('|')].join('/');
+function rpApply(it, withAnim) {
+  const rp = S.rp;
+  Object.assign(S, structuredClone(it.f.st));
+  for (const k in S.talk) S.talk[k].t = Date.now() - (S.talk[k].age || 0);
+  if (S.result && S.result.at) { if (rp.resKey !== S.result.headline) { rp.resKey = S.result.headline; rp.resAt = performance.now(); } S.result.at = rp.resAt; }
+  S.anim = withAnim && it.f.anim ? structuredClone(it.f.anim) : null;
+  S.turnDur = 0;
+  rp.at = it.t;
+  render();
+}
+function rpStep(dir) {
+  const rp = S.rp;
+  if (!rp) return;
+  clearTimeout(rp.timer); rp.timer = null; rp.paused = true;
+  document.getElementById('bigwin')?.remove(); document.getElementById('slam')?.remove();
+  const fr = rp.tl.map((it, k) => it.f ? k : -1).filter(k => k >= 0);
+  if (!fr.length) return;
+  let cur = rp.cur != null ? rp.cur : fr[0];
+  const sig = k => rpSig(rp.tl[k].f.st), now = sig(cur);
+  let to = cur;
+  if (dir > 0) { to = fr.find(k => k > cur && sig(k) !== now); if (to == null) to = fr[fr.length - 1]; }
+  else { const back = fr.filter(k => k < cur).reverse(); to = back.find(k => sig(k) !== now); if (to == null) to = fr[0]; }
+  rp.cur = to; rp.i = to + 1;
+  rpApply(rp.tl[to], dir > 0);
+  rp.resume = () => stepReplay(rp.tl[to].t);   // Play carries on from here
+}
 function replayBarH() {
   const rp = S.rp, pc = rp ? Math.round(100 * Math.min(1, (rp.at || 0) / Math.max(1, rp.total))) : 0;
   return `<div class="rpbar"><span class="rptag"><i></i>REPLAY · Hand #${S.hand}</span><div class="rpprog"><i style="width:${pc}%"></i></div>` +
     (rp && rp.review && rp.rvOpen ? reviewH(rp.review) : '') +
-    `<div class="rpbtns">${rp && rp.review ? `<button data-act="rpreview">💡 Review</button>` : ''}<button data-act="rppause">${rp && rp.paused ? '▶ Play' : '❚❚ Pause'}</button><button data-act="rpspeed">${rp && rp.speed > 1 ? '2×' : '1×'}</button><button class="exit" data-act="rpexit">Exit replay</button></div></div>`;
+    `<div class="rpbtns">${rp && rp.review ? `<button data-act="rpreview">💡 Review</button>` : ''}<button class="rpst" data-act="rpback" aria-label="Step back">◀︎</button><button data-act="rppause">${rp && rp.paused ? '▶ Play' : '❚❚ Pause'}</button><button class="rpst" data-act="rpfwd" aria-label="Step forward">▶︎</button><button data-act="rpspeed">${rp && rp.speed > 1 ? '2×' : '1×'}</button><button class="exit" data-act="rpexit">Exit replay</button></div></div>`;
 }
 
 function hidingMine() {
@@ -5624,8 +6247,12 @@ function seatH(p, w) {
   // the position chips show their full name for 3 seconds after they move, then shrink to a chip: D, SB, BB
   const tkd = ` style="--tkd:${Math.round(3600 - (performance.now() - (S.tokAt || -1e6)))}ms"`;   // slides over (~0.6 s), then 3 s with the full name
   const tok = p.busted ? '' : [S.dealer === p.id && `<span class="tok d"${tkd}><span class="tl">Dealer</span></span>`, S.sbSeat === p.id && S.hand > 0 && `<span class="tok sb"${tkd}><span class="tl">Small blind</span></span>`, S.bbSeat === p.id && S.hand > 0 && `<span class="tok bb"${tkd}><span class="tl">Big blind</span></span>`].filter(Boolean).join('');
-  const toks = tok && !sd ? `<div class="toks">${tok}</div>` : '';
-  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i><i class="bridge" style="animation-delay:${Math.round(700 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>` : '';
+  // yours sit on the felt in front of you; a computer player's sit right beside their bet and what they did, so it's clear whose they are
+  const toks = tok && !sd && p.human ? `<div class="toks">${tok}</div>` : '';
+  const itoks = tok && !sd && !p.human ? `<span class="toks itoks">${tok}</span>` : '';
+  // and how much they've put into the pot this hand (it stays when each street's bets are gathered in)
+  const pin = !p.human && p.tot > 0 && !S.over ? `<small class="pin">IN POT <b>${money(p.tot)}</b></small>` : '';
+  const sdeck = S.dealer === p.id && !p.busted && S.players.length && !(p.human && g.dataset.mode === 'split') ? `<div class="sdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms" aria-hidden="true">${S.shuffling ? shufPiecesH() : ''}${burnH()}</div>` : '';
   const eqb = eqbH(p);
   // Unfolded portrait, end of hand: each player gets one tag, the winner a gold one; folded players get nothing.
   let tag = '';
@@ -5644,7 +6271,7 @@ function seatH(p, w) {
   const vars = `--w:${w}px${arr ? `;--ad:${Math.round(p.id * 140 - (performance.now() - S.arriveAt))}ms` : ''}${bbt ? `;--bd:${bd}ms` : ''}${premOn ? `;--pd:${Math.round(-pm)}ms` : ''}${cool ? `;--cd:${Math.round(S.coolAt - performance.now())}ms` : ''}`;
   const shTag = shn ? `<div class="shtag${shn.weak ? ' bluff' : ''}" style="--sd:${-Math.round(performance.now() - shn.at)}ms">${shn.weak ? 'BLUFF!' : 'SHOWN'}<small>${esc(shn.desc || '')}</small></div>` : '';
   const extras = shTag + (arr ? `<span class="arrchips" aria-hidden="true">${chipsFor(p.chips, 5).map(c => `<span class="chip den" style="--chip:${c[0]};--chip2:${c[1]}"></span>`).join('')}</span>` : '') + bbH + (premOn ? `<div class="prem ${S.prem.kind || 'gold'}">${esc(S.prem.name)}${S.prem.sub ? `<small>${esc(S.prem.sub)}</small>` : ''}</div>` : '') + (bl ? `<div class="bluffst" style="--bd:${Math.round(bl.at + 450 - performance.now())}ms">BLUFF!</div>` : '');
-  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${status || eqb ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt">${esc(status)}</span>${eqb}</span>` : '&nbsp;'}</div>`}</div>`;
+  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${itoks}${status || eqb || pin ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt">${esc(status)}</span>${pin}${eqb}</span>` : itoks ? '' : '&nbsp;'}</div>`}</div>`;
 }
 
 function qSeatH(p) {
@@ -5850,7 +6477,8 @@ function replayH() {
 function humanDesc() {
   const h = S.players[S.vw];
   if (!h || !h.inHand || h.folded || h.hole.length < 2) return '';
-  if (S.board.length >= 3) return describe(evaluate(h.hole.concat(S.board)));
+  const bd = seenBoard();
+  if (bd.length >= 3) return describe(evaluate(h.hole.concat(bd)));
   const [a, b] = h.hole;
   if (a.r === b.r) return `Pocket ${plural(a.r)}`;
   return `${lab(Math.max(a.r, b.r))}-${lab(Math.min(a.r, b.r))} ${a.s === b.s ? 'Suited' : 'Offsuit'}`;
@@ -5889,9 +6517,26 @@ function confirmLabel() {
   return S.bet === 0 ? `Bet ${money(S.raiseTo)}` : `Raise to ${money(S.raiseTo)}`;
 }
 
+// Fold or all in, nothing else: the All-in button goes up in flames (with a whoosh the first time you see it this street)
+function shoveFlames() {
+  const key = S.hand + ':' + S.street;
+  if (S.shoveKey !== key) { S.shoveKey = key; if (!reduceMotion()) { setTimeout(() => sfx('ignite'), 250); if (navigator.vibrate) try { navigator.vibrate([20, 40, 30]); } catch (e) {} } }
+  if (reduceMotion()) return '';
+  const T = performance.now();   // (each flame keeps its place in its flicker across redraws)
+  let f = '';
+  for (let k = 0; k < 11; k++) {
+    const x = 4 + k * 9.2, sz = 16 + ((k * 7) % 5) * 4 + (k % 3 === 1 ? 8 : 0), d = 380 + ((k * 53) % 220);
+    f += `<i style="--x:${x.toFixed(1)}%;--s:${sz}px;--d:${d}ms;--dl:${-Math.round((T + k * 137) % (d * 2))}ms"></i>`;
+  }
+  for (let k = 0; k < 8; k++) {
+    const d = 1100 + ((k * 211) % 700);
+    f += `<b style="--x:${8 + k * 12}%;--dx:${((k * 37) % 40) - 20}px;--d:${d}ms;--dl:${-Math.round((T + k * 293) % d)}ms"></b>`;
+  }
+  return `<span class="flm" aria-hidden="true">${f}</span>`;
+}
 function controlsH(vertical) {
   if (S.replaying) return replayBarH();
-  if (S.outcome) return '';
+  if (S.outcome && S.outcomeSeen) return '';   // (the game's over: the results screen has the buttons)
   if (S.over) {
     const BARS = '<svg class="bi" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><rect x="1" y="9" width="3.2" height="6" rx="1"/><rect x="6.4" y="5" width="3.2" height="10" rx="1"/><rect x="11.8" y="1" width="3.2" height="14" rx="1"/></svg>';
     const rab = +settings().rabbit && S.result && !S.rabbit && S.board.length < 5 && S.deck.length > 8 ? '<button class="btn rab" style="--k:2" data-act="rabbit"><svg class="bi ol" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.8" y="3.6" width="6.6" height="9.6" rx="1.3" transform="rotate(-9 5.1 8.4)"/><rect x="7.6" y="2.6" width="6.6" height="9.6" rx="1.3" stroke-dasharray="2.2 1.6"/></svg><span>Rabbit<b class="rh"> hunt</b></span></button>' : '';
@@ -5902,7 +6547,7 @@ function controlsH(vertical) {
     const shb = '';   // Show now sits beside your nameplate (showBtnH)
     const rvb = S.review ? `<button class="btn rab${S.reviewOpen ? ' on' : ''}" style="--k:1" data-act="reviewtoggle" aria-pressed="${!!S.reviewOpen}"><svg class="bi ol" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 10.6A4.4 4.4 0 1 1 10.4 10.6V12H5.6z"/><path d="M6.2 14.4h3.6"/></svg><span>Review</span></button>` : '';
     const grb = gradeBtnH();
-    return gradeH() + (S.reviewOpen ? reviewH() : replayH()) + `<div class="btns endb${oe < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(oe)}ms">${rpb + rvb + grb + odb + rab ? `<div class="xrow">${rpb}${rvb}${grb}${odb}${rab}</div>` : ''}<button class="btn go deal" style="--k:4" data-act="deal" data-sym="♠\uFE0E"><span class="bi" aria-hidden="true">♠\uFE0E</span>Deal next hand</button></div>`;
+    return gradeH() + (S.reviewOpen ? reviewH() : replayH()) + `<div class="btns endb${oe < 1400 ? ' turn' : ''}" style="--bd:${-Math.round(oe)}ms">${rpb + rvb + grb + odb + rab ? `<div class="xrow">${rpb}${rvb}${grb}${odb}${rab}</div>` : ''}<button class="btn go deal" style="--k:4" ${S.outcome ? `data-act="seeresult" data-sym="›"><span class="bi" aria-hidden="true">🏁</span>${S.outcome === 'won' ? 'See your win' : 'See the results'}` : `data-act="deal" data-sym="♠\uFE0E"><span class="bi" aria-hidden="true">♠\uFE0E</span>Deal next hand`}</button></div>`;
   }
   const me = S.players[S.vw];
   if (S.cur === S.vw) {
@@ -5914,7 +6559,7 @@ function controlsH(vertical) {
       const q = [['Min', minTo], ...betQuick(base, cl), ['All-in', maxTo]];
       const room = maxTo - S.raiseTo;
       const chipBtns = DENOMS.slice().reverse().filter(([v]) => v >= S.sb / 2 && v <= maxTo).slice(-6)
-        .map(([v, c, e]) => `<button class="vchip${v === 1 ? ' light' : ''}" style="--chip:${c};--chip2:${e}" data-act="addchip" data-v="${v}" aria-label="Add ${fmt(v)}"${v > room ? ' disabled' : ''}><span>${v >= 1000 ? v / 1000 + 'K' : v}</span></button>`).join('');
+        .map(([v, c, e]) => `<button class="vchip${v === 1 ? ' light' : ''}" style="--chip:${c};--chip2:${e}" data-act="addchip" data-v="${v}" aria-label="Add ${fmt(v)}"${v > room ? ' disabled' : ''}><span>${denomLbl(v)}</span></button>`).join('');
       // compact: your bet and what's left on one line with three quick picks, then the chips (Reset goes back to the minimum)
       const left = Math.max(0, me.rb + me.chips - S.raiseTo);
       const rpe = performance.now() - (S.rpAt || 0);   // the panel slides up from behind the buttons as it opens
@@ -5924,7 +6569,7 @@ function controlsH(vertical) {
         `<div class="chiprow">${chipBtns}<button class="reset" data-act="clearbet"><span class="ri" aria-hidden="true">↺</span>Reset</button></div></div>`;
     }
     const callBtn = toCall === 0 ? `<button class="btn call" style="--k:1" data-act="call" data-sym="✓"><span class="bi" aria-hidden="true">✓</span>Check<i class="bd" aria-hidden="true"></i></button>`
-      : toCall >= me.chips ? `<button class="btn call long" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>All-in ${money(me.chips)}<i class="bd" aria-hidden="true"></i></button>`
+      : toCall >= me.chips ? `<button class="btn call long shove" style="--k:1" data-act="call" data-sym="🔥">${shoveFlames()}<span class="bi" aria-hidden="true">🔥</span>All-in ${money(me.chips)}<i class="bd" aria-hidden="true"></i></button>`
       : `<button class="btn call${money(toCall).length > 5 ? ' long' : ''}" style="--k:1" data-act="call" data-sym="●"><span class="bi" aria-hidden="true">●</span>Call ${money(toCall)}<i class="bd" aria-hidden="true"></i></button>`;
     const r = !canR ? '' : S.raiseOpen ? `<button class="btn go${S.raiseTo >= maxTo ? ' allin' : ''}${confirmLabel().length > 13 ? ' long' : ''}" style="--k:2;--rh:${maxTo > minTo ? clamp((S.raiseTo - minTo) / (maxTo - minTo), 0, 1).toFixed(2) : 0}" id="cf" data-act="confirm" data-sym="${S.raiseTo >= maxTo ? '🔥' : '▲'}">${confirmLabel()}</button>`
       : `<button class="btn go${minTo >= maxTo ? ' onlyallin' : ''}" style="--k:2" data-act="raise" data-sym="▲"><span class="bi" aria-hidden="true">▲</span>${S.bet === 0 ? 'Bet' : 'Raise'}<i class="bd" aria-hidden="true"></i></button>`;
@@ -5970,7 +6615,7 @@ function hinfoH() {
   S.hinfoHand = S.hand; S.hinfoBB = S.bb;
   const lv = S.mode === 'tournament' ? `<span class="hb lvl"><small>Level ${S.level}</small><b id="blt2">${S.levelLeft > 0 ? clockTxt() : 'Next'}</b></span>` +
     (S.levelLeft <= 30000 ? `<span class="bcd${S.levelLeft <= 10000 ? ' hot' : ''}" id="bcd">${S.levelLeft > 0 ? 'Blinds up in ' + clockTxt() : 'Blinds up next hand'}</span>` : '') : '';
-  return `<div class="hinfo"><span class="hb hand${newHand ? ' pop' : ''}"><small>Hand</small><b>${handNumH()}</b></span>` +
+  return `<div class="hinfo">${S.storyLoc && S.mode === 'tournament' ? `<span class="hb bankh"><small>Bank</small><b>${money(story().bank)}</b></span>` : ''}<button class="hb hand hpk${newHand ? ' pop' : ''}" data-act="handpick" aria-haspopup="true" aria-label="Hand ${S.hand}. Replay an earlier hand"><small>Hand <i class="hcar" aria-hidden="true">▾</i></small><b>${handNumH()}</b></button>` +
     `<span class="hb blinds${blindsUp ? ' up' : ''}"><small>Blinds</small><b><i class="bd sb"></i>${fmt(S.sb)}<em>/</em><i class="bd bb"></i>${fmt(S.bb)}</b></span>${S.short ? '<span class="hb sdk"><small>Deck</small><b>6+</b></span>' : ''}${lv}</div>`;
 }
 
@@ -5981,26 +6626,31 @@ function headerH() {
 }
 
 function overH() {
-  if (!S.outcome) return '';
-  const won = S.outcome === 'won', t = S.mode === 'tournament';
-  const title = t ? (won ? 'You won the tournament!' : `You finished ${ordinal(S.place)} of ${S.players.length}`) : (won ? 'You took every chip!' : 'You’re out of chips');
+  if (!S.outcome || !S.outcomeSeen) return '';   // the last hand stays up (replay, odds, grade) until you ask for the results
+  const won = S.outcome === 'won', t = S.mode === 'tournament', SR = S.storyRes;
+  const title = SR ? (won ? `You won the ${SR.L.name}!` : `Out at the ${SR.L.name}`) : t ? (won ? 'You won the tournament!' : `You finished ${ordinal(S.place)} of ${S.players.length}`) : (won ? 'You took every chip!' : 'You’re out of chips');
+  // the trail: what it did to your bankroll, and the way back to the map
+  const sline = SR ? (won ? `<div class="sres won"><span class="spz">+${money(SR.L.prize)}</span><small>prize money · bankroll now <b>${money(SR.bank)}</b></small>${SR.unlocked ? `<p class="sunl">${PADLOCK}<span>New table unlocked: <b>${SR.L.name}</b>. Find it in Settings › Themed tables.</span></p>` : ''}</div>`
+    : `<div class="sres"><span class="slost">−${money(SR.L.buy)}</span><small>You finished ${ordinal(S.place)} of ${S.players.length} and lost your buy-in · bankroll <b>${money(SR.bank)}</b></small>${SR.over ? '<p class="sover">That was your last buy-in. The trail is over.</p>' : ''}</div>`) : '';
+  const again = SR ? (SR.over ? '<button class="btn go" data-act="storymap">See how the trail went</button>' : '<button class="btn go" data-act="storymap">Back to the trail</button>') : '<button class="btn go" data-act="play">Play again</button>';
   if (won) {   // a proper finish: a trophy, confetti and how your game went
     const cols = ['#f2c14e', '#e5484d', '#3e8bff', '#2bc26b', '#b36bff'];
     const conf = reduceMotion() ? '' : Array.from({length: 70}, (_, k) => `<span class="conf${k % 3 === 0 ? ' st' : ''}" style="${k % 3 === 0 ? `color:${['#f2f2f2', '#e5484d', '#e5484d', '#f2f2f2'][k / 3 % 4]};` : ''}left:${(k * 37 % 100)}%;background:${cols[k % cols.length]};--dx:${(k * 53 % 120) - 60}px;--r:${(k * 97 % 720) - 360}deg;animation-delay:${(k * 0.045 % 1.6).toFixed(2)}s;animation-duration:${(2.4 + (k % 7) * 0.25).toFixed(2)}s">${k % 3 === 0 ? '♠♥♦♣'[k / 3 % 4] + '\uFE0E' : ''}</span>`).join('');
     const trophy = '<svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v10c0 10-6 17-14 17s-14-7-14-17V8z" fill="url(#tg)"/><path d="M18 12H8c0 9 5 14 11 15M46 12h10c0 9-5 14-11 15" fill="none" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/><rect x="28" y="35" width="8" height="10" fill="#d9a52c"/><rect x="20" y="45" width="24" height="6" rx="2" fill="#f2c14e"/><rect x="16" y="51" width="32" height="6" rx="2" fill="#b8892a"/><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8892a"/></linearGradient></defs></svg>';
     const best = S.bestCat ? describe(S.bestCat) : '—';
     return `<div class="over won"><div class="confetti">${conf}</div><div class="box"><div class="trophywrap">${trophy}<i class="rays"></i></div><h2>${title}</h2>${podiumH()}` +
-      `<div class="gstats"><div><b>${S.hand}</b><small>Hands played</small></div><div><b>${money(S.bigPot || 0)}</b><small>Biggest pot</small></div><div><b>${esc(best)}</b><small>Best hand</small></div></div>` + sessionGraphH(S.hist) +
-      `<button class="btn go" data-act="play">Play again</button><button class="btn ghost" data-act="menu">Main menu</button></div></div>`;
+      sline + `<div class="gstats"><div><b>${S.hand}</b><small>Hands played</small></div><div><b>${money(S.bigPot || 0)}</b><small>Biggest pot</small></div><div><b>${esc(best)}</b><small>Best hand</small></div></div>` + sessionGraphH(S.hist) +
+      `${again}<button class="btn ghost" data-act="menu">Main menu</button></div></div>`;
   }
-  return `<div class="over"><div class="box">${t && podiumH() ? podiumH() : `<div class="suit">${won ? '♠︎' : '♣︎'}</div>`}<h2>${title}</h2>` +
+  return `<div class="over"><div class="box">${t && podiumH() ? podiumH() : `<div class="suit">${won ? '♠︎' : '♣︎'}</div>`}<h2>${title}</h2>` + sline +
     (S.result ? `<p>${esc(S.result.headline).replace(/\n/g, '<br>')}</p>` : '') +
-    `<p>Hands played: ${S.hand}</p>${sessionGraphH(S.hist)}<button class="btn go" data-act="play">Play again</button><button class="btn ghost" data-act="menu">Main menu</button></div></div>`;
+    `<p>Hands played: ${S.hand}</p>${sessionGraphH(S.hist)}${again}<button class="btn ghost" data-act="menu">Main menu</button></div></div>`;
 }
 
 function renderMenu() {
   g.dataset.mode = 'screen';
-  const canContinue = S.players.length > 0 && !S.outcome;
+  const sv0 = story(), trail = lastPlayed() === 'trail' && !sv0.over && sv0.bank >= trailMin();   // last thing you played was the trail: carry on from the buy-in map
+  const canContinue = !trail && S.players.length > 0 && !S.outcome && !S.storyLoc;
   const cw = Math.round(clamp(Math.min(330, innerHeight * (innerWidth > innerHeight && innerHeight < 560 ? 0.74 : 0.42)) * 0.2, 40, 66));
   const anim = S.duoAnim || '';
   S.duoAnim = '';
@@ -6009,32 +6659,35 @@ function renderMenu() {
   S.duoCd = 0;
   g.innerHTML = `<div class="screen menu${enter ? ' enter' : ''}" style="--ed:${(cd + 0.6).toFixed(2)}s"><div class="duo-wrap${anim ? ' opening' : ''}" aria-hidden="true"><div class="duo${anim ? ' ' + anim : ''}" style="--cd:${cd}s">` +
     `<div class="duo-back"><div class="duo-screen in"></div></div>` +
-    `<div class="duo-cover"><div class="duo-face duo-front"><div class="duo-screen"><div class="fan">${cardH({r: 14, s: 3}, true, cw, false)}${cardH({r: 13, s: 2}, true, cw, false)}</div></div></div>` +
+    `<div class="duo-cover"><div class="duo-face duo-front"><div class="duo-screen"><button class="duoisl" data-act="secret" tabindex="-1" aria-label="Camera"></button><div class="fan">${cardH({r: 14, s: 3}, true, cw, false)}${cardH({r: 13, s: 2}, true, cw, false)}</div></div></div>` +
     `<div class="duo-face duo-inner"><div class="duo-screen in"></div></div></div></div></div>` +
     `<div class="mtext"><h1>Hold'em Duo</h1><p class="tag">No-limit Texas Hold'em against the computer</p><div class="mbtns">` +
-    (canContinue ? `<button class="btn call" data-act="continue">Continue game</button>` : '') +
+    (trail ? `<button class="btn call ctrail" data-act="storycont">Continue trail <small>${money(sv0.bank)}</small></button>` : canContinue ? `<button class="btn call" data-act="continue">Continue game</button>` : '') +
     `<button class="btn go play" data-act="play">Play</button><button class="btn ghost" data-act="stats">Stats &amp; achievements</button><button class="btn ghost" data-act="settings">Settings</button></div></div></div><button class="sig" data-act="firstbuild" aria-label="Clauded with Hryso. Open the first build">Clauded with Hryso</button>`;
   menuDealer(cw);
 }
 
 function renderSetup() {
   g.dataset.mode = 'phone';
-  const u = S.setup, opp = u.count - 1;
+  const u = S.setup, T = u.gm === 'tournament', opp = T ? 4 : u.count - 1;
   if (u.gm === 'trainer' || u.gm === 'pass') { renderSetup2(); return; }
+  const fixed = (label, val, note) => `<div class="fld fixd"><span>${label}</span><div class="fixv"><b>${val}</b><i aria-hidden="true">${PADLOCK}</i></div>${note ? `<small>${note}</small>` : ''}</div>`;
   const boxes = Array.from({length: opp}, (_, i) =>
     `<label class="ai"><span>Opponent ${i + 1}</span><input type="text" data-ai="${i}" maxlength="14" value="${esc(u.names[i] || '')}" placeholder="Random name" autocomplete="off" autocapitalize="words"></label>`).join('');
   g.innerHTML = `<div class="phoneframe"><div class="pf-screen"><div class="screen setup"><div class="top"><button class="back" data-act="back">‹ Menu</button><h2>New game</h2></div>` +
     `<label class="fld"><span>Your name</span><input id="su-name" type="text" maxlength="14" value="${esc(u.name)}" placeholder="You" autocomplete="off" autocapitalize="words"></label>` +
+    (T ? fixed('Players at the table', '5 players', 'You and 4 computer opponents. Fixed on the Tournament Trail.') + fixed('Opponent names', 'Random') : (
     `<div class="fld"><span>Players at the table</span><div class="step"><button data-act="cnt" data-d="-1" aria-label="Fewer players"${u.count <= 2 ? ' disabled' : ''}>−</button><b>${u.count}</b><button data-act="cnt" data-d="1" aria-label="More players"${u.count >= 8 ? ' disabled' : ''}>+</button></div>` +
     `<small>You and ${opp} computer ${opp === 1 ? 'opponent' : 'opponents'}</small></div>` +
     `<div class="fld"><span>Opponent names</span><div class="seg two"><button data-act="nm" data-v="random" class="${u.mode === 'random' ? 'on' : ''}">Random</button><button data-act="nm" data-v="custom" class="${u.mode === 'custom' ? 'on' : ''}">Choose names</button></div></div>` +
-    (u.mode === 'custom' ? `<div class="ais">${boxes}<p class="note">Leave a box empty for a random name.</p></div>` : '') +
+    (u.mode === 'custom' ? `<div class="ais">${boxes}<p class="note">Leave a box empty for a random name.</p></div>` : '')
+    )) +
     `<div class="fld"><span>Game type</span>${gameTypesH(u)}` +
     (u.gm === 'tournament'
       ? `<div class="row2"><label for="su-lvl">Blinds go up every</label><select id="su-lvl">${opt([2, 3, 5, 10], u.lvl, v => `${v} minutes`)}</select></div><small>Blinds rise on a timer. The last player with chips wins, and you'll see where you placed.</small>`
-      : `<small>Play as long as you like.</small>`) + `</div>` +
-    deckFieldH(u) +
-    `<div class="fld"><span>Tutorial tips</span><div class="seg two"><button data-act="tut" data-v="0" class="${u.tut ? '' : 'on'}">Off</button><button data-act="tut" data-v="1" class="${u.tut ? 'on' : ''}">On</button></div><small>Explains each decision as you play: your odds, the price of calling, and what to do.</small></div>` +
+      : `<small>Play as long as you like.</small>`) + (T ? `<small class="stnote">Story mode: you start with ${money(TRAIL_START)} and buy into tables from the Dinner Table up to the Club. Win, and the prize money is yours.</small>` : '') + `</div>` +
+    (T ? fixed('Deck', 'Full deck') : deckFieldH(u) +
+    `<div class="fld"><span>Settings</span><button class="setgo" data-act="settings">${ICON.gear}<span><b>Open settings</b><small>Table, cards, sounds and helpers</small></span><i aria-hidden="true">›</i></button><small>Change anything you like before you start. Tutorial tips are under Helpers.</small></div>`) +
     `<button class="btn go start" data-act="start">Start game</button></div></div></div>`;
   if (S.frameFrom) { zoomFrame(S.frameFrom); S.frameFrom = null; }
 }
@@ -6123,14 +6776,121 @@ function startFromSetup() {
   st.opp = u.count - 1;
   st.nameMode = u.mode;
   st.aiNames = u.names.slice(0, 7).map(cleanName);
-  st.mode = u.gm; st.levelMins = u.lvl; st.tutorial = u.tut ? 1 : 0; st.shortDeck = u.short ? 1 : 0;
+  st.mode = u.gm; st.levelMins = u.lvl; st.shortDeck = u.short ? 1 : 0;   // (tutorial tips are set in Settings › Helpers)
   st.pp = u.pp; st.ppNames = u.ppNames.slice(0, 4).map(cleanName); st.ppAi = u.ppAi;
   if (u.gm === 'trainer') { st.name = cleanName(u.name) || st.name; store(KEY_SET, st); startTrainer(); return; }
   store(KEY_SET, st);
+  if (u.gm === 'tournament') { openStory(); return; }   // the story: pick a location on the trail
+  S.storyLoc = null; storyLeave();
   newGame();
 }
 
-function goMenu() { clearTimeout(S.timer); S.screen = 'menu'; render(); }
+function goMenu() { clearTimeout(S.timer); if (S.storyLoc && S.storyDone) { S.storyLoc = null; storyLeave(); } S.screen = 'menu'; render(); }
+// ---------- Tournament trail ----------
+function openStory() {
+  clearTimeout(S.timer);
+  if (S.storyLoc && !S.storyDone && !S.outcome) storyForfeit();   // a trail table left behind (closed the app mid-tournament): its buy-in is gone
+  S.storyLoc = null; storyLeave();
+  setLastPlayed('trail');
+  S.screen = 'story'; render();
+}
+// your own table look comes back once you leave a location's table
+function storyLeave() {
+  const sv = story();
+  if (!sv.prevLook) return;
+  const st = settings(); Object.assign(st, sv.prevLook); store(KEY_SET, st);
+  delete sv.prevLook; storySave(sv); applyTheme();
+}
+function storyFinish(won) {
+  const L = S.storyLoc, sv = story();
+  S.storyDone = true;
+  let unlocked = false;
+  if (won) { sv.bank += L.prize; sv.wins = (sv.wins || 0) + 1; if (!sv.run.includes(L.id)) sv.run.push(L.id); if (!sv.beaten.includes(L.id)) { sv.beaten.push(L.id); unlocked = true; } }
+  sv.peak = Math.max(sv.peak || 0, sv.bank);
+  if (sv.bank < trailMin()) sv.over = true;   // not enough for any buy-in: the trail is over
+  storySave(sv);
+  S.storyRes = {won, L, bank: sv.bank, unlocked, over: !!sv.over};
+}
+// Leaving a trail table before it's finished: the buy-in is lost.
+function storyForfeit() {
+  if (!S.storyLoc || S.storyDone) return;
+  clearTimeout(S.timer);
+  storyFinish(false);
+  S.outcome = 'lost'; S.outcomeSeen = true;
+  try { localStorage.removeItem(KEY_TABLE); } catch (e) {}
+}
+// The message arrives like a notification: a banner drops in at the top middle of the phone's screen, then slides away.
+function islandPill(from, text, on) {
+  const scr = from.closest('.duo-screen');
+  if (!scr) return;
+  scr.querySelector('.ntf')?.remove();
+  const el = document.createElement('div');
+  el.className = 'ntf' + (on ? ' on' : '');
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="nap" aria-hidden="true">♠</span><span class="ntx"><small>HOLD’EM DUO <i>now</i></small><b>${text}</b><em>${on ? 'Every table, the neon sign and the whisky are open.' : 'Only what you’ve won on the trail stays open.'}</em></span><span class="nlk" aria-hidden="true">${PADLOCK}</span>`;
+  scr.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function leaveWarn(then) {
+  document.querySelector('.lvwarn')?.remove();
+  const L = S.storyLoc, el = document.createElement('div');
+  el.className = 'lvwarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Leave the table?');
+  el.innerHTML = `<div class="lvbox"><span class="lvic" aria-hidden="true">⚠︎</span><h3>Leave the ${esc(L.name)}?</h3><p>If you leave this table now, you lose your <b>${money(L.buy)}</b> buy-in. The tournament can’t be continued.${story().bank < trailMin() ? ' It was your last buy-in, so <b>your trail ends here</b>.' : ''}</p>` +
+    `<div class="lvbtns"><button class="btn ghost" data-lv="stay">Stay at the table</button><button class="btn fold" data-lv="go">Leave and lose ${money(L.buy)}</button></div></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', e => {
+    const v = e.target.closest('[data-lv]'); if (!v && e.target !== el) return;
+    el.remove();
+    if (v && v.dataset.lv === 'go') { storyForfeit(); then(); }
+  });
+}
+function storyEnter(L, card) {
+  const sv = story();
+  if (sv.bank < L.buy) return;
+  sv.bank -= L.buy;
+  if (!sv.prevLook) { const st = settings(); sv.prevLook = {table: st.table, chipColor: st.chipColor, back: st.back, room: st.room || '', style: st.style}; }
+  storySave(sv);
+  sfx('chip', 4);
+  const bk = document.querySelector('.bankp b');
+  if (bk) bk.textContent = money(sv.bank);
+  if (card && card.animate && !reduceMotion()) card.animate([{transform: 'scale(1)'}, {transform: 'scale(1.04)', filter: 'brightness(1.3)'}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'});
+  setTimeout(() => {
+    const st = settings();
+    Object.assign(st, L.look, {style: 'vibrant', mode: 'tournament'}); store(KEY_SET, st); applyTheme();
+    S.storyLoc = L;
+    newGame();
+  }, reduceMotion() ? 0 : 650);
+}
+function renderStory() {
+  g.dataset.mode = 'phone';
+  const sv = story(), broke = sv.over || sv.bank < trailMin();
+  if (broke && !sv.over) { sv.over = true; storySave(sv); }
+  const cards = LOCS.map((L, k) => {
+    const pr = PRESETS.find(p => p.loc === L.id), t = THEMES[L.look.table], c = CHIPS[L.look.chipColor], bk = BACKS[L.look.back] || BACKS.blue, lk = PRESET_LOOK[L.name];
+    const can = !broke && sv.bank >= L.buy, won = sv.run.includes(L.id), chained = !can && !broke && sv.chained[L.id];
+    let fx = '';
+    if (chained && S.chainNew === L.id) fx = ' slam';
+    if (can && sv.chained[L.id]) { fx = ' unchain'; delete sv.chained[L.id]; storySave(sv); setTimeout(() => sfx('unlock'), 300); }
+    void pr;
+    return `<button class="loc${can ? ' open' : ' short'}${chained || fx === ' unchain' ? ' chained' : ''}${fx}${won ? ' won' : ''}" data-act="locgo" data-id="${L.id}" style="--k:${k};--s1:${lk.sky[0]};--s2:${lk.sky[1]};--pf:${t.felt};--ph:${t.hi};--pe:${t.edge};--b1:${bk[0]};--b2:${bk[1]};--chip:${c.c};--chip2:${c.e}" aria-label="${L.name}. Buy-in ${money(L.buy)}, prize ${money(L.prize)}.${can ? '' : ' Locked: you need ' + money(L.buy - sv.bank) + ' more.'}">` +
+      `<span class="lstep">${k + 1}</span>` +
+      `<span class="tsc" data-d="${lk.d}" aria-hidden="true"><i class="tdeco"></i><i class="tdeco b"></i><span class="ttbl"><i class="tcd"></i><i class="tcd"></i><i class="tch${L.look.chipColor === 'highroller' ? ' hr' : ''}"></i></span></span>` +
+      `<span class="lin"><b class="lnm">${L.name}${L.high ? '<i class="hst">HIGH STAKES</i>' : ''}</b><small class="ltg">${esc(L.tag)} · ${L.opp + 1} players · ${fmt(L.chips)} chips</small>` +
+      `<span class="lmon"><em class="lb">BUY-IN <b>${money(L.buy)}</b></em><em class="lp">PRIZE <b>${money(L.prize)}</b></em></span>` +
+      `${can ? `<span class="lgo">${won ? 'Play again' : 'Buy in'} ›</span>` : `<span class="lneed">Need ${money(L.buy - sv.bank)} more</span>`}</span>` +
+      (won ? '<i class="lwon">WON</i>' : '') +
+      `<span class="lchain" aria-hidden="true"><i class="chn a"></i><i class="chn b"></i><span class="plk">${PADLOCK}</span></span></button>`;
+  }).join('');
+  S.chainNew = null;
+  g.innerHTML = `<div class="phoneframe"><div class="pf-screen"><div class="screen story">` +
+    `<div class="stbar"><div class="bankp" role="status" aria-label="Bankroll ${money(sv.bank)}"><small>BANKROLL</small><b>${money(sv.bank)}</b></div><button class="back" data-act="menu">Menu ›</button></div>` +
+    `<h2 class="sth">The Tournament Trail</h2><p class="sts">Buy in, beat the table and take the prize. Every location you win joins your themed tables in Settings.</p>` +
+    `<div class="locs${broke ? ' over' : ''}">${cards}</div>` +
+    (broke ? `<div class="trover" role="status"><b>The trail is over</b><span>${money(sv.bank)} isn’t enough for any buy-in.</span>` +
+      `<div class="trst"><div><b>${sv.run.length}</b><small>Locations won</small></div><div><b>${money(Math.max(sv.peak || 0, TRAIL_START))}</b><small>Best bankroll</small></div></div>` +
+      `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small><button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button></div>` : '') +
+    `</div></div></div>`;
+}
 
 function resume() {
   S.screen = 'game';
@@ -6145,24 +6905,28 @@ function resume() {
   if (!S.over) { if (S.cur == null) S.timer = setTimeout(endRound, delay()); else proceed(); }
 }
 
-function flyChips(id, amount, max) {
-  const from = g.querySelector(`.seat[data-seat="${id}"] .plate`), to = g.querySelector('.pot'), layer = document.getElementById('fly');
-  if (!from || !to || !layer || !document.body.animate || reduceMotion()) return;
-  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+function flyChips(id, amount, max, toEl, onDone) {
+  const drop = takeDrop(id);
+  const from = g.querySelector(`.seat[data-seat="${id}"] .plate`), to = toEl || g.querySelector('.pot'), layer = document.getElementById('fly');
+  if ((!from && !drop) || !to || !layer || !document.body.animate || reduceMotion()) { if (onDone) onDone(); return; }
+  const fr = from && from.getBoundingClientRect();
+  const a = drop ? {left: drop.x, top: drop.y, width: 0, height: 0} : fr, b = to.getBoundingClientRect();
   const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  betChipList(amount, max).forEach((ch, k) => {
+  const list = betChipList(amount, max), s0 = drop ? 1.3 : 1, lift = drop ? Math.min(34, Math.hypot(dx, dy) * 0.25) : 34;
+  list.forEach((ch, k) => {
     const c = document.createElement('span');
     c.className = ch ? 'chip den fly' : 'chip fly';
     if (ch) { c.style.setProperty('--chip', ch[0]); c.style.setProperty('--chip2', ch[1]); }
     c.style.left = (a.left + a.width / 2 - 9) + 'px';
     c.style.top = (a.top + a.height / 2 - 9) + 'px';
     layer.appendChild(c);
+    const end = toEl ? 1 : 0.15, s1 = toEl ? 1 : 0.75;
     const anim = c.animate([
-      {transform: 'translate(0,0) scale(1)', opacity: 1},
-      {transform: `translate(${dx * 0.5}px,${dy * 0.5 - 34}px) scale(1.2)`, opacity: 1, offset: 0.5},
-      {transform: `translate(${dx}px,${dy}px) scale(.75)`, opacity: 0.15}
-    ], {duration: 540, delay: k * 70, easing: 'cubic-bezier(.5,0,.5,1)', fill: 'both'});
-    anim.onfinish = () => { c.remove(); if (k === 0 && pot() > amount) potSpark(); };
+      {transform: `translate(0,0) scale(${s0})`, opacity: 1},
+      {transform: `translate(${dx * 0.5}px,${dy * 0.5 - lift}px) scale(1.2)`, opacity: 1, offset: 0.5},
+      {transform: `translate(${dx}px,${dy}px) scale(${s1})`, opacity: end}
+    ], {duration: drop ? 480 : 540, delay: k * (drop ? 45 : 70), easing: 'cubic-bezier(.5,0,.5,1)', fill: 'both'});
+    anim.onfinish = () => { c.remove(); if (toEl) { if (k === list.length - 1 && onDone) onDone(); } else if (k === 0 && pot() > amount) potSpark(); };
   });
 }
 
@@ -6417,9 +7181,18 @@ function flipPlay(cap) {
     for (const e of flipEls()) {
       const k = flipKey(e), o = cap.els.find(x => x.k === k);
       if (!o) continue;
-      const n = e.getBoundingClientRect(), dx = o.r.left - n.left, dy = o.r.top - n.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-      items.push({k, from: `translate(${dx}px,${dy}px)`});
+      // from centre to centre, and scaled from its old size: anything that changes size (the felt, the seats)
+      // shrinks or grows in place instead of sliding in from one side
+      const n = e.getBoundingClientRect();
+      if (!n.width || !n.height) continue;
+      const dx = o.r.left + o.r.width / 2 - (n.left + n.width / 2), dy = o.r.top + o.r.height / 2 - (n.top + n.height / 2);
+      const sx = o.r.width / n.width, sy = o.r.height / n.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) continue;
+      // (only something with a real translate or scale of its own glides the old way; a zero one, or one from a glide
+      // still running, doesn't count: the tilted 3D felt must never be moved inside its perspective)
+      const own = getComputedStyle(e), gliding = e.getAnimations().some(a => a.id === 'glide');
+      const real = v => v && v !== 'none' && !/^(0(px)?\s*)+$/.test(v.trim()) && v.trim() !== '1' && v.trim() !== '1 1';
+      items.push({k, dx, dy, sx, sy, raw: !gliding && (real(own.translate) || real(own.scale)), ox: o.r.left + o.r.width / 2, oy: o.r.top + o.r.height / 2});
     }
     if (items.length) S.flip = {at: now, items}; else if (!changed) S.flip = null;
   }
@@ -6431,15 +7204,23 @@ function flipPlay(cap) {
   for (const it of F.items) {
     const e = els.find(x => flipKey(x) === it.k);
     if (!e) continue;
-    // composite: the element keeps any transform of its own (seats are centred with translate(-50%,-50%))
-    const a = e.animate([{transform: it.from}, {transform: 'none'}], {duration: DUR, easing: 'cubic-bezier(.3,.85,.3,1)', composite: 'add'});
+    // the glide uses the separate translate and scale properties, applied outside the element's own transform
+    // (seats are centred with translate(-50%,-50%), the 3D felt is tilted); anything already using those moves the old way
+    if (!it.raw && !it.fixed && it.ox != null) {   // scaling a tilted element shifts it a little: start it exactly where it was
+      it.fixed = true;
+      const t0 = e.animate([{translate: `${it.dx}px ${it.dy}px`, scale: `${it.sx} ${it.sy}`}, {translate: `${it.dx}px ${it.dy}px`, scale: `${it.sx} ${it.sy}`}], {duration: 1});
+      const r0 = e.getBoundingClientRect(); t0.cancel();
+      it.dx += it.ox - (r0.left + r0.width / 2); it.dy += it.oy - (r0.top + r0.height / 2);
+    }
+    const a = it.raw ? e.animate([{transform: `translate(${it.dx}px,${it.dy}px)`}, {transform: 'none'}], {duration: DUR, easing: 'cubic-bezier(.33,0,.2,1)', composite: 'add'})
+      : e.animate([{translate: `${it.dx}px ${it.dy}px`, scale: `${it.sx} ${it.sy}`}, {translate: '0 0', scale: '1 1'}], {duration: DUR, easing: 'cubic-bezier(.33,0,.2,1)', id: 'glide'});
     a.currentTime = el;
   }
 }
 // Leaving the table: clear away anything still running on top of the screen,
 // like the news banner, camera flashes and the room's fireworks, lanterns, rain or burn card.
 function clearTableExtras() {
-  document.querySelectorAll('.puke, #news, .camflash, .bolt, .rain, .vfw, .skylant, .bubbles, .cork, .pour, .pdrop, .psplash, .drink, .burnfly, .bember, .bflame, .bash, #qts').forEach(e => e.remove());
+  document.querySelectorAll('.puke, .spillfx, #news, .camflash, .bolt, .rain, .vfw, .skylant, .sleigh, .batf, .hpick, .bubbles, .cork, .pour, .pdrop, .psplash, .drink, .burnfly, .bember, .bflame, .bash, #qts').forEach(e => e.remove());
   soberUp(true); clearTimeout(S.drunkT); S.whiskyNew = false; S.whiskyGone = false; S.waiterOn = false; S.iceOut = false; document.querySelectorAll('.icecube, .waiterglass, .wbottle, .pour, .pdrop').forEach(e => e.remove()); document.querySelectorAll('.waiter').forEach(e => e.remove());
   clearTimeout(S.newsT); S.newsT = 0;
 }
@@ -6497,7 +7278,7 @@ function renderTable() {
     lifeTail();
     if (S.board.length >= 3) setCheck();
     // lights out: you're knocked out, so the table fades down around your seat before the game-over screen
-    const out = !S.replaying && (S.outcome === 'lost' || (S.rebuyAsk && S.rebuyAsk.includes(S.vw)));
+    const out = !S.replaying && ((S.outcome === 'lost' && S.outcomeSeen) || (S.rebuyAsk && S.rebuyAsk.includes(S.vw)));   // (not while you're still looking over the last hand)
     if (out && !S.loAt) { S.loAt = performance.now(); sfx('thud'); }
     if (!out) S.loAt = 0;
     g.classList.toggle('lightsout', !!out);
@@ -6621,8 +7402,9 @@ function crownHop(orect) {
 // Draws: one card away from a flush or a straight (using at least one of your cards) on the flop or turn.
 function heroDraw() {
   const me = S.players[S.vw];
-  if (!me || !me.inHand || me.folded || me.hole.length < 2 || S.board.length < 3 || S.board.length > 4) return '';
-  const all = me.hole.concat(S.board);
+  const bd = seenBoard();
+  if (!me || !me.inHand || me.folded || me.hole.length < 2 || bd.length < 3 || bd.length > 4) return '';
+  const all = me.hole.concat(bd);
   if (evaluate(all)[0] >= 4) return '';
   const fd = [0, 1, 2, 3].some(st => all.filter(c => c.s === st).length === 4 && me.hole.some(c => c.s === st));
   const has = new Set(all.map(c => c.r)), mine = new Set(me.hole.map(c => c.r));
@@ -6639,13 +7421,13 @@ function heroDraw() {
 function drawTrack() {
   const me = S.players[S.vw];
   if (S.screen !== 'game' || S.replaying || !me) return;
-  const key = S.hand + ':' + S.board.length;
+  const bd = seenBoard(), key = S.hand + ':' + bd.length;
   if (S.drawKey === key) return;
   const sameHand = S.drawKey && S.drawKey.split(':')[0] === String(S.hand);
   const prev = sameHand ? S.drawKind : '';
   S.drawKey = key;
-  if (prev && me.inHand && !me.folded && me.hole.length === 2 && S.board.length >= 4 && !hidingMine()) {
-    const cat = evaluate(me.hole.concat(S.board))[0];
+  if (prev && me.inHand && !me.folded && me.hole.length === 2 && bd.length >= 4 && !hidingMine()) {
+    const cat = evaluate(me.hole.concat(bd))[0];
     if ((prev !== 'STRAIGHT DRAW' && cat >= 5) || (prev !== 'FLUSH DRAW' && cat >= 4)) { S.drawHit = {hand: S.hand, at: performance.now()}; sfx('shine'); }
   }
   S.drawKind = hidingMine() ? '' : heroDraw();
@@ -7160,6 +7942,7 @@ function cashOut(done) {
 // 17 the whisky glass on the rail. Built on its own so the whisky's animations can redraw just the glass
 // (glassRefresh) and never the whole table, which would restart the other animations around the board.
 function glassEl(now) {
+  if (barOff()) return null;   // no whisky in tournaments
   if (!(((+settings().whisky && !S.whiskyNew) || S.whiskyGone) && !S.waiterOn)) return null;   // switched off: it stays until the waiter takes it
   const gl = document.createElement('button');   // tap it to take a sip
   const sl = S.slamAt ? now - S.slamAt : 1e9;
@@ -7169,6 +7952,8 @@ function glassEl(now) {
   if (fe < 1300 && ge >= 900) { gl.classList.add('filling'); gl.style.setProperty('--fd', -Math.round(fe) + 'ms'); }   // (a positive delay holds it empty until the pour reaches it)
   else if (de < 950 && ge >= 900) { gl.classList.add('draining'); gl.style.setProperty('--fd', -Math.round(de) + 'ms'); gl.style.setProperty('--lv0', (S.drainFrom ?? .25).toFixed(2)); gl.style.setProperty('--lv1', (S.sipLv ?? 0).toFixed(2)); }
   if (ge < 900) gl.style.setProperty('--gd', -Math.round(ge) + 'ms');
+  const sp = S.spill ? now - S.spill.at : 1e9;   // 30 knocked over by tilting the phone
+  if (sp < 1750) { gl.classList.add('spilling'); gl.style.setProperty('--spd', -Math.round(sp) + 'ms'); gl.style.setProperty('--sdir', S.spill.dir); gl.style.transformOrigin = S.spill.dir > 0 ? '100% 100%' : '0 100%'; }
   gl.setAttribute('aria-label', (S.sipLv ?? 1) > 0.05 ? 'Your whisky: take a sip' : 'Your whisky glass is empty: top it up');
   gl.style.setProperty('--lv', (S.sipLv ?? 1).toFixed(2));
   if (S.iceAt == null) S.iceAt = now;   // the ice starts melting when the glass first appears
@@ -7218,7 +8003,7 @@ function lifeTail() {
     const ne = document.createElement('button'); ne.className = 'neon';   // tap the sign to order a whisky, or send it back
     ne.dataset.act = 'neonwhisky';
     ne.setAttribute('aria-label', +settings().whisky ? 'Neon sign: send your whisky back' : 'Neon sign: order a whisky');
-    if (!+settings().neon) ne.hidden = true;
+    if (!+settings().neon || barOff()) ne.hidden = true;   // (no neon sign in tournaments)
     ne.innerHTML = "<i class='moth'></i><i class='nwire a'></i><i class='nwire b'></i><span class='nboard'><span class='ntube'>HOLD<i>'</i>E<b>M</b></span><span class='nsub'>♠ POKER ♠</span></span>";
     ne.style.setProperty('--nf', Math.round(clamp(innerWidth / 36, 11, 16)) + 'px');   // small, so it stays in the background
     ne.style.setProperty('--nd', -Math.round(now % 9000) + 'ms');
@@ -7510,6 +8295,7 @@ function renderNow() {
   if (S.screen === 'game') recFrame();
   if (S.screen === 'menu') { renderMenu(); return; }
   if (S.screen === 'setup') { renderSetup(); return; }
+  if (S.screen === 'story') { renderStory(); return; }
   if (S.screen === 'game') SHORT = !!S.short;
   if (S.screen === 'trainer') { renderTrainer(); return; }
   if (S.curtain != null && !S.replaying) { g.dataset.mode = 'phone'; g.innerHTML = curtainH(); return; }
@@ -7573,10 +8359,16 @@ function renderNow() {
   const tw = document.getElementById('tw');
   if (tw) renderOval(tw, mode === 'split');
   if (mode === 'compact' || mode === 'quick') fitMid();
-  if (before) layoutGlide(before);
+  if (before) layoutGlide(before); else glideOn();
+  keepEndFx();
   // Vibrant: chips already flew into the pot when they were bet, so don't fly them in again at the end of the round.
   if (S.anim && S.anim.collect && !vibrant()) S.anim.collect.forEach(([id, amt]) => flyChips(id, amt, 3));
   if (S.anim && S.anim.bet && vibrant()) flyChips(S.anim.act, S.anim.amt || S.bb, S.anim.allin ? 6 : S.anim.heavy ? 3 + S.anim.heavy * 2 : 3);
+  else if (S.dropAt && !vibrant()) {   // Sleek: your bet sits in front of your seat, so it slides there from where you let go
+    const st = g.querySelector(`.seat[data-seat="${S.vw}"] .cstk`);
+    if (st) { st.style.visibility = 'hidden'; flyChips(S.vw, S.players[S.vw].rb, 4, st, () => { st.style.visibility = ''; }); }
+  }
+  S.dropAt = null;
   if (S.anim && S.anim.heavy) heavyLand(S.anim.heavy);
   if (S.anim && (S.anim.hole || S.anim.from != null)) dealFlights(S.anim);
   if (S.anim && S.anim.blinds) blindFlights(S.anim.blinds);
@@ -7650,6 +8442,8 @@ function layoutSnap() {
 }
 // Everything glides from where it was to where it now sits (the felt also shrinks or grows), instead of snapping.
 function layoutGlide(before) {
+  const moves = new Map();
+  if (S.glide) glideOn();   // (still gliding from a moment ago: measure from where things are now)
   const ph = g.querySelector('.pkhand');   // the swipe-up tip turns into your hand's name: cross-fade it
   if (ph && !before.has('pkhand')) ph.animate([{opacity: 0, scale: '.92'}, {opacity: 1, scale: '1'}], {duration: 320, easing: 'ease-out'});
   for (const [k, el] of layoutParts()) {
@@ -7662,8 +8456,23 @@ function layoutGlide(before) {
     const dx = o.left + o.width / 2 - (r.left + r.width / 2), dy = o.top + o.height / 2 - (r.top + r.height / 2);
     const sx = k === 'felt' || k === 'mid' ? o.width / r.width : 1, sy = k === 'felt' || k === 'mid' ? o.height / r.height : 1;
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) continue;
-    el.animate([{translate: `${dx}px ${dy}px`, scale: `${sx} ${sy}`}, {translate: '0 0', scale: '1 1'}],
-      {duration: 380, easing: 'cubic-bezier(.25,.9,.3,1)'});
+    moves.set(k, [dx, dy, sx, sy]);
+  }
+  S.glide = moves.size ? {at: performance.now(), moves} : null;
+  glideOn();
+}
+const GLIDE_MS = 560, GLIDE_EASE = 'cubic-bezier(.33,0,.2,1)';
+// (re)start each part's glide at the point it has reached, so a redraw part-way through doesn't snap it to the end
+function glideOn() {
+  const gl = S.glide;
+  if (!gl) return;
+  const t = performance.now() - gl.at;
+  if (t >= GLIDE_MS) { S.glide = null; return; }
+  for (const [k, el] of layoutParts()) {
+    const m = gl.moves.get(k); if (!m) continue;
+    const [dx, dy, sx, sy] = m;
+    const a = el.animate([{translate: `${dx}px ${dy}px`, scale: `${sx} ${sy}`}, {translate: '0 0', scale: '1 1'}], {duration: GLIDE_MS, easing: GLIDE_EASE, id: 'glide'});
+    a.currentTime = t;
   }
 }
 
@@ -7725,7 +8534,10 @@ function renderOval(el, skipHuman) {
     S.players.forEach((p, i) => {
       if (skipHuman && p.id === S.vw) return;
       const a = seatAngle(p, (i - S.vw + n) % n, n), sn = Math.sin(a), cs = Math.cos(a), ry = sn > 0.01 ? ryB : ryT;
-      s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="left:${w / 2 + rx * cs}px;top:${h / 2 + ry * sn}px;width:${p.human ? hw * 2.7 : sw}px">${seatH(p, p.human ? hw : cw)}</div>`;
+      const fx = w / 2 + rx * cs, fy = h / 2 + ry * sn;
+      const frx = Math.max(10, w / 2 - sw * .45 - cw * .55), fry = Math.max(10, h / 2 - sh * .45 - cw * .55);
+      const ft = feltSpot(w / 2 - fx, h / 2 - fy, p.human ? hw * 2.7 : sw, p.human ? hsh : sh, cw, 1, (tx, ty) => ((fx + tx - w / 2) / frx) ** 2 + ((fy + ty - h / 2) / fry) ** 2 <= 1);
+      s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="${ft}left:${fx}px;top:${fy}px;width:${p.human ? hw * 2.7 : sw}px">${seatH(p, p.human ? hw : cw)}</div>`;
     });
     el.innerHTML = s + tableStageH(skipHuman) + tableDeckH(skipHuman);
     slideSeats(el);
@@ -7766,18 +8578,46 @@ function renderOval(el, skipHuman) {
       x = clamp(pt.x, pw * sc / 2, w - pw * sc / 2);
       y = clamp(pt.y - sh * sc * 0.28, sh * sc / 2, h - hsh - sh * sc * 0.4);
     }
-    s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="left:${x}px;top:${y}px;width:${pw}px;transform:translate(-50%,-50%) scale(${sc.toFixed(3)})">${fp && !p.human && sn < -0.25 ? fpBodyH(p) : ''}${seatH(p, p.human ? hw : cw)}</div>`;
+    const ft = feltSpot(cx - x, cy - y, pw, p.human ? hsh : sh, cw, sc, (tx, ty) => {
+      const X = x + tx, Y = y + ty, top = proj(0, -fh / 2).y, bot = proj(0, fh / 2).y, ry = (Y < cy ? cy - top : bot - cy) * .86;
+      const yy = (Y - cy) / ry, kx = proj(0, clamp(yy, -1, 1) * fh / 2).k, rxx = fw / 2 * kx * .86;
+      return ((X - cx) / rxx) ** 2 + yy * yy <= 1;
+    });
+    s += `<div data-p="${p.id}" class="pos${!p.human && cs < -0.05 ? ' outL' : !p.human && cs > 0.05 ? ' outR' : ''}${!p.human && Math.abs(cs) <= 0.05 && sn < 0 ? ' topc' : ''}" style="${ft}left:${x}px;top:${y}px;width:${pw}px;transform:translate(-50%,-50%) scale(${sc.toFixed(3)})">${fp && !p.human && sn < -0.25 ? fpBodyH(p) : ''}${seatH(p, p.human ? hw : cw)}</div>`;
   });
   el.innerHTML = s + tableStageH(skipHuman) + tableDeckH(skipHuman);
   slideSeats(el);
 }
 
+// Where a seat's dealer button and blinds go: just past the edge of the seat, on the felt, towards the middle of the table
+// (and a little to one side, clear of their bet). (vx, vy) points from the seat to the middle; sizes are before the seat's scale.
+function feltSpot(vx, vy, pw, ph, cw, sc, inF) {
+  const L = Math.hypot(vx, vy);
+  if (L < 1) return '';
+  const out = (tx, ty) => {   // still off the felt (someone sitting behind the rail)? slide it in towards the middle until it's on
+    if (inF) for (let k = 0; k < 80 && !inF(tx, ty); k++) { tx += vx / L * 5; ty += vy / L * 5; }
+    return `--tx:${(tx / (sc || 1)).toFixed(1)}px;--ty:${(ty / (sc || 1)).toFixed(1)}px;`;
+  };
+  const ux = vx / L, uy = vy / L, a = pw * 0.36 + cw * 0.5, b = ph * 0.5 + cw * 0.42;
+  if (Math.abs(ux) > 0.62 && uy > -0.5) {   // a player at the side: the chips go on the felt beside their cards, clear of their bet below
+    return out(Math.sign(ux) * (cw * 1.35), -ph * 0.2 + uy * cw * 0.3);
+  }
+  const r = 1 / Math.sqrt((ux / a) ** 2 + (uy / b) ** 2);
+  const side = cw * 0.55 * (ux >= 0 ? 1 : -1);   // a nudge round the rail, so the chips and their bet don't sit on each other
+  return out(ux * r - uy * side, uy * r + ux * side * 0.4);
+}
 // Unfolded landscape: your seat is on the right half, so your staged bet sits at the bottom of the table,
 // where you'd be sitting, ready to push up into the pot.
 // Unfolded landscape: when you're the dealer, your deck sits at your place on the table.
 function tableDeckH(skipHuman) {
   if (!skipHuman || S.dealer !== S.vw || !S.players[S.vw] || S.players[S.vw].busted) return '';
-  return `<div class="sdeck tdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms;--w:${Math.round(g.querySelector('#tw') ? 40 : 40)}px" aria-hidden="true">${S.shuffling ? `<i class="rif a"></i><i class="rif b"></i><i class="cut" style="--cd:${Math.round(780 - (performance.now() - (S.shufAt || 0)))}ms"></i>` : ''}${burnH()}</div>`;
+  return `<div class="sdeck tdeck${S.shuffling ? ' shuffling' : ''}" style="--rd:${S.shuffling ? Math.round((S.shufAt || 0) - performance.now()) : 0}ms;--w:${Math.round(g.querySelector('#tw') ? 40 : 40)}px" aria-hidden="true">${S.shuffling ? shufPiecesH() : ''}${burnH()}</div>`;
+}
+// The deck while it's being shuffled: its two halves, and the cards that fall between them in the riffle.
+function shufPiecesH() {
+  let sl = '';
+  for (let k = 0; k < 8; k++) sl += `<i class="slv ${k % 2 ? 'r' : 'l'}" style="--k:${k}"></i>`;
+  return `<i class="rif a"></i><i class="rif b"></i>${sl}`;
 }
 // The burn pile: one card for each street, turned sideways under the deck.
 function burnH() {
@@ -7883,6 +8723,11 @@ function renderModal() {
   }
   modal.classList.remove('closing', 'flipc');
   keepScroll(modal, same, renderModalNow);
+  { // a sideways row opens with your current pick in view
+    const tabNow = S.modal === 'settings' ? (S.setTab || 'table') : '';
+    if (!same || tabNow !== S.carTab) modal.querySelectorAll('.car').forEach(c => { const on = c.querySelector('.on'); if (on) c.scrollLeft = Math.max(0, on.offsetLeft - c.offsetLeft - (c.clientWidth - on.offsetWidth) / 2); });
+    S.carTab = tabNow;
+  }
   { const sh = modal.querySelector('.sheet .sh'); if (sh) modal.style.setProperty('--shh', sh.offsetHeight + 'px'); }
   // opening: the dim fades in and the sheet rises into place
   if (S.modal && !was && !reduceMotion()) {
@@ -7907,23 +8752,23 @@ function renderModalNow() {
     const ic = n => `<svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${SICONS[n] || ''}</svg>`;
     const item = (icon, label, ctl, note = '', wide = false) =>
       `<div class="sitem"><div class="srow"><span class="sicw">${ic(icon)}</span><div class="stx"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</div>${wide ? '' : ctl}</div>${wide ? `<div class="sctl">${ctl}</div>` : ''}</div>`;
-    const card = (title, items) => `<div class="scap">${title}</div><div class="scard">${items.join('')}</div>`;
+    const card = (title, items) => `<div class="scap">${title}</div><div class="scard" data-c="${title}">${items.join('')}</div>`;
     const tg = (k, cur, label) => `<button class="tgl${+cur ? ' on' : ''}${S.tgJust === k ? ' just' : ''}" role="switch" aria-checked="${!!+cur}" aria-label="${label}" data-act="set" data-k="${k}" data-v="${+cur ? 0 : 1}"><i></i></button>`;
     const bdes = BACK_DESIGNS[st.backDesign] ? st.backDesign : 'stripes';
     const pick = (k, cur, items) => `<div class="opt2 sm" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([v, t]) => `<button data-act="setc" data-k="${k}" data-v="${v}" class="${cur === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const panes = {
       table: () => settingsPreviewH(st) +
-        card('Themed tables', [`<div class="ttiles">${PRESETS.map((pr, k) => themeTileH(pr, k, st)).join('')}</div><p class="note qtip">Tip: during a game, hold the settings cog to switch themed tables.</p>`]) +
+        card('Themed tables', [`<div class="ttiles car">${PRESETS.map((pr, k) => [pr, k]).sort((a, b) => tileRank(a[0]) - tileRank(b[0])).map(([pr, k], n) => themeTileH(pr, k, st).replace(`--k:${k};`, `--k:${n};`)).join('')}</div><p class="note qtip">Swipe sideways for more. During a game, hold the settings cog to switch themed tables.</p>`]) +
         card('Look', [
           item('view', 'Table view', pick('view', st.view === '3d' || st.view === 'fp' ? '3d' : 'flat', [['flat', 'Flat'], ['3d', '3D']])),
           item('style', 'Style', pick('style', st.style === 'sleek' ? 'sleek' : 'vibrant', [['sleek', 'Sleek'], ['vibrant', 'Vibrant']]), st.style === 'sleek' ? 'Flat, quiet and minimal.' : 'Casino lighting, glowing turns and big win celebrations.'),
-          item('palette', 'Table colour', `<div class="sw swr">${Object.entries(THEMES).map(([k, t]) => `<button data-act="setc" data-k="table" data-v="${k}" class="${st.table === k ? 'on' : ''}" aria-pressed="${st.table === k}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${t.name}</button>`).join('')}</div>`, '', true),
-          item('chip', 'Chip colour', `<div class="sw swr">${Object.entries(CHIPS).map(([k, c]) => `<button data-act="setc" data-k="chipColor" data-v="${k}" class="${st.chipColor === k ? 'on' : ''}" aria-pressed="${st.chipColor === k}"><span class="chip${k === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:26px"></span>${c.name}</button>`).join('')}</div>`, '', true),
+          item('palette', 'Table colour', `<div class="sw swr car">${Object.entries(THEMES).map(([k, t]) => `<button data-act="setc" data-k="table" data-v="${k}" class="${st.table === k ? 'on' : ''}" aria-pressed="${st.table === k}"><span class="mini" style="background:radial-gradient(closest-side,${t.hi},${t.felt} 55%,${t.edge})"></span>${t.name}</button>`).join('')}</div>`, '', true),
+          item('chip', 'Chip colour', `<div class="sw swr car">${Object.entries(CHIPS).map(([k, c]) => `<button data-act="setc" data-k="chipColor" data-v="${k}" class="${st.chipColor === k ? 'on' : ''}" aria-pressed="${st.chipColor === k}"><span class="chip${k === 'highroller' ? ' hr' : ''}" style="--chip:${c.c};--chip2:${c.e};font-size:26px"></span>${c.name}</button>`).join('')}</div>`, '', true),
           item('stack', 'Bet chips', pick('betChips', st.betChips === 'mine' ? 'mine' : 'value', [['value', 'Colour by value'], ['mine', 'My chip colour']]) +
-            (st.betChips === 'mine' ? '' : `<div class="legend">${DENOMS.slice().reverse().map(([v, c, e]) => `<span>${chipH([c, e])}${v >= 1000 ? v / 1000 + 'K' : v}</span>`).join('')}</div>`), '', true),
-          item('back', 'Card back colour', `<div class="sw swr">${Object.entries(BACKS).map(([k, b]) => `<button data-act="setc" data-k="back" data-v="${k}" class="${st.back === k ? 'on' : ''}" aria-pressed="${st.back === k}"><span class="backsw" style="background:${backURL(bdes, b[0], b[1]) ? backURL(bdes, b[0], b[1]) + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${b[0]} 0 4px,${b[1]} 4px 8px)`}"></span>${b[2]}</button>`).join('')}</div>`, '', true),
-          item('deck', 'Card front design', `<div class="sw swr fronts">${Object.entries(FRONT_DESIGNS).map(([k, n]) => `<button data-act="setc" data-k="frontDesign" data-v="${k}" class="${(st.frontDesign || 'classic') === k ? 'on' : ''}" aria-pressed="${(st.frontDesign || 'classic') === k}"><span class="fdsw" data-front="${k}">${frontSample(k)}</span>${n}</button>`).join('')}</div>`, '', true),
-          item('deck', 'Card back design', `<div class="sw swr">${Object.entries(BACK_DESIGNS).map(([k, n]) => { const bk = BACKS[st.back] || BACKS.blue, u = backURL(k, bk[0], bk[1]); return `<button data-act="setc" data-k="backDesign" data-v="${k}" class="${bdes === k ? 'on' : ''}" aria-pressed="${bdes === k}"><span class="bdsw" style="background:${u ? u + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${bk[0]} 0 4px,${bk[1]} 4px 8px)`}"></span>${n}</button>`; }).join('')}</div>`, '', true)]) +
+            (st.betChips === 'mine' ? '' : `<div class="legend">${DENOMS.slice().reverse().map(([v, c, e]) => `<span>${chipH([c, e])}${denomLbl(v)}</span>`).join('')}</div>`), '', true),
+          item('back', 'Card back colour', `<div class="sw swr car">${Object.entries(BACKS).map(([k, b]) => `<button data-act="setc" data-k="back" data-v="${k}" class="${st.back === k ? 'on' : ''}" aria-pressed="${st.back === k}"><span class="backsw" style="background:${backURL(bdes, b[0], b[1]) ? backURL(bdes, b[0], b[1]) + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${b[0]} 0 4px,${b[1]} 4px 8px)`}"></span>${b[2]}</button>`).join('')}</div>`, '', true),
+          item('deck', 'Card front design', `<div class="sw swr car fronts">${Object.entries(FRONT_DESIGNS).map(([k, n]) => `<button data-act="setc" data-k="frontDesign" data-v="${k}" class="${(st.frontDesign || 'classic') === k ? 'on' : ''}" aria-pressed="${(st.frontDesign || 'classic') === k}"><span class="fdsw" data-front="${k}">${frontSample(k)}</span>${n}</button>`).join('')}</div>`, '', true),
+          item('deck', 'Card back design', `<div class="sw swr car">${Object.entries(BACK_DESIGNS).map(([k, n]) => { const bk = BACKS[st.back] || BACKS.blue, u = backURL(k, bk[0], bk[1]); return `<button data-act="setc" data-k="backDesign" data-v="${k}" class="${bdes === k ? 'on' : ''}" aria-pressed="${bdes === k}"><span class="bdsw" style="background:${u ? u + ' center/100% 100% no-repeat' : `repeating-linear-gradient(45deg,${bk[0]} 0 4px,${bk[1]} 4px 8px)`}"></span>${n}</button>`; }).join('')}</div>`, '', true)]) +
         card('Cards', [
           item('deck', 'Deck', pick('deck', st.deck === 'big' ? 'big' : 'standard', [['standard', 'Standard'], ['big', 'Big print']]), 'Big print makes the numbers and suits much larger.'),
           item('suits', 'Four-colour deck', tg('fourColor', st.fourColor, 'Four-colour deck'), 'Clubs green, diamonds blue.'),
@@ -7931,8 +8776,13 @@ function renderModalNow() {
         card('Effects', [
           item('bar', 'Stack race bar', tg('raceBar', st.raceBar, 'Stack race bar'), 'Everyone’s share of the chips, along the top.'),
           item('haze', 'Lamp haze', tg('haze', st.haze, 'Lamp haze'), 'A faint haze in the light above the table.'),
+          item('spark', 'Card shimmer', tg('sheen', st.sheen, 'Card shimmer'), 'Tilt your phone and the light glints across your face-up cards.'),
+          ...(extrasUnlocked() ? [
           item('neon', 'Neon sign', tg('neon', st.neon, 'Neon sign'), 'The glowing HOLD’EM sign on the wall behind the table.'),
           item('glass', 'Whisky', tg('whisky', st.whisky, 'Whisky'), 'A glass on the rail by your seat. Tap it to take a sip; tap the empty glass to top it up.'),
+          item('glass', 'Spill on tilt', tg('spill', st.spill, 'Spill on tilt'), 'Tip your phone hard to the left or right and the whisky goes over. Needs motion access.')] : [
+          item('neon', 'Neon sign', `<span class="lkchip">${PADLOCK}Locked</span>`, 'Win every table on the Tournament Trail to unlock the HOLD’EM sign.'),
+          item('glass', 'Whisky', `<span class="lkchip">${PADLOCK}Locked</span>`, 'Win every table on the Tournament Trail to unlock a glass of whisky by your seat.')]),
           item('spark', 'Themed table animations', tg('roomFx', st.roomFx, 'Themed table animations'), roomOf(st) ? 'Snow, fireflies, lanterns and the like in the room around a themed table.' : 'Pick a themed table above to see these.')]),
       sound: () => card('Sound', [
           item('sound', 'Sound effects', tg('sound', st.sound, 'Sound effects')),
@@ -7967,6 +8817,7 @@ function renderModalNow() {
           item('percent', 'Odds helper', tg('odds', st.odds, 'Odds helper')),
           item('alert', 'Board warnings', tg('boardWarn', st.boardWarn, 'Board warnings'), 'Marks the board when a flush or straight is possible.'),
           item('target', 'Hand grade', tg('grade', st.grade, 'Hand grade'), 'After each hand, a quick grade on how well you played it.'),
+          item('target', 'Grade pop-up', tg('gradePop', st.gradePop, 'Grade pop-up'), 'Show the grade by itself after every hand. Off: tap Grade when you want it.'),
           item('bulb', 'Hand review', tg('review', st.review, 'Hand review'), 'Explains your key decision after a hand you lose.'),
           item('chart', 'Everyone’s chances at the end', tg('replay', st.replay, 'Everyone’s chances at the end of a hand')),
           item('cap', 'Tutorial tips', tg('tutorial', st.tutorial, 'Tutorial tips')),
@@ -7974,7 +8825,8 @@ function renderModalNow() {
     };
     const dir = S.tabDir || ''; S.tabDir = '';
     const head = `<div class="sh shset"><h2><span class="shsuit" aria-hidden="true"><b>♠</b><b class="r">♥</b><b>♣</b><b class="r">♦</b></span><span class="shtt">Settings</span></h2><button class="done" data-act="close">Done</button></div>`;
-    body = head + tabs + `<div class="spane ${dir}">${(panes[tab] || panes.table)()}</div>` +
+    const tlk = tab === 'table' && trailLocked();
+    body = head + tabs + `<div class="spane ${dir}${tlk ? ' trlock' : ''}">${tlk ? `<div class="trlockb">${PADLOCK}<span><b>Table settings are locked</b><small>You’re playing the ${esc(S.storyLoc.name)} on the Tournament Trail, so you play on its table. Card readability options below still work.</small></span></div>` : ''}${(panes[tab] || panes.table)()}</div>` +
         // save the whole current setup as your own default, and get back to it later
         (() => { const mine = loadMyDefaults(), same = mine && JSON.stringify(myDefaultsOf(settings())) === JSON.stringify(mine), just = S.defSavedAt && performance.now() - S.defSavedAt < 2500;
           return `<h3>&nbsp;</h3><button class="btn ghost setdef${just ? ' saved' : ''}" data-act="savedef">${just ? '✓ Saved as your default' : 'Set current settings as my default'}</button>` +
@@ -8059,13 +8911,43 @@ document.addEventListener('click', e => {
   unlockAudio();
   const act = b.dataset.act, me = S.players[S.vw];
   if (act === 'rpreview' && S.rp) { S.rp.rvOpen = !S.rp.rvOpen; render(); return; }
-  if (S.replaying && !['rpexit', 'rpspeed', 'rppause', 'settings', 'log', 'rank', 'close', 'stab', 'set', 'setc'].includes(act)) {
+  if (S.replaying && !['rpexit', 'rpspeed', 'rppause', 'rpback', 'rpfwd', 'handpick', 'hpkrow', 'settings', 'log', 'rank', 'close', 'stab', 'set', 'setc'].includes(act)) {
     if (act === 'menu') endReplay(); else return;
   }
   switch (act) {
     case 'rpstart': startReplay(); break;
     case 'rphist': { const h = S.history[+b.dataset.i]; if (h && canReplay(h)) { S.modal = null; renderModal(); startReplay(h); } else { S.histNote = 'Wait a moment for the cards to be dealt, then tap the hand again to watch its replay.'; renderModal(); } break; }
     case 'rpexit': endReplay(); break;
+    case 'seeresult': S.outcomeSeen = true; render(); break;
+    case 'secret': {   // tap the phone's island on the home screen: every table opens in Settings; tap again and the locks come back
+      const on = !allOpen();
+      ALL_OPEN = on;
+      sfx(on ? 'unlock' : 'lock');
+      if (navigator.vibrate) try { navigator.vibrate(on ? [15, 40, 15, 40, 60] : [40]); } catch (er) {}
+      islandPill(b, on ? 'All content unlocked' : 'All content locked', on);
+      break;
+    }
+    case 'storymap': openStory(); break;
+    case 'storyreset': { const sv = story(); sv.bank = TRAIL_START; sv.chained = {}; sv.run = []; sv.over = false; sv.peak = TRAIL_START; storySave(sv); sfx('chip', 3); if (S.screen === 'story') render(); else openStory(); break; }
+    case 'storycont': unfoldThen(openStory); break;
+    case 'locgo': {
+      const L = LOCS.find(l => l.id === b.dataset.id); if (!L) break;
+      const sv = story();
+      if (sv.bank >= L.buy) { storyEnter(L, b); break; }
+      // not enough for the buy-in: chains wrap round it and a padlock snaps shut, until you can afford it
+      sfx('lock');
+      if (navigator.vibrate) try { navigator.vibrate([25, 30, 60]); } catch (er) {}
+      if (!sv.chained[L.id]) { sv.chained[L.id] = 1; storySave(sv); S.chainNew = L.id; render(); }
+      else if (b.animate && !reduceMotion()) { b.animate([{translate: '0 0'}, {translate: '-7px 0'}, {translate: '7px 0'}, {translate: '-4px 0'}, {translate: '0 0'}], {duration: 380}); const pl = b.querySelector('.plk'); if (pl) pl.animate([{rotate: '0deg'}, {rotate: '-14deg'}, {rotate: '12deg'}, {rotate: '0deg'}], {duration: 420}); }
+      break;
+    }
+    case 'presetlocked': { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); sfx('lock'); break; }
+    case 'rpback': rpStep(-1); break;
+    case 'rpfwd': rpStep(1); break;
+    case 'handpick': handPick(); break;
+    case 'hpkrow': { document.querySelector('.hpick')?.remove(); const h = S.history[+b.dataset.i]; if (!h) break;
+      if (S.replaying) endReplay();
+      if (canReplay(h)) startReplay(h); else { const hb = g.querySelector('.hpk'); if (hb && hb.animate) hb.animate([{translate: '0 0'}, {translate: '-4px 0'}, {translate: '4px 0'}, {translate: '0 0'}], {duration: 260}); } break; }   // (not while the cards are being shuffled)
     case 'rpspeed': if (S.rp) { S.rp.speed = S.rp.speed > 1 ? 1 : 2; render(); } break;
     case 'rppause': if (S.rp) { S.rp.paused = !S.rp.paused; if (!S.rp.paused && S.rp.resume) { const f = S.rp.resume; S.rp.resume = null; f(); } render(); } break;
     case 'deal': startHand(); break;
@@ -8077,7 +8959,6 @@ document.addEventListener('click', e => {
       S.rabbit = add;
       const me = S.players[S.vw];
       S.rabbitTxt = me && me.hole.length === 2 && S.handStart && S.handStart[S.vw] > 0 ? `You'd have made ${describe(evaluate(me.hole.concat(b)))}` : '';
-      if (S.replay && +settings().replay) { if (oddsBtnMode()) S.oddsP = true; else S.replayOpen = true; }   // show the chances with the new columns
       sfx('flip'); setTimeout(() => sfx('flip'), 230); setTimeout(() => sfx('flip'), 460);
       render();
       break;
@@ -8088,9 +8969,9 @@ document.addEventListener('click', e => {
     case 'q': S.raiseTo = +b.dataset.v; render(); break;
     case 'confirm': perform(S.vw, {t: 'raise', to: S.raiseTo}); break;
     case 'pre': S.pre = S.pre === b.dataset.v ? null : b.dataset.v; S.preAmt = Math.max(0, Math.min(S.bet - me.rb, me.chips)); render(); break;
-    case 'sip': drinkFx(); break;
+    case 'sip': if (!TILT.on && TILT.ask && !TILT.denied && +settings().spill) tiltAsk(); drinkFx(); break;   // (a tap is the moment the phone lets us ask for motion access, for spilling)
     case 'neonwhisky': {   // the neon sign: order a whisky, or have the waiter take it away
-      if (S.screen !== 'game' || S.whiskyNew || S.whiskyGone || S.waiterOn || S.dropAt || document.querySelector('.drink, .pour, .wbottle')) break;
+      if (S.screen !== 'game' || barOff() || S.whiskyNew || S.whiskyGone || S.waiterOn || S.dropAt || document.querySelector('.drink, .pour, .wbottle')) break;
       b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
       sfx('snap');
       if (+settings().whisky) { setSetting('whisky', 0); S.whiskyGone = true; setTimeout(waiterFx, 150); }
@@ -8118,8 +8999,9 @@ document.addEventListener('click', e => {
       S.fast = true; clearTimeout(S.timer);
       if (!S.over) { if (S.cur == null) endRound(); else proceed(); }
       break;
-    case 'play': if (S.screen === 'menu') unfoldThen(openSetup); else { S.frameFrom = null; openSetup(); } break;
+    case 'play': if (S.storyLoc && S.screen === 'game') { openStory(); break; } if (S.screen === 'menu') unfoldThen(openSetup); else { S.frameFrom = null; openSetup(); } break;
     case 'menu': {
+      if (S.screen === 'game' && S.storyLoc && !S.storyDone && !S.outcome && !S.replaying) { S.modal = null; renderModal(); leaveWarn(() => { S.duoAnim = reduceMotion() ? '' : 'close'; goMenu(); }); break; }
       S.modal = null; renderModal();
       const go = () => { S.duoAnim = reduceMotion() ? '' : 'close'; goMenu(); };
       const live = S.screen === 'game' && !S.outcome && S.players[S.vw] && S.players[S.vw].chips > 0 && S.mode !== 'trainer' && S.mode !== 'pass';
@@ -8134,7 +9016,7 @@ document.addEventListener('click', e => {
     case 'cnt': S.setup.count = clamp(S.setup.count + Number(b.dataset.d), 2, 8); render(); break;
     case 'nm': S.setup.mode = b.dataset.v === 'custom' ? 'custom' : 'random'; render(); break;
     case 'start': if (TILT.ask && !TILT.granted && !TILT.denied && !localStorage.getItem('holdemduo.tiltasked')) { try { localStorage.setItem('holdemduo.tiltasked', '1'); } catch (er) {} tiltAsk(); } startFromSetup(); break;
-    case 'setc': { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; const go = () => { setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') render(); }; if (['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign'].includes(b.dataset.k)) fadeApply(go); else go(); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; break; }
+    case 'setc': if (trailLocked() && ['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign', 'view', 'betChips'].includes(b.dataset.k)) break; { const wipe = b.dataset.k === 'table' && b.dataset.v !== settings().table ? feltSnap() : null; const go = () => { setSetting(b.dataset.k, b.dataset.v); applyTheme(); renderModal(); if (S.screen === 'game') render(); }; if (['table', 'chipColor', 'back', 'style', 'backDesign', 'frontDesign'].includes(b.dataset.k)) fadeApply(go); else go(); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; break; }
     case 'log': case 'rank': case 'settings':
       if (act === 'settings' && S.screen === 'game' && !S.modal && !reduceMotion()) {
         S.modal = act; renderModal();
@@ -8152,7 +9034,13 @@ document.addEventListener('click', e => {
       else back();
       break;
     }
-    case 'set': if (b.dataset.k === 'whisky') {   // (before the setting changes, so settings().whisky is the old value)
+    case 'set': if (b.dataset.k === 'spill' && +b.dataset.v === 1 && !TILT.on && TILT.ask && !TILT.denied) tiltAsk();
+      if (b.dataset.k === 'sheen') {   // card shimmer: off clears it straight away; on asks for motion access if the phone needs it
+        const on = +b.dataset.v === 1; TILT.sheen = on; TILT.sheenAt = performance.now();
+        if (!on) document.documentElement.removeAttribute('data-sheen');
+        else if (TILT.ask && !TILT.granted) tiltAsk(); else tiltStart();
+      }
+      if (b.dataset.k === 'whisky') {   // (before the setting changes, so settings().whisky is the old value)
         const on = +b.dataset.v === 1, inGame = S.screen === 'game';
         if (on) { if (S.whiskyGone) S.whiskyGone = false; else S.whiskyNew = inGame && !+settings().whisky; }   // back on before Done: the glass never left
         else { if (S.whiskyNew) S.whiskyNew = false; else S.whiskyGone = inGame && !!+settings().whisky; }      // off before Done: it never arrived
@@ -8174,7 +9062,7 @@ document.addEventListener('click', e => {
     case 'replaytoggle': if (oddsBtnMode()) S.oddsP = !S.oddsP; else S.replayOpen = !S.replayOpen; render(); break;
     case 'firstbuild': openFirstBuild(); break;
     case 'stats': S.modal = 'stats'; renderModal(); statsCountUp(); break;
-    case 'preset': { if (b.dataset.qts) qtsClose(); const pr = PRESETS[+b.dataset.i]; if (pr) { const st = settings(), wipe = pr.table !== st.table ? feltSnap() : null; fadeApply(() => { Object.assign(st, {table: pr.table, chipColor: pr.chipColor, style: pr.style, back: pr.back, room: pr.room || ''}); store(KEY_SET, st); applyTheme(); renderModal(); if (S.screen === 'game') render(); }); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; } break; }
+    case 'preset': if (trailLocked()) break; { if (b.dataset.qts) qtsClose(); const pr = PRESETS[+b.dataset.i]; if (pr) { const st = settings(), wipe = pr.table !== st.table ? feltSnap() : null; fadeApply(() => { Object.assign(st, {table: pr.table, chipColor: pr.chipColor, style: pr.style, back: pr.back, room: pr.room || ''}); store(KEY_SET, st); applyTheme(); renderModal(); if (S.screen === 'game') render(); }); if (S.screen === 'game' && wipe && !S.wipeOld) S.wipeOld = wipe; } break; }
     case 'gm': S.setup.gm = ['tournament', 'pass', 'trainer'].includes(b.dataset.v) ? b.dataset.v : 'cash'; render(); break;
     case 'ppc': S.setup.pp = clamp(S.setup.pp + Number(b.dataset.d), 2, 4); render(); break;
     case 'ppa': S.setup.ppAi = clamp(S.setup.ppAi + Number(b.dataset.d), 0, 8 - S.setup.pp); render(); break;
@@ -8182,9 +9070,9 @@ document.addEventListener('click', e => {
     case 'rebuy': answerRebuy(b.dataset.v === '1'); break;
     case 'addon': answerAddon(b.dataset.v === '1'); break;
     case 'reviewtoggle': S.reviewOpen = !S.reviewOpen; render(); break;
-    case 'gradeshut': S.gradeShut = true; S.gradeStay = false; render(); break;
+    case 'gradeshut': S.gradeShut = true; S.gradeStay = false; gradePatch(); break;
     case 'gradetoggle': { const showing = !S.gradeShut && (S.gradeStay || performance.now() - (S.gradeAt || 0) < 7400);
-      if (showing) { S.gradeShut = true; S.gradeStay = false; } else { S.gradeShut = false; S.gradeStay = true; S.gradeAt = performance.now(); } render(); break; }
+      if (showing) { S.gradeShut = true; S.gradeStay = false; } else { S.gradeShut = false; S.gradeStay = true; S.gradeAt = performance.now(); } gradePatch(); break; }
     case 'histf': S.histF = b.dataset.v; renderModal(); break;
     case 'peektable': S.peekTable = true; render(); break;
     case 'tilt': tiltAsk(); break;
@@ -8348,6 +9236,7 @@ document.addEventListener('pointerdown', e => {
   };
   const up = () => {
     window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    noteDrop(fl, over);
     fl.remove(); sg.classList.remove('dragging');
     const pe = potEl(); if (pe) pe.classList.remove('target');
     feltTarget(false);
@@ -8356,6 +9245,38 @@ document.addEventListener('pointerdown', e => {
   move(e);
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
 }, true);
+
+// Where your dragged chips were let go: your bet flies into the pot from there, not from your seat.
+function noteDrop(fl, on) {
+  S.dropAt = null;
+  if (!on || !fl) return;
+  const cs = fl.querySelector('.cstk') || fl, r = cs.getBoundingClientRect();
+  if (r.width) S.dropAt = {x: r.left + r.width / 2, y: r.top + r.height / 2, t: performance.now()};
+}
+function takeDrop(id) {
+  const d = S.dropAt;
+  if (!d || id !== S.vw || performance.now() - d.t > 1500) return null;
+  S.dropAt = null;
+  return d;
+}
+
+// The end-of-hand tags and the winner's tile play their entrance once: a redraw afterwards picks them up where they were.
+const END_FX = '.sdban, .hs .sdtag, .sdst .sdtag';
+function keepEndFx() {
+  if (!S.over) { S.endSeen = null; return; }
+  const seen = S.endSeen || (S.endSeen = {}), now = performance.now();
+  g.querySelectorAll(END_FX).forEach(el => {
+    const se = el.closest('[data-seat]'), key = (se ? se.dataset.seat : 'm') + '|' + el.className + '|' + el.textContent.slice(0, 48);
+    if (seen[key] == null) { seen[key] = now; return; }
+    const age = now - seen[key];
+    if (age < 16 || !el.getAnimations) return;
+    el.getAnimations({subtree: true}).forEach(a => {
+      const t = a.effect && a.effect.getTiming();
+      if (!t || !isFinite(t.iterations) || (t.delay || 0) < 0) return;
+      a.effect.updateTiming({delay: (t.delay || 0) - age});
+    });
+  });
+}
 
 // Is this point on the green felt (or, on the small layouts, over the middle of the table)?
 function overFelt(x, y) {
@@ -8418,7 +9339,7 @@ document.addEventListener('pointerdown', e => {
   };
   const up = () => {
     window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-    const d = S.chipDrag; S.chipDrag = null; fl.remove();
+    const d = S.chipDrag; S.chipDrag = null; noteDrop(fl, d && d.over); fl.remove();
     const pe = potEl(); if (pe) pe.classList.remove('target');
     feltTarget(false);
     if (!d || !d.amt || S.cur !== S.vw || S.over) return;
