@@ -453,7 +453,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 @media (prefers-reduced-motion:reduce){.tro.won svg,.bibox,.bintro{animation:none}}
 /* ===== Other iPhones (not the Duo): a better fit on smaller screens. None of this applies on the Duo (html.duo). ===== */
 /* portrait: the round table on a 375–440 wide screen */
-@media (max-width:439px){
+@media (max-width:469px){   /* every regular iPhone, up to the 440-point Pro Max */
   :root:not(.duo) #g[data-mode=stack] .ctl .btns .btn.fold,:root:not(.duo) #g[data-mode=stack] .ctl .btns .btn.call,:root:not(.duo) #g[data-mode=stack] .ctl .btns .btn.go{letter-spacing:.05em;font-size:18px;padding:0 4px}
   :root:not(.duo) #g[data-mode=stack] .ctl .btns .btn .bi{margin-right:.3em}
   :root:not(.duo) #g[data-mode=stack] .ctl .btns .btn#cf,:root:not(.duo) #g[data-mode=stack] .ctl .btns .btn.call.long{font-size:16px;letter-spacing:.02em}
@@ -2696,6 +2696,33 @@ button.hb.hpk{border:0;background:none;color:inherit;font:inherit;padding:2px 12
 #g[data-mode=side] .hb small,#g[data-mode=split] .hb small{color:rgba(255,255,255,.78);font-size:10.5px;white-space:nowrap}
 #g[data-mode=side] .hb b,#g[data-mode=split] .hb b{font-size:20px}
 #g[data-mode=side] .main>.hs{min-height:56px}
+/* ---- Other iPhones (never the Duo) ---- */
+/* On its side: your cards, your name and your chances in one row along the bottom of the table */
+#g.phone[data-mode=side] .seat.hero{flex-direction:row;align-items:center;gap:10px}
+#g.phone[data-mode=side] .seat.hero>.st{position:absolute;left:auto;right:0;top:auto;bottom:calc(100% + 4px);translate:none;height:auto;justify-content:flex-end}   /* your bet: above your chances */
+#g.phone.sres[data-mode=side] .seat.hero>.st{display:none}   /* (at the showdown your hand's already in the box) */
+#g.phone[data-mode=side] .seat.hero>.toks{left:auto;right:calc(100% + 8px);top:50%;bottom:auto;transform:none;translate:0 -50%;--tx:0px;--ty:0px}   /* dealer button and blinds: left of your cards */
+#g.phone .muck{left:calc(100% + 8px)}
+#g.phone .muck .card{--w:20px!important}
+#g.phone[data-mode=side] .hsx{flex:none;display:flex}
+#g.phone[data-mode=side] .hsx .istrip{height:46px;border-radius:13px}
+#g.phone[data-mode=side] .hsx .istrip>div{padding:0 11px;gap:3px}
+#g.phone[data-mode=side] .hsx .istrip .iin{display:none}
+#g.phone[data-mode=side] .hsx .istrip .ich{padding:0 10px 0 8px;gap:7px}
+#g.phone[data-mode=side] .hsx .istrip .ich b{font-size:19px}
+#g.phone[data-mode=side] .hsx .istrip .iring{width:26px;height:26px}
+#g.phone[data-mode=side] .hsx .istrip .ihand b{max-width:min(170px,19vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){#g.phone[data-mode=side] .hsx .istrip .iring{display:none}#g.phone[data-mode=side] .hsx .istrip .ich{padding:0 9px}#g.phone[data-mode=side] .seat.hero{gap:7px}}
+#g.phone[data-mode=side] .hsx .istrip small{font-size:9px}
+/* The potential hand: a small tag on the top edge of the "Your hand" box, so it never covers your name */
+#g.phone .istrip .ihand{position:relative;overflow:visible}
+#g.phone .istrip .ihand:has(.ipot)>small{opacity:0}   /* the tag takes the label's place */
+#g.phone .istrip .ipot,#g.phone .istrip.tight .ipot,#g.phone .istrip.narrow .ipot{position:absolute;inset:auto;left:50%;top:3px;right:auto;translate:-50% 0;grid-auto-flow:column;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;max-width:none;white-space:nowrap;z-index:2}
+#g.phone .istrip .ipot small{display:none}   /* just the draw's name: it has to fit over one box */
+#g.phone .istrip .ipot b::before{content:'↗ ';opacity:.8}
+#g.phone .istrip .ipot b{font-size:12px;white-space:nowrap}
+#g.phone .istrip .ipot.hitp b{font-size:13px}
+#g.phone[data-mode=stack] .hs{padding-top:6px}
 /* Buttons on the left in landscape (left-handed, or following the phone's rotation) */
 #g.pleft[data-mode=side],#g.pleft[data-mode=split]{flex-direction:row-reverse}
 #g.pleft[data-mode=side] .main{padding-right:0;padding-left:8px}
@@ -2717,6 +2744,14 @@ html[data-cur=chips] .ch .cv::first-letter,html[data-cur=chips] .sum .big .cv::f
 .sprz.big b,.sprz.jack b{color:#ff9a3c!important;text-shadow:0 0 14px rgba(255,154,60,.7)}
 .sprz.on,.sprz.big,.sprz.jack{animation:sprzIn .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes sprzIn{from{transform:scale(.6);opacity:0}}
+/* Trail over: the 10-minute wait */
+.trcool{display:flex;align-items:center;gap:12px;margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);text-align:left}
+.trcool .tcring{display:block;flex:none;width:38px;height:38px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 55%,#000 57%);mask:radial-gradient(circle,transparent 55%,#000 57%)}
+.trcool span:last-child{display:grid;gap:3px}
+.trcool b{font:800 16px/1.1 Barlow,sans-serif;color:#fff}
+.trcool b em{font-style:normal;font-variant-numeric:tabular-nums;color:#ffe08a}
+.trcool small{font:500 12px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.6)}
+.trover .btn[disabled]{opacity:.45;filter:grayscale(.6);pointer-events:none}
 /* Trail difficulty */
 .trdiff{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .trdiff span{display:grid;gap:2px;min-width:0}.trdiff span b{font:800 15px/1 Barlow,sans-serif;color:#fff}.trdiff span small{font:500 12px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.6)}
@@ -3090,6 +3125,21 @@ const SIDES = [
   {id: 'side2', side: true, name: 'Card Room', min: 200, max: 2000, bb: 10, opp: 4, skill: 1, tag: 'Mid-stakes cash game', look: {table: 'teal', chipColor: 'green', back: 'navy', room: ''}}
 ];
 const SIDE_MIN = Math.min(...SIDES.map(t => t.min));
+// Going broke on the trail means a 10-minute wait before you can start a new one.
+const TRAIL_COOL = 10 * 60000;
+const trailWait = sv => sv.over && sv.overAt ? Math.max(0, sv.overAt + TRAIL_COOL - Date.now()) : 0;
+const coolRing = left => `background:conic-gradient(#f2c14e ${Math.round((1 - left / TRAIL_COOL) * 360)}deg,rgba(255,255,255,.12) 0deg)`;
+const fmtWait = ms => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+// the countdown ticks on the trail map, and the button opens up when it reaches zero
+setInterval(() => {
+  if (S.screen !== 'story') return;
+  const el = g.querySelector('.trcool');
+  if (!el) return;
+  const left = trailWait(story());
+  if (left <= 0) { render(); sfx('chip', 2); return; }
+  const t = el.querySelector('.tct'); if (t) t.textContent = fmtWait(left);
+  const r = el.querySelector('.tcring'); if (r) r.setAttribute('style', coolRing(left));
+}, 1000);
 // Spin & Go: a quick 3-player turbo tournament off the trail. A wheel sets the prize before you play: 2× to 25× the buy-in.
 const SPIN_BUY = 50, SPIN_SEGS = [2, 3, 2, 5, 2, 10, 3, 25], SPIN_ODDS = [[2, 62], [3, 24], [5, 10], [10, 3.5], [25, 0.5]];
 const SPIN_LOOK = {table: 'onyx', chipColor: 'gold', back: 'black', room: ''};
@@ -6586,7 +6636,7 @@ function seatH(p, w) {
   const vars = `--w:${w}px${arr ? `;--ad:${Math.round(p.id * 140 - (performance.now() - S.arriveAt))}ms` : ''}${bbt ? `;--bd:${bd}ms` : ''}${premOn ? `;--pd:${Math.round(-pm)}ms` : ''}${cool ? `;--cd:${Math.round(S.coolAt - performance.now())}ms` : ''}`;
   const shTag = shn ? `<div class="shtag${shn.weak ? ' bluff' : ''}" style="--sd:${-Math.round(performance.now() - shn.at)}ms">${shn.weak ? 'BLUFF!' : 'SHOWN'}<small>${esc(shn.desc || '')}</small></div>` : '';
   const extras = shTag + (arr ? `<span class="arrchips" aria-hidden="true">${chipsFor(p.chips, 5).map(c => `<span class="chip den" style="--chip:${c[0]};--chip2:${c[1]}"></span>`).join('')}</span>` : '') + bbH + (premOn ? `<div class="prem ${S.prem.kind || 'gold'}">${esc(S.prem.name)}${S.prem.sub ? `<small>${esc(S.prem.sub)}</small>` : ''}</div>` : '') + (bl ? `<div class="bluffst" style="--bd:${Math.round(bl.at + 450 - performance.now())}ms">BLUFF!</div>` : '');
-  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${p.rival ? '<span class="startag rv">RIVAL</span>' : p.boss ? '<span class="startag">BOSS</span>' : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${itoks}${status || eqb || pin ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt${actAge(p, status)}">${esc(status)}</span>${pin}${eqb}</span>` : itoks ? '' : '&nbsp;'}</div>`}</div>`;
+  return `<div class="${cls}${sideSt ? ' sidecol' : ''}" data-seat="${p.id}" style="${vars}">${bubH(p)}${sdeck}${extras}<div class="hole${A.fold === p.id ? ' folding' : ''}${hide ? ' peekable' + (S.peekDrag ? ' dragging' : '') : ''}"${hide ? ` style="${(() => { const v = liftVars(S.peekLift || 0, w); return `--ang:${v.ang}deg;--sh:${v.sh}px`; })()}" aria-label="Your cards are face down. Swipe up to pick them up and look."` : ''}>${cards}${premOn ? '<i class="pshine"></i>' : ''}</div><div class="plate${isShort(p) ? ' short' : ''}${frostCls(p)}">${S.leader === p.id ? CROWN : ''}${p.rival ? '<span class="startag rv">RIVAL</span>' : p.boss ? '<span class="startag">BOSS</span>' : ''}${wtraceH(p)}${steamH(p)}${showBtnH(p)}${shortH(p)}${walkSnapH(p)}${frostH(p)}${p.human && cur && S.raiseOpen && !S.replaying && g.dataset.mode !== 'split' ? `<div class="stage${S.raiseTo >= S.players[S.vw].rb + S.players[S.vw].chips ? ' allin' : ''}" id="stage" role="button" aria-label="Your bet of ${fmt(S.raiseTo)}. Drag it up to the pot to confirm.">${stageInner()}</div>` : ''}${ring}${dealer}${persH(p)}${hot ? `<span class="fire">ON FIRE ×${S.streak}</span>` : ''}${avatarH(p)}<span class="pc"><span class="nm">${esc(p.name)}</span><span class="ch${chFx(p)}"><span class="chip"></span><span class="cv">${money(chipsShown(p))}</span></span></span>${sideH}</div>${p.human && g.dataset.mode === 'side' && g.classList.contains('phone') && !S.replaying ? `<div class="hsx">${infoStripH()}</div>` : ''}${toks}${sideSt ? '' : p.busted && !(S.bustedNow && S.bustedNow.has(p.id)) ? '<div class="st bst"><span class="bstamp">Busted</span></div>' : sd && !p.busted ? `<div class="st sdst">${tag || '&nbsp;'}</div>` : `<div class="st">${itoks}${status || eqb || pin ? `<span class="stp${p.folded && !win ? ' dim' : ''}">${rrb}${betChip}<span class="stt${actAge(p, status)}">${esc(status)}</span>${pin}${eqb}</span>` : itoks ? '' : '&nbsp;'}</div>`}</div>`;
 }
 
 function qSeatH(p) {
@@ -6640,7 +6690,7 @@ function centerH(w) {
   const muck = S.muck ? `<div class="muck" aria-label="${S.muck} cards folded">${Array.from({length: Math.min(S.muck, 10)}, (_, k) => `<div class="card back" style="--w:${Math.round(w * .5)}px;transform:translate(${(k * 7) % 9 - 4}px,${-k * 1.5}px) rotate(${(k * 37) % 30 - 15}deg)"></div>`).join('')}</div>` : '';
   let build = '';
   const sdb = !!S.result && g.dataset.mode === 'stack' && !S.replaying;
-  if (S.result && S.result.best && Object.keys(S.result.names || {}).length > 1 && ['split', 'side'].includes(g.dataset.mode)) {
+  if (S.result && S.result.best && Object.keys(S.result.names || {}).length > 1 && ['split', 'side'].includes(g.dataset.mode) && !g.classList.contains('phone')) {   // (not on a phone: the lit board cards show it)
     const el = performance.now() - (S.result.at || 0), nm = S.result.bestName || '';
     build = `<div class="best5">${S.result.best.map((c, k) => `<span class="b5" style="animation-delay:${Math.round(450 + k * 170 - el)}ms">${cardH(c, true, Math.round(w * .62), false, false)}</span>`).join('')}</div>` +
       `<div class="bname" style="--n:${nm.length};animation-delay:${Math.round(1350 - el)}ms">${esc(nm)}</div>`;
@@ -7237,7 +7287,7 @@ function storyFinish(won) {
   if (rv) { const r = sv.rival || {}; r.met = (r.met || 0) + 1; r.lastLoc = L.id; r.last = won || rv.chips <= 0 ? 'you' : 'him'; sv.rival = r; }
   // the whole trail, won in one run
   if (won && LOCS.every(l => sv.run.includes(l.id)) && !sv.runDone) { sv.runDone = true; sv.complete = (sv.complete || 0) + 1; const d = Date.now() - (sv.runStart || Date.now()); sv.fastest = sv.fastest ? Math.min(sv.fastest, d) : d; }
-  if (sv.bank < SIDE_MIN) sv.over = true;   // not even enough for a side game: the trail is over
+  if (sv.bank < SIDE_MIN && !sv.over) { sv.over = true; sv.overAt = Date.now(); }   // not even enough for a side game: the trail is over
   storySave(sv);
   S.storyRes = {won, L, bank: sv.bank, unlocked, over: !!sv.over};
 }
@@ -7446,7 +7496,7 @@ function storyEnter(L, card) {
 function renderStory() {
   g.dataset.mode = 'phone';
   const sv = story(), broke = sv.over || sv.bank < SIDE_MIN, short = !broke && sv.bank < trailMin();
-  if (broke && !sv.over) { sv.over = true; storySave(sv); }
+  if (broke && (!sv.over || !sv.overAt)) { sv.over = true; sv.overAt = sv.overAt || Date.now(); storySave(sv); }
   const sides = SIDES.map(T => { const can = !broke && sv.bank >= T.min, sit = Math.min(sv.bank, T.max), t = THEMES[T.look.table];
     return `<button class="sideg${can ? '' : ' short'}" data-act="sidego" data-id="${T.id}" style="--pf:${t.felt};--ph:${t.hi};--pe:${t.edge}"><span class="sgt" aria-hidden="true"></span>` +
       `<span class="sgi"><b>${T.name}</b><small>${esc(T.tag)} · blinds ${money(T.bb / 2)}/${money(T.bb)} · sit with ${money(T.min)}–${money(T.max)}</small></span>` +
@@ -7478,7 +7528,9 @@ function renderStory() {
     (note ? `<div class="mapnote" role="status">${esc(note)}</div>` : '') +
     (broke ? `<div class="trover" role="status"><b>The trail is over</b><span>${money(sv.bank)} isn’t enough for a buy-in or a side game, so you’ll need to start again.</span>` +
       `<div class="trst"><div><b>${sv.run.length}</b><small>Locations won</small></div><div><b>${money(Math.max(sv.peak || 0, TRAIL_START))}</b><small>Best bankroll</small></div></div>` +
-      `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small><button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button></div>` : '') +
+      `<small class="trkeep">Tables you’ve unlocked stay unlocked.</small>` + (trailWait(sv) > 0
+        ? `<div class="trcool"><span class="tcring" style="${coolRing(trailWait(sv))}"></span><span><b>Back on the trail in <em class="tct">${fmtWait(trailWait(sv))}</em></b><small>Busted players sit out for ${TRAIL_COOL / 60000} minutes. Side games and the trail open again after that.</small></span></div><button class="btn go" data-act="storyreset" disabled>Start a new trail with ${money(TRAIL_START)}</button>`
+        : `<button class="btn go" data-act="storyreset">Start a new trail with ${money(TRAIL_START)}</button>`) + `</div>` : '') +
     (() => { const fr = trailFresh(sv), d = trailDiff();
       return `<div class="trdiff${fr ? '' : ' set'}"><span><b>Difficulty</b><small>${fr ? ({easy: 'Softer players at every table.', normal: 'The trail as it was built.', hard: 'Tougher players, and every table pays 50% more.'})[d] : 'Set for this trail. Choose again when you start a new one.'}</small></span>` +
         (fr ? `<div class="seg">${DIFFS.map(([k, t]) => `<button data-act="trdiff" data-v="${k}" class="${d === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : `<i class="dpill d-${d}">${({easy: 'Easy', normal: 'Normal', hard: 'Hard'})[d]}</i>`) + `</div>`; })() +
@@ -8911,7 +8963,7 @@ function renderNow() {
   const before = glide ? layoutSnap() : null;
   const W = g.clientWidth, H = g.clientHeight;
   const td = tdView();
-  let mode = (W > H && W >= 900 && H >= 420 && !(W >= 1000 && H >= 700)) ? 'split' :   // (an iPad on its side gets the big table with a side panel)
+  let mode = (W > H && W >= 900 && H >= 470 && !(W >= 1000 && H >= 700)) ? 'split' :   // (a phone on its side never gets the tablet split)   // (an iPad on its side gets the big table with a side panel)
      (W > H && W >= 560 && H >= 300) ? 'side' : (W >= 500 && H >= 560) ? 'stack' : 'compact';
   if (td && mode === 'compact' && H >= 520) mode = 'stack';   // 3D needs the round table
   const qm = settings().quick;
@@ -8928,6 +8980,9 @@ function renderNow() {
     return;
   }
   g.dataset.mode = mode;
+  // Other iPhones (never the Duo): a few layout changes so nothing overlaps on a regular phone screen.
+  g.classList.toggle('phone', !isFoldable() && Math.min(W, H) < 470);
+  g.classList.toggle('sres', !!S.result);
   g.classList.toggle('pleft', (mode === 'side' || mode === 'split') && panelLeft());
   g.classList.toggle('drama', !!S.drama && !S.over);
   g.classList.toggle('final3', S.mode === 'tournament' && S.players.length > 3 && S.players.filter(p => p.chips > 0 || p.inHand).length <= 3 && !S.outcome);
@@ -8954,13 +9009,13 @@ function renderNow() {
       `<div class="half right"><div class="me">${me ? seatH(me, bigW) : ''}</div>${hs}${oddsH()}${tipH()}<div class="ctl">${controlsH(false)}</div></div>`;
   } else {
     const toCall = me ? Math.max(0, Math.min(S.bet - me.rb, me.chips)) : 0;
-    const pw = Math.round(clamp(W * .28, 220, 320));
+    const pw = Math.round(g.classList.contains('phone') || (!isFoldable() && H < 470) ? clamp(W * .25, 196, 290) : clamp(W * .28, 220, 320));
     // Tall enough (the Duo unfolded on its side): your chances and hand sit under the table, by your cards.
     // On a short landscape phone they stay in the side panel so the table keeps its height.
-    const near = H >= 480;
+    const near = H >= 480, inSeat = g.classList.contains('phone');   // (on other phones they sit beside your name instead)
     html = `<div class="main${near ? ' near' : ''}">${headerH()}<div class="tw" id="tw"></div>${near ? hs : ''}</div>` +
       `<aside style="width:${pw}px"><div class="sum"${S.raiseOpen && H < 480 ? ' hidden' : ''}><small>Your stack</small><div class="big"><span class="chip"></span><span class="cv">${money(me ? chipsShown(me) : 0)}</span></div>` +
-      (near ? '' : `<p class="isp">${infoStripH()}</p>`) + (S.cur === S.vw && !S.over && toCall > 0 ? `<small>${fmt(toCall)} to call</small>` : '') +
+      (near || inSeat ? '' : `<p class="isp">${infoStripH()}</p>`) + (S.cur === S.vw && !S.over && toCall > 0 ? `<small>${fmt(toCall)} to call</small>` : '') +
       `</div>${S.raiseOpen && H < 480 ? '' : oddsH() + tipH()}<div class="ctl">${controlsH(true)}</div></aside>`;
   }
   g.innerHTML = html + (promptH() || overH());
@@ -9133,8 +9188,10 @@ function renderOval(el, skipHuman) {
   const td = tdView(), fp = fpView();
   el.classList.toggle('tilt', td);
   el.classList.toggle('fp', fp);
+  const phL = g.classList.contains('phone') && g.dataset.mode === 'side', phP = g.classList.contains('phone') && g.dataset.mode === 'stack';   // other iPhones, on their side / upright
   const csz = cardScale(), big = clamp(Math.min(w, h) / 620, 1, 1.5), cw = clamp(Math.min(w / 11, h / 9) * csz, 24, 64 * csz * big), hw = cw *   // (bigger tables, like an iPad's, get bigger cards)
-    (fp ? 1.75 : td ? 1.45 : 1.3), sw = cw * 2.7, sh = cw * 1.4 + 46, hsh = skipHuman ? sh : hw * 1.4 + 46;
+    (fp ? 1.75 : phL ? 1.2 : td ? 1.45 : 1.3), sw = cw * 2.7, sh = cw * 1.4 + 46,
+    hsh = skipHuman ? sh : phL ? hw * 1.4 + 12 : hw * 1.4 + 46;   // (on a phone on its side, your cards sit beside your name, not above it)
   let s = '';
   if (!td) {
     const rx = Math.max(0, w / 2 - sw / 2), ryT = Math.max(0, h / 2 - sh / 2), ryB = Math.max(0, h / 2 - hsh / 2);
@@ -9156,7 +9213,10 @@ function renderOval(el, skipHuman) {
   // and every seat is placed (and scaled) where its spot on the rail projects to.
   // First person: you're in the chair, so the felt tips much further away, the near rail runs off the bottom of
   // the screen, and the far side shrinks into the distance, with the room behind the players opposite.
-  const TD = fp ? {tiltDeg: 66, P: h * 0.9, fw: Math.min(w * 1.25, h * 1.3), fh: h * 1.1, cy: h * 0.56} : {tiltDeg: 56, P: h * 1.05, fw: Math.min(w * 0.92, h * 1.1), fh: h * 0.95, cy: h * 0.42};
+  const TD = fp ? {tiltDeg: 66, P: h * 0.9, fw: Math.min(w * 1.25, h * 1.3), fh: h * 1.1, cy: h * 0.56}
+    : phP ? {tiltDeg: 44, P: h * 1.2, fw: w * 0.9, fh: Math.min(h * 0.98, w * 1.9), cy: h * 0.45}   // an upright phone: a taller table that uses the height
+    : phL ? {tiltDeg: 50, P: h * 1.15, fw: Math.min(w * 0.9, h * 1.55), fh: h * 0.92, cy: h * 0.47}   // a phone on its side: a wider table, a little lower (your row takes less height)
+    : {tiltDeg: 56, P: h * 1.05, fw: Math.min(w * 0.92, h * 1.1), fh: h * 0.95, cy: h * 0.42};
   const tilt = TD.tiltDeg * Math.PI / 180, P = TD.P, sinT = Math.sin(tilt), cosT = Math.cos(tilt);
   const fw = TD.fw, fh = TD.fh, cx = w / 2, cy = TD.cy;
   const proj = (x, y) => { const k = P / (P - y * sinT); return {x: cx + x * k, y: cy + y * cosT * k, k}; };
@@ -9170,7 +9230,7 @@ function renderOval(el, skipHuman) {
   S.players.forEach((p, i) => {
     if (skipHuman && p.id === S.vw) return;
     const a = seatAngle(p, (i - S.vw + n) % n, n), sn = Math.sin(a), cs = Math.cos(a);
-    const pw = p.human ? hw * 2.7 : sw;
+    const pw = p.human ? (phL ? w - 12 : hw * 2.7) : sw;
     let x, y, sc;
     if (p.human) {
       x = cx; y = h - hsh / 2 - 2; sc = 1;
@@ -9183,7 +9243,7 @@ function renderOval(el, skipHuman) {
       y = clamp(pt.y - sh * sc * 0.5, sh * sc * 1.2, h - hsh - sh * sc * 0.4);
     } else {
       const pt = proj(fw / 2 * 1.04 * cs, fh / 2 * 1.08 * sn);
-      sc = clamp(pt.k * 0.9, 0.6, 1.02);
+      sc = clamp(pt.k * (phP ? 1 : 0.9), phP ? 0.74 : 0.6, 1.02);   // (an upright phone keeps the far seats a little bigger, to stay readable)
       x = clamp(pt.x, pw * sc / 2, w - pw * sc / 2);
       y = clamp(pt.y - sh * sc * 0.28, sh * sc / 2, h - hsh - sh * sc * 0.4);
     }
@@ -9637,7 +9697,7 @@ document.addEventListener('click', e => {
     case 'storymap': openStory(); break;
     case 'spingo': spinOpen(); break;
     case 'trdiff': { const sv = story(); if (!trailFresh(sv)) break; sv.diff = b.dataset.v; storySave(sv); sfx('chip'); render(); break; }
-    case 'storyreset': { const sv = story(); sv.played = false; sv.bank = TRAIL_START; sv.chained = {}; sv.run = []; sv.over = false; sv.peak = TRAIL_START; sv.runStart = Date.now(); sv.runDone = false; storySave(sv); sfx('chip', 3); if (S.screen === 'story') render(); else openStory(); break; }
+    case 'storyreset': { const sv = story(); if (trailWait(sv) > 0) break; sv.played = false; sv.overAt = 0; sv.bank = TRAIL_START; sv.chained = {}; sv.run = []; sv.over = false; sv.peak = TRAIL_START; sv.runStart = Date.now(); sv.runDone = false; storySave(sv); sfx('chip', 3); if (S.screen === 'story') render(); else openStory(); break; }
     case 'storycont': unfoldThen(openStory); break;
     case 'sidego': { const T = SIDES.find(t => t.id === b.dataset.id); if (!T) break; const sv = story();
       if (sv.bank >= T.min) sideEnter(T, b); else { sfx('lock'); if (b.animate && !reduceMotion()) b.animate([{translate: '0 0'}, {translate: '-6px 0'}, {translate: '6px 0'}, {translate: '0 0'}], {duration: 320}); } break; }
