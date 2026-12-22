@@ -351,9 +351,9 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .trkeep{font:600 12px Barlow,sans-serif;color:rgba(255,231,163,.8)}
 .locs.ended .loc{filter:grayscale(.85) brightness(.55);pointer-events:none}
 /* leaving a trail table: are you sure? */
-.lvwarn{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lvIn .2s both}
+.lvwarn{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lvIn .2s both}
 @keyframes lvIn{from{opacity:0}}
-.lvbox{width:min(360px,100%);display:grid;gap:10px;padding:20px 18px 16px;border-radius:20px;background:linear-gradient(180deg,#2a1414,#160a0a);border:1px solid rgba(255,120,120,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;animation:lvBox .3s cubic-bezier(.2,1.3,.4,1) both}
+.lvbox{width:min(360px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));overflow-y:auto;overscroll-behavior:contain;display:grid;gap:10px;padding:20px 18px 16px;border-radius:20px;background:linear-gradient(180deg,#2a1414,#160a0a);border:1px solid rgba(255,120,120,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;animation:lvBox .3s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes lvBox{from{transform:scale(.9) translateY(10px)}}
 .lvic{font-size:30px;color:#ffb347}
 .lvbox h3{margin:0;font:800 22px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#fff}
@@ -557,6 +557,12 @@ input[type=range]{width:100%;height:34px;accent-color:var(--acc);margin:0}
 .menu h1{margin:0;font:700 48px/1.05 'Barlow Condensed',Barlow,sans-serif}
 .tag{margin:0;color:var(--dim)}
 .mbtns{display:grid;gap:10px;width:100%;max-width:320px;margin-top:20px}
+/* a short screen: the title and buttons tighten up (after the phone picture has shrunk) */
+.menu.tight{gap:8px;padding-top:2px;padding-bottom:2px}
+.menu.tight h1{font-size:38px}
+.menu.tight .tag{font-size:13px;margin:2px 0 0}
+.menu.tight .mbtns{gap:7px;margin-top:10px}
+.menu.tight .mbtns .btn{min-height:44px;padding-top:8px;padding-bottom:8px;font-size:17px}
 .ghost{background:rgba(255,255,255,.12)}
 .top{display:flex;align-items:center;gap:12px}
 .top h2{margin:0;font-size:24px}
@@ -2815,11 +2821,12 @@ html.lowpower .neon,html.lowpower .neon *,html.lowpower .feltring{animation-play
 .pausew .pzic i{width:9px;height:30px;border-radius:3px;background:var(--gold,#f2c14e);box-shadow:0 0 14px rgba(242,193,78,.5)}
 .pausew[hidden]{display:none}
 /* What's new */
-.wnw .wnbox{text-align:left;background:linear-gradient(180deg,#14301f,#0a1a11);border-color:rgba(242,193,78,.45);max-height:calc(100vh - 40px);grid-template-rows:auto auto minmax(0,1fr) auto}
+.wnw .wnbox{text-align:left;background:linear-gradient(180deg,#14301f,#0a1a11);border-color:rgba(242,193,78,.45);grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;gap:8px;padding:16px 16px 14px}
+.wnw .wnbox h3{font-size:21px}
 .wnw .wnk{font:800 11px Barlow,sans-serif;letter-spacing:.2em;color:var(--gold,#f2c14e)}
-.wnw ul{margin:4px 0 0;padding:0 4px 0 0;list-style:none;display:grid;gap:9px;overflow-y:auto;min-height:0;-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent);padding-bottom:14px}
-.wnw li{display:grid;gap:2px}.wnw li b{font:800 16px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#fff;letter-spacing:.02em}
-.wnw li span{font:500 13.5px/1.35 Barlow,sans-serif;color:rgba(255,255,255,.75)}
+.wnw ul{margin:2px 0 0;padding:0 4px 0 0;list-style:none;display:grid;align-content:start;gap:8px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0;-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent);padding-bottom:14px}
+.wnw li{display:grid;gap:1px}.wnw li b{font:800 15.5px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#fff;letter-spacing:.02em}
+.wnw li span{font:500 13px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.75)}
 /* Settings search and section reset */
 .ssrch{position:relative;display:flex;align-items:center;margin:2px 0 8px}
 .ssrch svg{position:absolute;left:12px;width:17px;height:17px;fill:none;stroke:rgba(255,255,255,.55);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
@@ -7033,7 +7040,28 @@ function renderMenu() {
     (trail ? `<button class="btn call ctrail" data-act="storycont">Continue trail <small>${money(sv0.bank)}</small></button>` : canContinue ? `<button class="btn call" data-act="continue">Continue game</button>` : '') +
     `<button class="btn go play" data-act="play">Play</button><button class="btn ghost" data-act="stats">Stats &amp; achievements</button><button class="btn ghost" data-act="settings">Settings</button></div></div></div><button class="sig" data-act="firstbuild" aria-label="Clauded with Hryso. Open the first build">Clauded with Hryso</button>`;
   menuDealer(cw);
+  fitMenu();
 }
+// The menu fits the space it really has (after the notch, the Dynamic Island and the home bar take theirs):
+// the phone picture shrinks first, then the title and buttons tighten up.
+function fitMenu() {
+  const m = g.querySelector('.screen.menu');
+  if (!m) return;
+  m.classList.remove('tight'); m.style.removeProperty('--h');
+  const room = () => g.clientHeight - 24, need = () => m.scrollHeight;   // (24: the signature's line at the bottom)
+  if (need() <= room()) return;
+  const duo = m.querySelector('.duo'), h0 = duo ? duo.getBoundingClientRect().height : 0;
+  if (h0) {
+    const land = innerWidth > innerHeight;
+    const nh = Math.max(110, Math.round(land ? Math.min(h0, room() - 16) : h0 - (need() - room()) - 8));
+    if (nh < h0) {
+      m.style.setProperty('--h', nh + 'px');
+      m.querySelectorAll('.fan .card').forEach(c => { const w = parseFloat(c.style.getPropertyValue('--w')) || 50; c.style.setProperty('--w', Math.max(26, Math.round(w * nh / h0)) + 'px'); });
+    }
+  }
+  if (need() > room()) m.classList.add('tight');
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.screen === 'menu') fitMenu(); });
 
 function renderSetup() {
   g.dataset.mode = 'phone';
